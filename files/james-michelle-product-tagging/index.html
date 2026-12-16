@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product and SKU tagging | Antonio Franco</title>
+<meta name="description" content="24,000+ of James Michelle&#x27;s 98,000+ Air assets are tagged by product, and their SKUs fill in from the catalogue on their own.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Product and SKU tagging | Antonio Franco">
+<meta property="og:description" content="24,000+ of James Michelle&#x27;s 98,000+ Air assets are tagged by product, and their SKUs fill in from the catalogue on their own.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://antonio-fran.co/files/james-michelle-product-tagging/">
+<meta property="og:url" content="https://antonio-fran.co/files/james-michelle-product-tagging/">
+<link rel="alternate" type="application/atom+xml" title="Antonio Franco: writing" href="https://antonio-fran.co/writing/feed.xml">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="cover t-red proj"><div class="top"><p><a href="../../">Antonio Franco</a></p><nav aria-label="Sections"><ul><li><a href="../../files/" aria-current="true">Files</a></li><li><a href="../../photographs/">Photographs</a></li><li><a href="../../writing/">Writing</a></li><li><a href="../../resume/">Résumé</a></li><li><a href="#contact">Contact</a></li></ul></nav></div><h1>Product and SKU tagging</h1><p class="bigfig desc" style="--f:23" aria-hidden="true">24,000+</p><p class="bigsub">assets tagged by product</p></header><main id="main" class="read"><section class="block"><p class="plate-no">In short</p><div class="head statement"><p class="big">24,000+ of James Michelle’s 98,000+ Air assets are tagged by product, and their SKUs fill in from the catalogue on their own.</p></div></section><section class="block"><p class="plate-no">Before</p><div class="prose"><p>James Michelle keeps about 98,800 photographs, videos and campaign files in Air. There was no dependable way to pull up every shot of one ring: the workspace’s Product Title field held placeholder values and little else. Air also can’t make one field fill in another, so even a tagged asset would not carry its SKUs. Usage-rights end dates sat in a field that nobody was watching.</p></div><dl class="side"><div><dt>Client</dt><dd>James Michelle Jewelry</dd></div><div><dt>Platform</dt><dd>Air, Shopify, Slack</dd></div><div><dt>Tools</dt><dd>Python, Air API, Shopify catalogue data, perceptual image hashing, Slack webhooks, a desktop app for Mac and Windows</dd></div><div><dt>Kind of work</dt><dd>Freelance: metadata, automation</dd></div></dl></section><section class="block"><p class="plate-no">What I built</p><div class="prose"><p>Product fields fed by the Shopify catalogue export. One product per asset drives the SKUs, and separate hero and supporting tags cover shots that show several pieces. A sync reads the product tag and writes every SKU variant into the SKU field. The catalogue file is the source of truth, so a change there reaches Air on the next run.</p><p>Then I tagged the back catalogue in passes, the surest first. Most tags came from the board an asset sat in. The rest came from file names, from file names matched against Shopify’s product images, and last from comparing the pictures themselves with Shopify’s product photos. Matches I couldn’t trust were marked UNCERTAIN instead of guessed.</p><p>The client’s team runs it all from a small desktop app, on Mac or Windows, without a terminal. The app also checks usage rights every morning. A Slack channel hears about an asset 60, 30 and 7 days before its rights end, and again on the day. After that the asset moves to a dated Expired board on its own.</p></div></section><section class="block"><p class="plate-no">What changed</p><div class="prose"><p>24,000+ assets carry a product tag, and their SKUs come from the catalogue without anyone typing them in. The rights check covers 1,600+ assets with an end date on their rights. The first check found 33 assets whose rights had already run out, still sitting on active boards.</p></div></section></main><nav class="onward" aria-label="More"><p class="next">Next<a href="../../files/vendor-source-ledger/">Vendor-source ledger</a></p><p class="all"><a href="../../files/">All files</a></p></nav>
+<footer id="contact" class="end"><div class="sec-head"><h2 class="sec-title">Contact</h2></div><ul><li><a class="mail" href="mailto:contact@antonio-fran.co">contact@antonio-fran.co</a></li><li><a href="https://www.linkedin.com/in/antoniofn">LinkedIn</a></li></ul><p class="fine">© 2026 Antonio Franco</p></footer>
+</body>
+</html>
