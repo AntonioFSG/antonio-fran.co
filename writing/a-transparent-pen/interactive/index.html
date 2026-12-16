@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en" data-view="thing">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Transparent Pen, interactive edition | Antonio Franco</title>
+<meta name="description" content="Every commodity relation inside a Bic Cristal, plate by plate, until the tree stops converging.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="pat-ink"/></pattern>
+    <pattern id="hatch2" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="7" class="pat-ink thin"/></pattern>
+    <pattern id="rhatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="pat-red"/></pattern>
+    <pattern id="xhatch" patternUnits="userSpaceOnUse" width="8" height="8"><path d="M0 0L8 8M8 0L0 8" class="pat-ink thin"/></pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ink-fill"/></marker>
+  </defs>
+</svg>
+<style>.pat-ink{stroke:var(--ink);stroke-width:1}.pat-ink.thin{stroke-width:.7;opacity:.8}.pat-red{stroke:var(--red);stroke-width:1}</style>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="cover t-red"><div class="top"><p><a href="../../../">Antonio Franco</a></p><nav aria-label="Sections"><ul><li><a href="../../../files/">Files</a></li><li><a href="../../../photographs/">Photographs</a></li><li><a href="../../../writing/" aria-current="true">Writing</a></li><li><a href="../../../resume/">Résumé</a></li><li><a href="#contact">Contact</a></li></ul></nav></div><h1 style="--h1:13.0vw">A <i class="hollow">Transparent</i> Pen</h1><p class="dek">The best-selling manufactured object in history has a see-through barrel. Everything that made it is invisible. This is a tour of what the price hides.</p><p class="by"><span>30 September 2026</span> <span>On Marx, Capital, Volume I</span> <span><a href="../../../writing/a-transparent-pen/">Text edition</a></span></p></header>
+
+<header class="site-header">
+  <div class="bar">
+    <a class="wordmark" href="#plate-0">A <em>Transparent</em> Pen</a>
+    <div class="pen-progress" title="The ink drains as you read">
+      <svg id="pen-progress-svg" viewBox="0 0 1000 90" role="img" aria-label="A Bic Cristal whose ink drains as you scroll"></svg>
+      <span class="ink-left num" id="ink-left">3.00 km of ink left</span>
+    </div>
+    <div class="controls">
+      <div class="counter num" id="counter" aria-live="polite">
+        <span>commodities <b data-c="commodities">0</b></span>
+        <span>people <b data-c="people">0</b></span>
+        <span>countries <b data-c="countries">0</b></span>
+        <span><b data-c="km">0</b> km</span>
+      </div>
+      <button class="switch" id="view-switch" type="button" aria-label="Switch between thing view and relations view"><span data-v="thing" class="on">Thing</span><span data-v="relations">Relations</span></button>
+      <button class="btn" id="open-sources" type="button">Sources</button>
+    </div>
+  </div>
+<nav class="plate-nav" aria-label="Plates">
+    <ol>
+      <li><a href="#plate-0">0 · Shelf</a></li>
+      <li><a href="#plate-1">I · Anatomy</a></li>
+      <li><a href="#plate-2">II · Abode</a></li>
+      <li><a href="#plate-3">III · Ball</a></li>
+      <li><a href="#plate-4">IV · Tip</a></li>
+      <li><a href="#plate-5">V · Body</a></li>
+      <li><a href="#plate-6">VI · Ink</a></li>
+      <li><a href="#plate-7">VII · Road</a></li>
+      <li><a href="#plate-8">VIII · Split</a></li>
+      <li><a href="#plate-9">IX · Regress</a></li>
+    </ol>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ================= FRONTISPIECE ================= -->
+<section class="plate hero" id="plate-0">
+  <div class="plate-inner">
+    <div class="plate-head">
+      <div class="plate-no">Frontispiece</div>
+      <h2 class="plate-title">The shelf</h2>
+    </div>
+    <div class="hero-row">
+      <div class="hero-actions">
+        <button class="btn primary" id="look-closer" type="button">Look closer</button>
+        <a class="btn" href="#plate-1">Start at Plate I</a>
+      </div>
+    <div class="tag-col">
+      <div class="shelf-tag num" id="shelf-tag">
+        <div>BIC CRISTAL ORIGINAL<br>MEDIUM 1.0 MM · BLUE</div>
+        <div class="price" id="tag-price">$0.33</div>
+        <div id="tag-note">box of 50 · Chicago · Sep 2026</div>
+        <div class="barcode" aria-hidden="true"></div>
+      </div>
+    </div>
+    </div>
+    <div class="hero-band">
+    <svg id="hero-pen" viewBox="0 0 1000 370" role="img" aria-label="A Bic Cristal drawn in its own ink, uncapped, with its cap beside it"></svg>
+  </div>
+    <div class="two-col">
+    <div>
+      <ul class="callout-list rel small" id="hero-callout-list"></ul>
+      <div class="prose">
+        <blockquote class="marx"><p>A commodity appears, at first sight, a very trivial thing, and easily understood. Its analysis shows that it is, in reality, a very queer thing, abounding in metaphysical subtleties and theological niceties.</p><cite>Marx, Capital I, chapter 1, section 4 <a class="fn" data-src="marx-c1"></a></cite></blockquote>
+      </div>
+    </div>
+    <div class="aside-stack">
+      <div class="note"><h4>About the nausea</h4><p>The premise of this page is a remark attributed to Marx: that tracing every commodity relation behind a pen would make you sick. We could not find that sentence in his text. What we did find is a passage on steel-pen factories in chapter 15, quoted in Plate VIII, and a tree that does not converge, mapped in Plate IX. Keep scrolling and see how you feel.</p></div>
+      <div class="note"><h4>How to read the tiers</h4><p><span class="tier tier-A">A</span> the company’s own figure or a primary statistical source. <span class="tier tier-B">B</span> a public fact about the material or industry, not about BIC specifically. <span class="tier tier-C">C</span> this page’s estimate, with its assumptions shown and adjustable in Plate VIII. Every number has a footnote; the Sources button opens them.</p></div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PLATE I ================= -->
+<section class="plate" id="plate-1">
+  <div class="plate-inner">
+    <div class="plate-head">
+      <div class="plate-no">Plate I</div>
+      <h2 class="plate-title">Seven parts, 5.8 grams, three kilometres of line</h2>
+      <div class="plate-lens">Lens · <b>use-value and value</b> · Capital I, chapter 1</div>
+    </div>
+    <figure class="fig">
+      <div class="frame"><svg id="fig-anatomy" viewBox="0 0 1200 360" role="img" aria-label="Exploded view of the seven parts of a Bic Cristal"></svg></div>
+      <figcaption><span><b>Exploded view.</b> Hover or tap a part.</span><span id="anatomy-readout">Masses are estimates that sum to the listed 5.8 g <span class="tier tier-C">C</span></span></figcaption>
+    </figure>
+    <div class="two-col">
+      <div class="prose">
+        <p class="lede">The pen has no author. MoMA’s label credits the “Décolletage Plastique design team”, the small parts workshop Marcel Bich and Édouard Buffard bought in Clichy in 1945. Nobody’s name survives.<a class="fn" data-src="moma"></a></p>
+        <p>It went on sale in December 1950 on a licence from László Bíró’s 1938 patent, and the shape has barely moved since: a hexagonal barrel of clear polystyrene, borrowed from the wooden pencil, so you can see how much ink is left; a polypropylene cap, vented since 1991 so a swallowed cap still passes air; a polypropylene tube of oil-based ink; a machined brass tip; and a one-millimetre ball of tungsten carbide, which replaced steel in 1961.<a class="fn" data-src="wiki-cristal"></a><a class="fn" data-src="design-museum"></a> It weighs 5.8 grams and writes three kilometres.<a class="fn" data-src="specs"></a></p>
+        <p>As a useful thing there is, in Marx’s phrase, nothing mysterious about it. It writes. The mystery begins with the second thing it is: a value, exchangeable for 33 cents, and the 33 cents say nothing at all about how it came to exist. The parts below are the first cut into that silence. Each one opens a plate.</p>
+        <div class="table-wrap">
+          <table class="parts" id="parts-table">
+            <thead><tr><th>No.</th><th>Part</th><th>Material</th><th>Mass</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="aside-stack">
+        <div class="note"><h4>The collective designer</h4><p>The Cristal is in the permanent collections of MoMA and the Centre Pompidou, credited to a team. Marx called the workforce that produces something no single hand could produce the collective worker. Design museums are one of the few places where capital admits it.<a class="fn" data-src="moma"></a></p></div>
+        <div class="note"><h4>The vent hole</h4><p>The hole in the cap is a legal artefact: ISO 11540 requires caps that a child can breathe through if one is inhaled. A rule, written after deaths, moulded into every cap since 1991.<a class="fn" data-src="wiki-cristal"></a></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PLATE II ================= -->
+<section class="plate" id="plate-2">
+  <div class="plate-inner">
+    <div class="plate-head">
+      <div class="plate-no">Plate II</div>
+      <h2 class="plate-title">No admittance except on business</h2>
+      <div class="plate-lens">Lens · <b>the hidden abode, the labour process, the working day</b> · chapters 6, 7, 10</div>
+    </div>
+    <figure class="fig">
+      <div class="frame">
+        <div class="two-col" style="align-items:center">
+          <svg id="fig-clock" viewBox="0 0 440 440" role="img" aria-label="A twelve-hour shift clock" style="max-width:440px"></svg>
+          <div>
+            <div class="chips" id="clock-modes">
+              <button class="chip on" type="button" data-mode="manaus">Manaus, 12-hour shift</button>
+              <button class="chip" type="button" data-mode="france">Marne-la-Vallée, 7-hour day</button>
+            </div>
+            <div class="fig-tools"><button class="btn primary" id="run-shift" type="button">Run the shift</button></div>
+            <div class="stats" id="clock-stats" style="margin:18px 0 0">
+              <div class="stat"><div class="v num" data-r="out">0</div><div class="l" data-l="out">products off the line</div></div>
+              <div class="stat"><div class="v num" data-r="per">0</div><div class="l" data-l="per">per worker on shift</div></div>
+              <div class="stat"><div class="v num" data-r="sec">0</div><div class="l">seconds of on-site labour per product <span class="tier tier-C">C</span></div></div>
+            </div>
+            <p class="readout" id="clock-note"></p>
+          </div>
+        </div>
+      </div>
+      <figcaption><span><b>The shift clock.</b> Output figures are BIC’s own; the per-worker arithmetic is ours.</span><span>Sources <a class="fn" data-src="manaus"></a><a class="fn" data-src="eppi"></a></span></figcaption>
+    </figure>
+    <div class="two-col">
+      <div class="prose">
+        <p class="lede">BIC’s plant at Marne-la-Vallée, east of Paris, employs 300 people on 28,000 square metres. Each day it makes 8.5 million balls, 8.5 million tips, 4 million refills, three tonnes of ink and 2.5 million finished writing instruments. Many of the machines were designed and built in the same building. Seventy checks are run on every instrument before it leaves.<a class="fn" data-src="eppi"></a></p>
+        <p>Divide the day’s output by the day’s paid hours and a pen carries about three seconds of on-site labour. That number is the whole argument in miniature: almost nothing of a worker’s day is in any one pen, and almost all of a pen’s price is not the worker’s day.</p>
+        <p>In Manaus, in Brazil’s tax-free zone, BIC’s largest plant runs four twelve-hour shifts, 353 days a year: 830 employees and 220 contractors, 3.7 million products a day across pens, lighters and razors.<a class="fn" data-src="manaus"></a> The average wage in the zone’s industrial park was R$3,780 a month in 2025; more than half of its workers earn at most two minimum wages, R$3,036.<a class="fn" data-src="pim"></a> The zone exists because the federal government forgoes roughly R$30 billion a year in tax to keep factories there.<a class="fn" data-src="zfm"></a> The state, in other words, is on the line too.</p>
+        <blockquote class="marx"><p>We therefore take leave for a time of this noisy sphere, where everything takes place on the surface and in view of all men, and follow them both into the hidden abode of production, on whose threshold there stares us in the face “No admittance except on business.”</p><cite>Capital I, chapter 6 <a class="fn" data-src="marx-c1"></a></cite></blockquote>
+      </div>
+      <div class="aside-stack">
+        <div class="note"><h4>Then and now</h4><p>Gillott’s steel-pen factory in Birmingham employed 1,428 people in 1861, of whom 1,268 were “females from 5 years of age upwards”. Marne-la-Vallée employs 300 and makes 8.5 million balls a day. The dots below are those two workforces at the same scale.<a class="fn" data-src="marx-c1"></a></p></div>
+        <figure class="fig" style="margin:0"><div class="frame" style="padding:14px"><svg id="fig-dots" viewBox="0 0 320 300" role="img" aria-label="Dot plot comparing 1,428 Birmingham pen workers in 1861 with 300 Marne-la-Vallée workers in 2024"></svg></div><figcaption><span>Red: women and girls, from age 5.</span></figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PLATE III ================= -->
+<section class="plate" id="plate-3">
+  <div class="plate-inner">
+    <div class="plate-head">
+      <div class="plate-no">Plate III</div>
+      <h2 class="plate-title">Eight milligrams, two chokepoints</h2>
+      <div class="plate-lens">Lens · <b>means of production, the world market</b> · chapters 4, 7, and Part 8</div>
+    </div>
+    <div class="fig-pair">
+      <figure class="fig">
+        <div class="frame"><svg id="fig-tipsection" viewBox="0 0 800 400" role="img" aria-label="Cross-section of the ballpoint tip with the ball seated in its brass socket"></svg></div>
+        <figcaption><span><b>Section through the tip.</b> The clearance is drawn a hundred times too large.</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="frame"><svg id="fig-shares" viewBox="0 0 600 400" role="img" aria-label="Share of world mine production: tungsten and cobalt, 2025"></svg></div>
+        <figcaption><span><b>Who mines the ball.</b> USGS, 2025 estimates.</span><span><a class="fn" data-src="usgs-w"></a><a class="fn" data-src="usgs-co"></a></span></figcaption>
+      </figure>
+    </div>
+    <div class="two-col">
+      <div class="prose">
+        <p class="lede">The ball is the smallest part and the hardest to make. It is tungsten carbide cemented with cobalt: powders pressed into pellets, sintered in furnaces at Marne-la-Vallée, then ground and lapped to a sphere true within a fraction of a micron, because the socket that holds it leaves a gap of only a few microns for the ink.<a class="fn" data-src="eppi"></a></p>
+        <p>In January 2016 China’s premier complained that a country making 38 billion pens a year could not make its own tips. The balls were fine; the steel of the socket and the Swiss and Japanese machines to cut it were not. A state steelmaker announced its own tip steel a year later, after five years of trying.<a class="fn" data-src="china-tip"></a> That is what a simple object looks like from inside: a small, globally uneven capacity that most countries cannot buy at any price.</p>
+        <p>The tungsten itself is Chinese: 79% of the world’s mine output in 2025, mostly from Jiangxi and Hunan, with Vietnam a distant second. In February 2025 China put export controls on it and the intermediate price doubled.<a class="fn" data-src="usgs-w"></a> The cobalt that binds the grains is Congolese: 74% of the world’s supply, most of it from around Kolwezi, where artisanal diggers average about $7.65 a day, many earn less than the $4.20 legal minimum, and Amnesty documented children hauling 20 to 40 kilogram sacks for $1 to $2.<a class="fn" data-src="usgs-co"></a><a class="fn" data-src="delve"></a><a class="fn" data-src="amnesty"></a> Tungsten is one of the four minerals named in American and European conflict-minerals law.<a class="fn" data-src="conflict"></a></p>
+        <p>The pen holds about eight milligrams of all this, half a milligram of it cobalt. The relations do not scale with the mass. A hundred billion Cristals hold roughly 700 tonnes of tungsten, and every milligram of it passed through the same two places.</p>
+        <blockquote class="marx"><p>The modern history of capital dates from the creation in the 16th century of a world-embracing commerce and a world-embracing market.</p><cite>Capital I, chapter 4 <a class="fn" data-src="marx-c1"></a></cite></blockquote>
+      </div>
+      <div class="aside-stack">
+        <div class="stats" style="margin:0"><div class="stat"><div class="v num">8 mg</div><div class="l">tungsten carbide per pen <span class="tier tier-C">C</span></div></div><div class="stat"><div class="v num">79%</div><div class="l">of the world’s tungsten mined in China, 2025</div></div><div class="stat"><div class="v num red">74%</div><div class="l">of the world’s cobalt mined in Congo, 2025</div></div><div class="stat"><div class="v num">≈700 t</div><div class="l">of tungsten in all Cristals ever sold <span class="tier tier-C">C</span></div></div></div>
+        <div class="note"><h4>Primitive accumulation, ongoing</h4><p>Marx put the “extirpation, enslavement and entombment in mines of the aboriginal population” and “the turning of Africa into a warren for the commercial hunting of black-skins” at the origin of capital. The Congo’s copper belt was Belgian, then Mobutu’s, and its cobalt now flows to Chinese refiners. The ball is the part of the pen where that history is closest to the surface.<a class="fn" data-src="marx-c1"></a></p></div>
+      </div>
+    </div>
+    <div class="chain" id="chain-ball"></div>
+  </div>
+</section>
+
+<!-- ================= PLATE IV ================= -->
+<section class="plate" id="plate-4">
+  <div class="plate-inner">
+    <div class="plate-head">
+      <div class="plate-no">Plate IV</div>
+      <h2 class="plate-title">A quarter of a gram of mountain</h2>
+      <div class="plate-lens">Lens · <b>constant capital, rent, the free gift that is not free</b> · chapters 1, 8; Capital III</div>
+    </div>
+    <figure class="fig">
+      <div class="frame"><svg id="fig-funnel" viewBox="0 0 900 340" role="img" aria-label="Nested circles showing rock moved, ore, concentrate, copper and the finished brass tip, drawn to scale by mass"></svg></div>
+      <figcaption><span><b>Area is mass.</b> Typical grades: 0.6% copper ore, a 3:1 strip ratio, 30% concentrate.</span><span><span class="tier tier-C">C</span> <a class="fn" data-src="model"></a></span></figcaption>
+    </figure>
+    <div class="two-col">
+      <div class="prose">
+        <p class="lede">The tip is brass, about 60% copper and 40% zinc, turned on automatic lathes from wire. Chile mined 23% of the world’s copper in 2025, Congo 14%, Peru 12%; China refined 48% of it. A third of the world’s zinc is Chinese.<a class="fn" data-src="usgs-cu"></a><a class="fn" data-src="usgs-zn"></a></p>
+        <p>A porphyry ore grades around 0.6% copper. With two tonnes of waste rock stripped for every tonne of ore, the 0.15 grams of copper in one tip mean roughly 25 grams of ore and 75 grams of rock moved. The pen weighs 5.8 grams. Its tip moved a hundred grams of the Atacama, a mountain a quarter of a gram at a time.</p>
+        <p>Marx’s word for the brass is constant capital. It transfers its value to the pen and adds nothing new; only the living labour that cuts it adds. But the value the brass transfers is not only labour. It is also rent: the royalty the Chilean treasury charges for the ore body, the dividend that BHP’s shareholders take for owning the hole. The earth gives the copper for free. Nobody else does.</p>
+        <blockquote class="marx"><p>Labour is not the only source of material wealth, of use values produced by labour. As William Petty puts it, labour is its father and the earth its mother.</p><cite>Capital I, chapter 1 <a class="fn" data-src="marx-c1"></a></cite></blockquote>
+      </div>
+      <div class="aside-stack">
+        <div class="note"><h4>The wage at the mine</h4><p>Chile’s minimum wage is CLP 553,553 a month from May 2026, about US$580. Mine wages are multiples of it; the contractors who do much of the hauling and maintenance get the smaller multiples.<a class="fn" data-src="cl-min"></a> The state’s own company, Codelco, is the largest copper miner on earth; the copper that leaves Escondida belongs to BHP, Rio Tinto and a Japanese consortium.</p></div>
+        <div class="note"><h4>Why a chain has branches</h4><p>Zinc joins the copper at the brass mill. The strips below draw a branch as a card that enters from the side. Every branch has branches; Plate IX is about that.</p></div>
+      </div>
+    </div>
+    <div class="chain" id="chain-tip"></div>
+  </div>
+</section>
+
+<!-- ================= PLATE V ================= -->
+<section class="plate" id="plate-5">
+  <div class="plate-inner">
+    <div class="plate-head">
+      <div class="plate-no">Plate V</div>
+      <h2 class="plate-title">Five grams of oil that will outlive you</h2>
+      <div class="plate-lens">Lens · <b>machinery, fixed capital, the metabolism with nature</b> · chapter 15</div>
+    </div>
+    <div class="fig-pair">
+      <figure class="fig">
+        <div class="frame"><svg id="fig-mould" viewBox="0 0 800 420" role="img" aria-label="An injection mould opening and dropping barrels" class="mould-stage"></svg>
+          <div class="fig-tools"><button class="btn primary" id="cycle-mould" type="button">Cycle the mould</button><span class="readout">barrels this session: <b class="num" id="mould-count">0</b></span></div>
+        </div>
+        <figcaption><span><b>The mould.</b> Four cavities drawn; real moulds run dozens, every few seconds, for years.</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="frame"><svg id="fig-timeline" viewBox="0 0 800 420" role="img" aria-label="Log-scale timeline from one day to ten thousand years showing the pen's use life against polystyrene persistence"></svg></div>
+        <figcaption><span><b>Use life against afterlife.</b> Log scale.</span><span><span class="tier tier-C">C</span></span></figcaption>
+      </figure>
+    </div>
+    <div class="two-col">
+      <div class="prose">
+        <p class="lede">The barrel is general-purpose polystyrene, chosen in 1950 because it is clear, cheap and stiff. The cap, tube and plug are polypropylene. Both begin as crude oil or gas.</p>
+        <p>Naphtha is cracked into ethylene and propylene; benzene and ethylene become ethylbenzene, then styrene, then polystyrene pellets; propylene is polymerised into polypropylene. In 2025 the European Union’s crude came from the United States (14.6%), Kazakhstan (12.8%), Norway (12.8%), Libya, Saudi Arabia, Nigeria and Iraq; France alone imported 82 million tonnes.<a class="fn" data-src="eu-oil"></a> Manaus has had its own polystyrene plant since 2002, and Brazil’s Braskem makes polypropylene from Petrobras naphtha, so a Brazilian Cristal can be nearly all Brazilian above the ball.<a class="fn" data-src="innova"></a></p>
+        <p>The mould is where Marx’s machinery chapter lives. A block of hardened steel, cut to a few microns by toolmakers who are themselves a small, scarce trade, it opens and closes every few seconds for years, passing a sliver of its own cost into each barrel. The machine does not create value; it moves value it already contains into the product, faster than any hand could. That is what makes a pen cost 33 cents and not 33 dollars, and it is also what makes 300 people enough.</p>
+        <p>A Cristal is written out in a couple of months of daily use. Polystyrene does not biodegrade on any human timescale. The use-life is three kilometres; the afterlife is measured in centuries. Marx wrote about capital robbing the soil. This is what robbing looks like when the soil is the future.</p>
+        <blockquote class="marx"><p>All progress in capitalistic agriculture is a progress in the art, not only of robbing the labourer, but of robbing the soil.</p><cite>Capital I, chapter 15, section 10 <a class="fn" data-src="marx-c1"></a></cite></blockquote>
+      </div>
+      <div class="aside-stack">
+        <div class="note"><h4>Fixed capital in one sentence</h4><p>The lathe, the press, the furnace and the mould are bought once and used up slowly. Their cost enters the pen as depreciation, a few thousandths of a cent per unit, which is why BIC can afford to build its own machines and why it matters that it does.<a class="fn" data-src="eppi"></a></p></div>
+        <div class="note"><h4>Ten grams of crude</h4><p>Making a gram of polystyrene or polypropylene consumes roughly two grams of oil and gas, feedstock and process energy together. Five grams of polymer, ten of crude, one pen.<a class="fn" data-src="model"></a></p></div>
+      </div>
+    </div>
+    <div class="chain" id="chain-body"></div>
+  </div>
+</section>
+
+<!-- ================= PLATE VI ================= -->
+<section class="plate" id="plate-6">
+  <div class="plate-inner">
+    <div class="plate-head">
+      <div class="plate-no">Plate VI</div>
+      <h2 class="plate-title">Three tonnes a day of a secret</h2>
+      <div class="plate-lens">Lens · <b>science that costs the capitalist nothing</b> · chapter 15, note 23</div>
+    </div>
+    <figure class="fig">
+      <div class="frame"><svg id="fig-ink" viewBox="0 0 900 380" role="img" aria-label="A beaker showing the typical composition of ballpoint ink beside a sealed card for BIC's undisclosed formula"></svg></div>
+      <figcaption><span><b>What a ballpoint ink typically is, and what BIC’s is.</b> Ranges from patents and forensic chemistry.</span><span><a class="fn" data-src="ink-pat"></a><a class="fn" data-src="ink-forensic"></a></span></figcaption>
+    </figure>
+    <div class="two-col">
+      <div class="prose">
+        <p class="lede">BIC makes its own ink, three tonnes a day at Marne-la-Vallée, and has never published the recipe.<a class="fn" data-src="eppi"></a></p>
+        <p>What a ballpoint ink is, in general, is public: a paste of 40 to 70% solvent (benzyl alcohol, phenoxyethanol, glycol ethers), 5 to 30% dye (crystal violet, Victoria blue, copper phthalocyanine), 15 to 35% resin to bind the colour to the paper, and a few percent of fatty acids to keep the ball turning and biocides to keep the paste alive.<a class="fn" data-src="ink-pat"></a><a class="fn" data-src="ink-forensic"></a> The dyes come from Gujarat’s chemical belt and China’s Zhejiang; the benzyl alcohol from toluene; the rosin in the resin from tapped pines in Guangxi and southern Brazil; the oleic acid from tallow or Indonesian palm oil.</p>
+        <p>The chemistry that makes ink dry on paper and not in the socket is a century of published work: German dye chemistry, American polymer science, the forensic labs that now date documents by how the crystal violet has degraded. A firm that keeps its recipe secret is fencing off a small field in a commons it did not plant. Marx noticed the pattern in a footnote.</p>
+        <blockquote class="marx"><p>Science, generally speaking, costs the capitalist nothing, a fact that by no means hinders him from exploiting it.</p><cite>Capital I, chapter 15, note 23 <a class="fn" data-src="marx-c1"></a></cite></blockquote>
+      </div>
+      <div class="aside-stack">
+        <div class="note"><h4>The colour</h4><p>Cristal blue is a violet-leaning blue because crystal violet is in it. The drawings on this page are in black for the world the pen comes from, and in red for everything that counts as surplus.</p></div>
+        <div class="note"><h4>Where the dye belt is</h4><p>Vapi and Ankleshwar in Gujarat rank among India’s most polluted industrial clusters. Skilled minimum wages in the state run around ₹14,000 a month. The blue on your page is partly the colour of that river.<span class="tier tier-C">C</span></p></div>
+      </div>
+    </div>
+    <div class="chain" id="chain-ink"></div>
+  </div>
+</section>
+
+<!-- ================= PLATE VII ================= -->
+<section class="plate" id="plate-7">
+  <div class="plate-inner">
+    <div class="plate-head">
+      <div class="plate-no">Plate VII</div>
+      <h2 class="plate-title">It writes three kilometres. Its parts travelled <span id="km-title">seventy thousand</span>.</h2>
+      <div class="plate-lens">Lens · <b>circulation, merchant capital, the costs of moving things</b> · Capital II and III</div>
+    </div>
+    <figure class="fig">
+      <div class="frame">
+        <svg id="fig-map" viewBox="0 0 1000 520" role="img" aria-label="World map with the routes of the pen's materials to the factory and from the factory to the shelf"></svg>
+        <div class="fig-tools">
+          <span class="readout">Put the shelf in</span>
+          <div class="chips" id="shelf-chips"></div>
+          <span class="readout" id="map-readout"></span>
+        </div>
+      </div>
+      <figcaption><span><b>Great-circle distances along typical routes,</b> summed over every chain on this page. Real sea routes are longer.</span><span><span class="tier tier-C">C</span> <a class="fn" data-src="model"></a></span></figcaption>
+    </figure>
+    <div class="two-col">
+      <div class="prose">
+        <p class="lede">Nothing in the pen was made where the pen was made, and the pen was not made where it was sold.</p>
+        <p>The cartons are corrugated board from Brazilian eucalyptus or Scandinavian spruce. The container was almost certainly welded in China. The ship is crewed largely from the Philippines, the world’s largest supplier of seafarers; the ILO minimum basic wage for an able seafarer is $690 a month from January 2026, for months at a stretch.<a class="fn" data-src="ph-sea"></a><a class="fn" data-src="ilo"></a> Then dockers, truckers, a warehouse picker with a scan gun, a cashier at $16.60 an hour in Chicago or R$1,621 a month in Brazil.<a class="fn" data-src="br-min"></a></p>
+        <p>Marx separated production from circulation for a reason. Moving a pen adds no value to it, but it costs, and the cost is paid out of the surplus made in the factory. The store’s third of the price, the shipping line’s freight, the card network’s two percent are all claims on value created somewhere else, by someone else. The pen does not get better on the boat. It just gets sold.</p>
+        <blockquote class="marx"><p>Commodities are in love with money, but “the course of true love never did run smooth.”</p><cite>Capital I, chapter 3 <a class="fn" data-src="marx-c1"></a></cite></blockquote>
+      </div>
+      <div class="aside-stack">
+        <div class="note"><h4>The sea as the hidden space</h4><p>Allan Sekula spent a career photographing container ports because the sea is where the world market is least visible and most real. Ninety percent of trade by volume goes by ship, crewed by people who are legally nowhere for months.</p></div>
+        <div class="note"><h4>Why the number is a floor</h4><p>The map sums straight lines between typical places. A ship from Xiamen to Le Havre sails around India and through Suez, not through the Himalayas. Every figure here is smaller than the truth.</p></div>
+      </div>
+    </div>
+    <div class="chain" id="chain-road"></div>
+  </div>
+</section>
+
+<!-- ================= PLATE VIII ================= -->
+<section class="plate" id="plate-8">
+  <div class="plate-inner">
+    <div class="plate-head">
+      <div class="plate-no">Plate VIII</div>
+      <h2 class="plate-title">Where thirty-three cents go</h2>
+      <div class="plate-lens">Lens · <b>surplus value, absolute and relative</b> · chapters 9, 12, 15</div>
+    </div>
+    <figure class="fig">
+      <div class="frame">
+        <svg id="fig-flow" viewBox="0 0 1000 460" role="img" aria-label="Flow of one pen's retail price into store margin, card fee, materials, wages, circulation costs, profit, tax and dividends"></svg>
+        <div class="sliders" id="sliders"></div>
+        <div class="stats" id="flow-stats" style="margin:8px 0 0">
+          <div class="stat"><div class="v num" data-r="v">0</div><div class="l">factory wages in the pen (v)</div></div>
+          <div class="stat"><div class="v num" data-r="c">0</div><div class="l">materials, energy, machine wear (c)</div></div>
+          <div class="stat"><div class="v num red" data-r="s">0</div><div class="l">surplus, wherever it goes (s)</div></div>
+          <div class="stat"><div class="v num red" data-r="rate">0</div><div class="l">rate of surplus value, s ÷ v</div></div>
+          <div class="stat"><div class="v num" data-r="sec">0</div><div class="l">seconds of factory labour per pen</div></div>
+        </div>
+        <p class="readout" id="flow-note"></p>
+      </div>
+      <figcaption><span><b>The split.</b> Defaults: BIC’s 2025 gross margin, the stationery division’s 2025 margin, French manufacturing labour cost, Marne-la-Vallée’s output per worker.</span><span><a class="fn" data-src="bic-fy25"></a><a class="fn" data-src="eurostat"></a><a class="fn" data-src="eppi"></a> <span class="tier tier-C">C</span></span></figcaption>
+    </figure>
+    <div class="two-col">
+      <div class="prose">
+        <p class="lede">Take the pen at 33 cents. The store keeps about a third. BIC’s price is about 22 cents; its gross margin in 2025 was 48.8%, so making the pen cost about 11 cents: materials, energy, the wear on the machines, and wages.<a class="fn" data-src="bic-fy25"></a></p>
+        <p>The other 11 cents is gross profit, out of which BIC pays for marketing, logistics, administration and research, and keeps an operating profit; the stationery division’s margin was 7.5% in 2025. Of what is left after tax, 48% belongs to the Bich family, which also holds 63% of the votes.<a class="fn" data-src="bic-urd24"></a> Move the sliders. Under any setting the figures allow, the seconds of labour in the pen are few and the surplus over their wage is a multiple of it. Marx called that multiple the rate of surplus value, and he was careful to say that it is not a matter of anyone’s greed. It is what the arrangement produces when it works.</p>
+        <p>Then consider how the price got here. Marx, in the machinery chapter, uses the steel pen: made by hand in 1820 at £7 4s a gross, by manufacture in 1830 at 8 shillings, by the factory system in the 1860s at 2 to 6 pence. A fall of more than 99% in forty years.<a class="fn" data-src="marx-c1"></a> The Cristal cost 29 cents in 1959, which is $3.20 today; it costs 33 cents now, about 90% cheaper in real terms.<a class="fn" data-src="wiki-cristal"></a> Cheapening the product is how capital raises the surplus without lengthening the day: relative surplus value. Every plate above is a device for it.</p>
+        <blockquote class="marx"><p>Capital is dead labour, that, vampire-like, only lives by sucking living labour, and lives the more, the more labour it sucks.</p><cite>Capital I, chapter 10 <a class="fn" data-src="marx-c1"></a></cite></blockquote>
+      </div>
+      <div class="aside-stack">
+        <figure class="fig" style="margin:0"><div class="frame" style="padding:14px"><svg id="fig-collapse" viewBox="0 0 340 300" role="img" aria-label="Log-scale bars: the price of a steel pen in Birmingham 1820 to 1860s and of a Cristal 1959 to 2026"></svg></div><figcaption><span><b>The collapse of the price.</b> Log scale; pence per pen and cents per pen.</span></figcaption></figure>
+        <div class="note"><h4>What the sliders cannot fix</h4><p>Circulation costs are also wages, of people in marketing, warehouses and offices. Marx counted them as paid out of surplus value rather than producing it, because a pen is not made more useful by being advertised. You may disagree; the model lets you fold them back in by lowering the gross margin.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PLATE IX ================= -->
+<section class="plate" id="plate-9">
+  <div class="plate-inner">
+    <div class="plate-head">
+      <div class="plate-no">Plate IX</div>
+      <h2 class="plate-title">This is what the price is for</h2>
+      <div class="plate-lens">Lens · <b>fetishism, once more, with feeling</b> · chapter 1, section 4</div>
+    </div>
+    <div class="regress">
+      <div>
+        <div class="chain-head"><h3>Open any node. Every node is a commodity.</h3><span class="chain-legend">Typed templates past the researched depth, marked ⟂ where we stopped</span></div>
+        <div class="tree" id="tree"></div>
+        <div class="fig-tools"><span class="readout">opened <b class="num" id="opened">0</b></span><button class="btn" id="skip-checkout" type="button">Skip to the checkout</button></div>
+      </div>
+      <div class="aside-stack">
+        <div class="gauge" id="gauge"></div>
+        <div class="note"><h4>The rule of the tree</h4><p>A part has a material, a machine and people. A machine has steel, copper, chips, toolmakers, an owner and a power supply. People have wages, and wages buy commodities, which have materials, machines and people. The only branch that ends is the unpaid work that gets someone to the shift, and it ends because no ledger records it, not because it is small.</p></div>
+      </div>
+    </div>
+    <div class="return-shelf hidden" id="return-shelf">
+      <div class="stats"><div class="stat"><div class="v num" id="rs-price">$0.33</div><div class="l">the price</div></div><div class="stat"><div class="v num" data-c="commodities">0</div><div class="l">commodities you met</div></div><div class="stat"><div class="v num" data-c="people">0</div><div class="l">kinds of people</div></div><div class="stat"><div class="v num" data-c="countries">0</div><div class="l">countries</div></div><div class="stat"><div class="v num" data-c="km">0</div><div class="l">kilometres, at least</div></div></div>
+    </div>
+    <div class="two-col" style="margin-top:32px">
+      <div class="prose">
+        <p class="lede">Every node above is a commodity, and every commodity has its own tree. The lathe that cut the tip is steel with a mine behind it and controls with a chip fab behind them. The furnace runs on French electricity, two-thirds nuclear, with uranium from Kazakhstan, Niger and Canada. The workers’ wages buy rice, rent, bus fares and school shoes, each with a tree, and the cooking and care that put them back on the line have no price at all.</p>
+        <p>The counter climbs. It does not converge. That is the nausea, and it is not a failure of research: it is the shape of the thing. Marx’s answer was that value “converts every product into a social hieroglyphic”. The price is the hieroglyphic. It is also the anaesthetic. It lets you buy the pen without knowing any of this, and it has to, because nobody could hold all of it and still get through the checkout. The relation between people appears as a relation between a thing and a number, and the number is easier.</p>
+        <p>In 1958 Leonard Read wrote an essay in the voice of a pencil that traced the same kind of tree and concluded that since no single mind could hold it, no one should try to govern it. The pencil was right about the first part. It never asked who owned the tree, who worked in it for how long, who kept the difference, or who wrote the rules. Those questions have answers. They are in the plates above, with footnotes.</p>
+        <blockquote class="marx"><p>It is value, rather, that converts every product into a social hieroglyphic. Later on, we try to decipher the hieroglyphic, to get behind the secret of our own social products.</p><cite>Capital I, chapter 1, section 4 <a class="fn" data-src="marx-c1"></a></cite></blockquote>
+      </div>
+      <div class="aside-stack">
+        <div class="note"><h4>What “I, Pencil” said</h4><p>“Not a single person on the face of this earth knows how to make me.” True. Read’s moral was to leave the market alone. Ours is that not knowing is a product, and someone is paid for it.<a class="fn" data-src="read"></a></p></div>
+        <div class="note"><h4>What we could not trace</h4><p>Which mine, which smelter, which ship. BIC does not publish its suppliers and neither does anyone else in this tree. The plates use the world’s supply where the company’s is unknown, and say so with a tier. The not-knowing is not a gap in the page. It is the subject.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="colophon">
+  <div class="inner">
+    <div>
+      <h3>Method</h3>
+      <p>Facts are tiered A, B or C and footnoted; the Sources panel lists all of them with dates. Company figures are BIC’s own publications and interviews. Mineral shares are USGS estimates for 2025. Wages are public statistics for the place and sector, not for any named employer’s payroll. Where BIC’s suppliers are unknown, which is nearly everywhere, the page shows the world’s supply and says so.</p>
+      <p>Part masses, ore and rock per pen, crude per pen, distances and the entire price split are this page’s estimates, marked C, with their assumptions in Plate VIII and in the model source.</p>
+    </div>
+    <div>
+      <h3>Colophon</h3>
+      <p>Drawn in two inks, black and red. Set in Neue Haas Grotesk, like the rest of this site. No photographs, no logos; the pen is our drawing. Data checked 30 September 2026.</p>
+      <p>Marx is quoted from the Moore and Aveling translation of Capital, Volume I. No passage about a pen and nausea was found there; the steel-pen passage in chapter 15 is real and quoted in Plate VIII.</p>
+      <p>Built with Claude.</p>
+    </div>
+  </div>
+</footer>
+
+<nav class="onward" aria-label="More"><p class="next">The essay<a href="../../../writing/a-transparent-pen/">A Transparent Pen</a></p><p class="all"><a href="../../../writing/">All writing</a></p></nav>
+<footer id="contact" class="end"><div class="sec-head"><h2 class="sec-title">Contact</h2></div><ul><li><a class="mail" href="mailto:contact@antonio-fran.co">contact@antonio-fran.co</a></li><li><a href="https://www.linkedin.com/in/antoniofn">LinkedIn</a></li></ul><p class="fine">© 2026 Antonio Franco</p></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Sources" aria-hidden="true">
+  <div class="drawer-head"><h2>Sources</h2><button class="btn" id="close-sources" type="button">Close</button></div>
+  <div class="tier-key"><span><span class="tier tier-A">A</span> company or primary source</span><span><span class="tier tier-B">B</span> industry or public statistic</span><span><span class="tier tier-C">C</span> this page’s estimate</span></div>
+  <div id="source-list"></div>
+</aside>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
