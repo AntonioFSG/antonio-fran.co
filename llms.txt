@@ -1,0 +1,61 @@
+# Antonio Franco
+
+> Antonio Franco is a Digital Asset Manager working on enterprise DAM platforms since 2019: Brandfolder, Acquia DAM, Adobe Experience Manager and Aprimo. Projects, résumé, photographs and essays.
+
+Current work: Digital Asset Creative Application Engineer at The Aspen Group; Digital Asset Manager (contract) at Chicago Public Schools.
+
+- Role: Digital Asset Manager
+- Platforms: Brandfolder, Iconik, Canva, Aprimo, Acquia DAM, AEM Assets, PhotoShelter
+- Kinds of work: Taxonomy, Metadata, Governance, Automation, Workflow, Usage rights, Migration, Training, Reporting, Leadership
+- Employers and clients: The Aspen Group, Chicago Public Schools, HubSpot, Boston Scientific, iFIT Health and Fitness, Oakland Raiders
+- Education: Bachelor of Arts in Liberal Arts, Southern New Hampshire University; Visual Journalism coursework, Brooks Institute of Photography
+
+This is the personal site of Antonio Franco, Digital Asset Manager. Every fact on it comes from the résumé.
+
+## Résumé
+
+- [Résumé](https://antonio-fran.co/resume/): Digital Asset Manager: enterprise DAM governance, metadata, taxonomy, and automation. Every line is tagged by kind of work and platform.
+- [Résumé (PDF)](https://antonio-fran.co/Antonio-Franco-Resume.pdf): the same résumé as a two-page document.
+
+## Skills
+
+- [Taxonomy and controlled vocabularies](https://antonio-fran.co/skills/taxonomy/): I design and maintain the taxonomies and controlled vocabularies that keep a media library searchable. At Chicago Public Schools my audit found 91 of 202 labels redundant, and at The Aspen Group I authored an OWL/SKOS taxonomy in Protégé.
+- [Metadata management](https://antonio-fran.co/skills/metadata/): I govern a library’s metadata and build the tools that apply it: naming standards, custom fields, alt-text guidelines and auto-tagging. At The Aspen Group a facial-recognition pipeline I built tags new provider headshots and adds each provider’s NPI registry data.
+- [Digital asset management governance](https://antonio-fran.co/skills/governance/): I keep large media libraries in order: who has access, where each asset belongs, what is a duplicate and what a change might break. Recent work includes an access review of 100+ accounts, 3,019 misplaced assets moved to their correct sections, and 1,000+ duplicate and misfiled assets removed.
+- [DAM automation with Python](https://antonio-fran.co/skills/automation/): I write the automation that keeps a library accurate without manual upkeep, mostly in Python and Google Apps Script. One pipeline lands 30+ photo-shoot deliveries a month in Brandfolder with compliant names and verified metadata.
+- [Asset workflow](https://antonio-fran.co/skills/workflow/): I run the path an asset takes from request to delivery, and I look for ways to shorten it. That has included an Asana pipeline handling 20+ requests a month at HubSpot, intake through delivery in Aprimo at Boston Scientific, and a team producing 40,000+ images a week at iFIT.
+- [Usage rights management](https://antonio-fran.co/skills/usage-rights/): I track who appears in a library’s images and whether their license still covers the use. Talent Finder, an app I built at The Aspen Group, checks where contracted models appear across the DAM and the brand websites against their licensing dates. It has flagged 20+ expired or undocumented uses.
+- [DAM migration](https://antonio-fran.co/skills/migration/): I plan and lead moves into a DAM, from mapping the metadata to verifying what arrived. I have led two shared-drive migrations into Brandfolder and worked on a migration from AEM Assets to Widen.
+- [DAM training](https://antonio-fran.co/skills/training/): I teach the people who use a library how to search it and how to add to it. I trained 25+ employees on search and metadata tagging at HubSpot, and at Chicago Public Schools I onboarded the SKYLINE curriculum design team with an upload guide and live training sessions.
+- [DAM reporting](https://antonio-fran.co/skills/reporting/): I report how a library is used, so that content decisions rest on numbers. I report DAM usage to creative operations leadership every month at The Aspen Group, and I build asset-usage dashboards for content planning at Chicago Public Schools.
+- [Team leadership](https://antonio-fran.co/skills/leadership/): I have led a four-person photo asset team, two shared-drive migrations into Brandfolder, and the reorganization of a library of 35,000+ assets.
+- [Brandfolder](https://antonio-fran.co/skills/brandfolder/): Brandfolder is the platform I know best. I have managed it at HubSpot (600+ users), Chicago Public Schools (300+ users, 35,000+ assets) and The Aspen Group (500+ users), and I automate it through its REST API.
+- [Iconik](https://antonio-fran.co/skills/iconik/): At The Aspen Group I manage the Iconik video platform alongside Brandfolder. The photo-shoot pipeline I built routes video over 50 MB to Iconik.
+- [Canva](https://antonio-fran.co/skills/canva/): At HubSpot I managed the company’s Canva asset library alongside its Brandfolder library.
+- [Aprimo](https://antonio-fran.co/skills/aprimo/): At Boston Scientific I coordinated the asset workflow in Aprimo for the medical device marketing division, from intake through delivery, and reviewed every asset against brand standards and metadata requirements.
+- [Acquia DAM (Widen)](https://antonio-fran.co/skills/acquia-dam/): At iFIT I ran the asset flow in Acquia DAM (formerly Widen) for a team producing 40,000+ images a week, and I worked on the migration into it from AEM Assets.
+- [Adobe Experience Manager Assets](https://antonio-fran.co/skills/aem-assets/): At iFIT I managed folder structures, metadata schemas and workflows in Adobe Experience Manager (AEM) Assets, and mapped the metadata for a migration from AEM Assets to Widen.
+- [PhotoShelter](https://antonio-fran.co/skills/photoshelter/): With the Oakland Raiders (now Las Vegas Raiders) I uploaded, tagged, captioned and archived home-game assets in PhotoShelter for real-time distribution.
+
+## Projects
+
+- [Vendor-source ledger](https://antonio-fran.co/files/vendor-source-ledger/): About 98% of 17,000+ Aspen Dental assets traced to their vendor source through a deliverable-ID ledger. (The Aspen Group; Brandfolder)
+- [Taxonomy audit](https://antonio-fran.co/files/taxonomy-audit/): Audited the taxonomy and wrote the rules that recategorize 855 assets. (Chicago Public Schools; Brandfolder)
+- [Headshot auto-tagging](https://antonio-fran.co/files/headshot-auto-tagging/): A facial-recognition pipeline tags new provider headshots and adds each provider's NPI registry data. (The Aspen Group; Brandfolder)
+- [Section reorganization](https://antonio-fran.co/files/section-reorganization/): 3,019 misplaced assets found and moved to their correct sections, after auditing 35,000+ against the official asset-type map. (Chicago Public Schools; Brandfolder)
+- [Self-service upload app](https://antonio-fran.co/files/self-service-upload-app/): A Google Apps Script web app renames legacy Google Drive files, sets metadata and blocks duplicates. (Chicago Public Schools; Brandfolder, Google Apps Script)
+- [Photo-shoot ingestion](https://antonio-fran.co/files/photo-shoot-ingestion/): Snappr photo shoots arrive in Brandfolder with compliant names and metadata. Anything uncertain goes to a review queue. (The Aspen Group; Brandfolder, Snappr vendor API)
+- [Deduplication](https://antonio-fran.co/files/deduplication/): Copies are matched by byte hash, perceptual hash, machine vision and face. Nothing a live page depends on is touched. (The Aspen Group; Brandfolder)
+- [Taxonomy governance](https://antonio-fran.co/files/taxonomy-governance/): A formal OWL/SKOS taxonomy, an audit of every asset's fields, and clean-up campaigns against vocabulary drift. (The Aspen Group; Brandfolder)
+- [Talent Finder](https://antonio-fran.co/files/talent-finder/): An app that tracks contracted talent, their usage rights and consent, and flags uses that are expired or undocumented. (The Aspen Group; Brandfolder, brand websites)
+- [Image-serving governance](https://antonio-fran.co/files/image-serving-governance/): Every custom-field change is vetted against the layer that serves images to the brand websites before it ships. (The Aspen Group; Brandfolder, CDN)
+- [Self-service tools](https://antonio-fran.co/files/self-service-tools/): A headshot portal, a Figma plugin and an operations dashboard, so staff can add compliant assets themselves. (The Aspen Group; Brandfolder)
+- [Workfront integration](https://antonio-fran.co/files/workfront-integration/): Each new shoot opens a Workfront request, and the finished Brandfolder link is posted back on delivery. (The Aspen Group; Brandfolder, Adobe Workfront)
+- [Drive deliverables audit](https://antonio-fran.co/files/drive-deliverables-audit/): Each project's final files in Google Drive, checked one by one against Brandfolder, with a verdict on the team's tracker. (Chicago Public Schools; Brandfolder, Google Drive)
+- [SKYLINE migration](https://antonio-fran.co/files/skyline-migration/): A one-time copy of the upload portal, loaded with the curriculum team's Drive folder and the rules for their files. (Chicago Public Schools; Brandfolder, Google Drive)
+- [Product and SKU tagging](https://antonio-fran.co/files/james-michelle-product-tagging/): Product tags on 24,000+ of a jewelry brand's Air assets, with each product's SKUs filled in automatically. (James Michelle Jewelry; Air, Shopify, Slack)
+
+## Optional
+
+- [Everything as one plain-text file](https://antonio-fran.co/llms-full.txt)
+- [LinkedIn](https://www.linkedin.com/in/antoniofn)

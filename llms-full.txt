@@ -1,0 +1,661 @@
+# Antonio Franco
+
+> Antonio Franco is a Digital Asset Manager working on enterprise DAM platforms since 2019: Brandfolder, Acquia DAM, Adobe Experience Manager and Aprimo. Projects, résumé, photographs and essays.
+
+Current work: Digital Asset Creative Application Engineer at The Aspen Group; Digital Asset Manager (contract) at Chicago Public Schools.
+
+- Role: Digital Asset Manager
+- Platforms: Brandfolder, Iconik, Canva, Aprimo, Acquia DAM, AEM Assets, PhotoShelter
+- Kinds of work: Taxonomy, Metadata, Governance, Automation, Workflow, Usage rights, Migration, Training, Reporting, Leadership
+- Employers and clients: The Aspen Group, Chicago Public Schools, HubSpot, Boston Scientific, iFIT Health and Fitness, Oakland Raiders
+- Education: Bachelor of Arts in Liberal Arts, Southern New Hampshire University; Visual Journalism coursework, Brooks Institute of Photography
+
+## Summary
+
+Digital Asset Manager working on enterprise digital asset management (DAM) platforms since 2019 (Brandfolder, Acquia DAM, Adobe Experience Manager, Aprimo), and in content and asset operations since 2012. Govern naming standards, metadata taxonomy, and controlled vocabularies for four healthcare brands and the 4th largest school district in the US. Report DAM usage to leadership monthly and automate enforcement and usage-rights checks. Led two shared-drive migrations into Brandfolder and a four-person photo asset team.
+
+## Experience
+
+### The Aspen Group (TAG)
+
+Digital Asset Creative Application Engineer, January 2026 – Present
+
+Manage the Brandfolder DAM (500+ users) and Iconik video platform for TAG’s healthcare brands (Aspen Dental, ClearChoice, WellNow, Chapter): 5,000+ provider headshots, clinic photographs, video, and marketing assets for creative, brand, web, and digital teams. Govern the library with controlled vocabularies and verified healthcare metadata, and build its intake, tagging, reconciliation, and reporting automation in Python.
+
+- Built the Snappr photo-shoot pipeline: 30+ deliveries a month land in Brandfolder with compliant names and verified metadata, video over 50 MB is routed to Iconik, and anything uncertain goes to a review queue.
+  - Source ledger: traced about 98% of 17,000+ Aspen Dental assets (up from 13%) and 97% of ClearChoice assets (up from 6%) to their vendor deliverable, with an auditable record of duplicates and gaps.
+  - Workfront: each new shoot opens a request, and the Brandfolder link is posted back on delivery.
+  - Search impact: a BigQuery cohort study compares 214 offices with Snappr photos against 1,020 without.
+- Built Talent Finder, a Talent Information Management (TIM) app that tracks talent, usage rights, and consent.
+  - Rights check: face-matches contracted models across the DAM and brand websites against licensing dates. Flagged 20+ expired or undocumented uses, 16 confirmed live on brand sites, and drives the takedown list.
+- Replaced manual headshot curation with auto-tagging. A facial-recognition pipeline on Brandfolder’s people-tagging API tags new headshots in minutes and adds NPI registry data (name, specialty, credential).
+- Shipped self-service tools for non-technical staff: a portal that places compliant provider headshots in the live library, a Figma plugin that pushes frames into Brandfolder with metadata, and an operations dashboard.
+- Govern taxonomy and metadata quality: authored an OWL/SKOS taxonomy (Protégé), ran library-wide custom-field audits for drift, standardized 2,500+ City values, and corrected the Enterprise Brand field on 790+ assets.
+  - Image serving: vet every metadata field change before it ships, protecting CDN and BFF delivery.
+  - Deduplication: removed 1,000+ duplicate and misfiled assets and sequestered 2,000+ more (30+ GB).
+- Report DAM usage to creative operations leadership monthly, keep a manager-reviewed roadmap, and log the team’s change-management work to Workfront weekly with an unattended job.
+- Migrated shared-drive assets into Brandfolder, planning and leading the move.
+
+### Chicago Public Schools
+
+Digital Asset Manager (Contract), May 2025 – Present
+
+Administer the Brandfolder DAM (35,000+ assets, 30 sections, 19 custom fields) and user permissions (300+ users) for communications, marketing, curriculum, and web teams across 600+ schools. Maintain the file-naming standard and controlled vocabularies.
+
+- Brought 5,000+ files into Brandfolder via a self-service upload app open to all staff: a Google Apps Script web app renames legacy Google Drive files, sets metadata, and blocks duplicates.
+- Led the section reorganization: audited 35,000+ assets against the official asset-type map, found 3,019 misplaced, moved them to their correct sections.
+- Ran an access review of 100+ accounts and removed or downgraded inactive users.
+- Audited the taxonomy (91 of 202 labels redundant), synced the department, asset-type, and vendor vocabularies to Brandfolder’s restricted values, and wrote rules to recategorize 855 assets.
+- Onboarded SKYLINE curriculum design team, published an upload guide, and ran live training sessions.
+- Raised the auto-fixable share of Vendor Ads files from 2.3% to 12.7% with zero false positives: a compliance audit, tuned on 1,868 real filenames, rebuilds names from each asset’s own metadata.
+- Build asset-usage dashboards for content planning, and serve as primary contact for asset requests.
+
+### HubSpot
+
+Digital Asset Manager (Contract), May 2022 – August 2024
+
+Sole DAM manager for the company’s Brandfolder library (600+ users), also managing its Canva asset library: ran the day-to-day asset lifecycle, from upload and tagging through organization and archiving, and developed and maintained the custom metadata taxonomy. Joined Brandfolder vendor reviews, supplying usage data.
+
+- Planned and led a shared-drive migration into Brandfolder and onboarded multiple teams.
+- Expanded the taxonomy to improve search accuracy and support self-service discovery.
+- Authored company-wide alt-text guidelines for accessibility compliance and data consistency.
+- Trained 25+ employees on search and metadata tagging, and published enablement materials.
+- Reported the organization’s most-used metadata keywords to inform content strategy.
+- Cut turnaround for cross-team deliverables with an Asana pipeline handling 20+ requests a month.
+
+### Boston Scientific
+
+Digital Asset Manager (Part-Time), March 2023 – March 2024
+
+Coordinated the asset workflow in Aprimo DAM for the medical device marketing division, from intake through delivery, and reviewed every asset against brand standards and metadata requirements.
+
+### iFIT Health and Fitness
+
+Photo Asset Manager, March 2020 – May 2022
+
+Led the photo asset team (three direct reports) that produced 40,000+ images across 150 workouts each week. Ran the asset flow in Acquia DAM (Widen) and Adobe Experience Manager (AEM) Assets from production to on-time delivery for marketing, product, and content teams, with requests and approvals tracked in Asana.
+
+- Created the workflow documentation and training materials that standardized tagging and data entry for staff and freelancers and trained the team on DAM processes and metadata conventions.
+- Managed folder structures, metadata schemas, and workflows in AEM Assets, and mapped metadata, moved assets, and verified them in a migration from AEM Assets to Widen.
+
+### Oakland Raiders (now Las Vegas Raiders)
+
+Digital Asset Coordinator (Seasonal Contract), April 2019 – February 2020
+
+Uploaded, tagged, captioned, and archived home-game assets in PhotoShelter for real-time distribution.
+
+- Reduced manual errors by automating data entry and introduced taxonomy-based bulk archiving.
+
+### Freelance (Self-Employed)
+
+Asset Coordination and Content Operations, 2012 – 2019
+
+Tagged assets using controlled vocabularies and coordinated deliverables for editorial, travel, and entertainment projects. Clients and publications: TripAdvisor/Viator, The Guardian, BBC, and Deutsche Welle.
+
+## Skills and tools
+
+- Digital Asset Management (DAM) Platforms: Brandfolder (administrator, REST API, vendor support tickets), Iconik, Acquia DAM (formerly Widen), Adobe Experience Manager (AEM) Assets, Aprimo, PhotoShelter
+- Metadata and Taxonomy: Metadata management, custom metadata taxonomy design, controlled-vocabulary governance, file-naming conventions, taxonomy and custom-field audits, alt-text authoring, Protégé
+- DAM Administration and Governance: User access and permissions administration, access reviews, asset migration, asset lifecycle (ingestion, distribution, archiving), talent usage-rights compliance, deduplication
+- Automation and Integrations: Workflow automation, auto-tagging, metadata enrichment, bulk metadata processing, Python, Streamlit, Docker, Google Apps Script, Snappr vendor API, webhooks, National Provider Identifier (NPI) registry, Adobe Workfront, AI-assisted development
+- Training and Enablement: User training and support, team onboarding, workflow documentation
+- Reporting and Analytics: Monthly DAM reporting, Looker Studio, SQL, Excel, asset-usage dashboards
+- Project Management: Smartsheet, Asana, Jira, Airtable, Agile/Scrum, DACI decision framework
+- Creative Tools: Adobe Creative Cloud (Photoshop, InDesign, Illustrator), Figma, Canva
+
+## Education
+
+- Bachelor of Arts in Liberal Arts, Southern New Hampshire University, Manchester, NH (January 2026)
+- Visual Journalism coursework, Brooks Institute of Photography, Santa Barbara, CA (2008)
+
+## Volunteer
+
+- Internet Archive, Citizen Archivist (September 2024 – February 2026): Cataloging, subject tagging, metadata standards for discoverability, and quality assurance on rare and at-risk digitized collections.
+
+## Skills, each with the work that shows it
+
+### Taxonomy and controlled vocabularies
+
+I design and maintain the taxonomies and controlled vocabularies that keep a media library searchable. At Chicago Public Schools my audit found 91 of 202 labels redundant, and at The Aspen Group I authored an OWL/SKOS taxonomy in Protégé.
+
+Page: https://antonio-fran.co/skills/taxonomy/
+Projects: Taxonomy audit; Section reorganization; Taxonomy governance.
+
+### Metadata management
+
+I govern a library’s metadata and build the tools that apply it: naming standards, custom fields, alt-text guidelines and auto-tagging. At The Aspen Group a facial-recognition pipeline I built tags new provider headshots and adds each provider’s NPI registry data.
+
+Page: https://antonio-fran.co/skills/metadata/
+Projects: Taxonomy audit; Headshot auto-tagging; Self-service upload app; Photo-shoot ingestion; Taxonomy governance; Image-serving governance; Self-service tools; Product and SKU tagging.
+
+### Digital asset management governance
+
+I keep large media libraries in order: who has access, where each asset belongs, what is a duplicate and what a change might break. Recent work includes an access review of 100+ accounts, 3,019 misplaced assets moved to their correct sections, and 1,000+ duplicate and misfiled assets removed.
+
+Page: https://antonio-fran.co/skills/governance/
+Projects: Vendor-source ledger; Taxonomy audit; Section reorganization; Deduplication; Taxonomy governance; Talent Finder; Image-serving governance; Drive deliverables audit.
+
+### DAM automation with Python
+
+I write the automation that keeps a library accurate without manual upkeep, mostly in Python and Google Apps Script. One pipeline lands 30+ photo-shoot deliveries a month in Brandfolder with compliant names and verified metadata.
+
+Page: https://antonio-fran.co/skills/automation/
+Projects: Vendor-source ledger; Headshot auto-tagging; Self-service upload app; Photo-shoot ingestion; Deduplication; Self-service tools; Workfront integration; Product and SKU tagging.
+
+### Asset workflow
+
+I run the path an asset takes from request to delivery, and I look for ways to shorten it. That has included an Asana pipeline handling 20+ requests a month at HubSpot, intake through delivery in Aprimo at Boston Scientific, and a team producing 40,000+ images a week at iFIT.
+
+Page: https://antonio-fran.co/skills/workflow/
+Projects: Photo-shoot ingestion; Workfront integration.
+
+### Usage rights management
+
+I track who appears in a library’s images and whether their license still covers the use. Talent Finder, an app I built at The Aspen Group, checks where contracted models appear across the DAM and the brand websites against their licensing dates. It has flagged 20+ expired or undocumented uses.
+
+Page: https://antonio-fran.co/skills/usage-rights/
+Projects: Talent Finder.
+
+### DAM migration
+
+I plan and lead moves into a DAM, from mapping the metadata to verifying what arrived. I have led two shared-drive migrations into Brandfolder and worked on a migration from AEM Assets to Widen.
+
+Page: https://antonio-fran.co/skills/migration/
+Projects: Self-service upload app; SKYLINE migration.
+
+### DAM training
+
+I teach the people who use a library how to search it and how to add to it. I trained 25+ employees on search and metadata tagging at HubSpot, and at Chicago Public Schools I onboarded the SKYLINE curriculum design team with an upload guide and live training sessions.
+
+Page: https://antonio-fran.co/skills/training/
+Projects: SKYLINE migration.
+
+### DAM reporting
+
+I report how a library is used, so that content decisions rest on numbers. I report DAM usage to creative operations leadership every month at The Aspen Group, and I build asset-usage dashboards for content planning at Chicago Public Schools.
+
+Page: https://antonio-fran.co/skills/reporting/
+Projects: Workfront integration.
+
+### Team leadership
+
+I have led a four-person photo asset team, two shared-drive migrations into Brandfolder, and the reorganization of a library of 35,000+ assets.
+
+Page: https://antonio-fran.co/skills/leadership/
+Projects: Section reorganization.
+
+### Brandfolder
+
+Brandfolder is the platform I know best. I have managed it at HubSpot (600+ users), Chicago Public Schools (300+ users, 35,000+ assets) and The Aspen Group (500+ users), and I automate it through its REST API.
+
+Page: https://antonio-fran.co/skills/brandfolder/
+Projects: Vendor-source ledger; Taxonomy audit; Headshot auto-tagging; Section reorganization; Self-service upload app; Photo-shoot ingestion; Deduplication; Taxonomy governance; Talent Finder; Image-serving governance; Self-service tools; Workfront integration; Drive deliverables audit; SKYLINE migration.
+
+### Iconik
+
+At The Aspen Group I manage the Iconik video platform alongside Brandfolder. The photo-shoot pipeline I built routes video over 50 MB to Iconik.
+
+Page: https://antonio-fran.co/skills/iconik/
+Projects: Photo-shoot ingestion; Self-service tools.
+
+### Canva
+
+At HubSpot I managed the company’s Canva asset library alongside its Brandfolder library.
+
+Page: https://antonio-fran.co/skills/canva/
+
+### Aprimo
+
+At Boston Scientific I coordinated the asset workflow in Aprimo for the medical device marketing division, from intake through delivery, and reviewed every asset against brand standards and metadata requirements.
+
+Page: https://antonio-fran.co/skills/aprimo/
+
+### Acquia DAM (Widen)
+
+At iFIT I ran the asset flow in Acquia DAM (formerly Widen) for a team producing 40,000+ images a week, and I worked on the migration into it from AEM Assets.
+
+Page: https://antonio-fran.co/skills/acquia-dam/
+
+### Adobe Experience Manager Assets
+
+At iFIT I managed folder structures, metadata schemas and workflows in Adobe Experience Manager (AEM) Assets, and mapped the metadata for a migration from AEM Assets to Widen.
+
+Page: https://antonio-fran.co/skills/aem-assets/
+
+### PhotoShelter
+
+With the Oakland Raiders (now Las Vegas Raiders) I uploaded, tagged, captioned and archived home-game assets in PhotoShelter for real-time distribution.
+
+Page: https://antonio-fran.co/skills/photoshelter/
+
+## Projects
+
+### Vendor-source ledger
+
+About 98% of 17,000+ Aspen Dental assets can now be traced to the vendor deliverable they came from. It used to be 13%.
+
+About 98% of 17,000+ Aspen Dental assets traced to their vendor source through a deliverable-ID ledger.
+
+- Employer: The Aspen Group
+- Platform: Brandfolder
+- Tools: Python, byte hashing, facial-identity matching, Brandfolder, Snappr and Workfront APIs
+- Kind of work: Governance, automation
+- Page: https://antonio-fran.co/files/vendor-source-ledger/
+
+#### Before
+
+Most assets in the library could not be traced to the specific shoot that produced them. Less than 13% of 17,000+ Aspen Dental photos had a recorded source. With no lineage there was no way to settle a duplicate, a gap or a billing dispute.
+
+#### What I built
+
+A ledger that holds each Brandfolder asset to exactly one vendor deliverable, with Brandfolder's deliverable-ID field as the record that counts.
+
+Where an ID was missing I filled it in by matching in three tiers: first against the ingestion ledger, then by byte hash, then by facial identity. That way an asset someone renamed or re-cropped can still be linked back to its shoot.
+
+A second audit runs alongside the ledger and reconciles Snappr, Workfront and Brandfolder against each other, so that a shoot has one matching record in each system.
+
+#### What changed
+
+Source coverage is now about 98% for Aspen Dental and 97% for ClearChoice. Every asset's origin is on record, and so is every duplicate and every gap. The rest of the governance work depends on that record.
+
+### Taxonomy audit
+
+I audited the taxonomy, then wrote the rules that recategorize 855 assets.
+
+Audited the taxonomy and wrote the rules that recategorize 855 assets.
+
+- Employer: Chicago Public Schools
+- Platform: Brandfolder
+- Kind of work: Taxonomy, governance
+- Page: https://antonio-fran.co/files/taxonomy-audit/
+
+Almost half of the labels, 91 of 202, turned out to be redundant. I also synced the department, asset-type and vendor terms to Brandfolder's controlled vocabulary. This resulted in easier search and a more organized archive.
+
+### Headshot auto-tagging
+
+I replaced manual headshot curation with auto-tagging. A new headshot is now tagged in seconds.
+
+A facial-recognition pipeline tags new provider headshots and adds each provider's NPI registry data.
+
+- Employer: The Aspen Group
+- Platform: Brandfolder
+- Tools: Python, facial recognition, Brandfolder people-tagging API, NPI registry API
+- Kind of work: Metadata, automation
+- Page: https://antonio-fran.co/files/headshot-auto-tagging/
+
+#### Before
+
+Every headshot had to be tagged with the right provider and then given that provider's healthcare data: NPI, specialty, credential. It was done by hand, it did not scale, and it carried errors forward, because the NPIs on the provider pages were sometimes wrong.
+
+#### What I built
+
+A facial-recognition pipeline on Brandfolder's people-tagging API identifies and tags a new headshot in seconds. The facial recognition data works as a duplicate key, one that survives a rename or a crop.
+
+On top of that sits a provider ledger matched by face. It maps each person to their National Provider Identifier (NPI) and adds specialty and credential from the NPI registry. The data is validated against the face, so a wrong value in an existing field is not simply trusted and copied along.
+
+#### What changed
+
+Headshots now arrive attributed to the right provider and carrying registry-verified data. Nobody has to curate or tag them by hand.
+
+### Section reorganization
+
+3,019 assets were sitting in the wrong section. I found them by auditing 35,000+ against the official asset-type map, and moved them to the right one.
+
+3,019 misplaced assets found and moved to their correct sections, after auditing 35,000+ against the official asset-type map.
+
+- Employer: Chicago Public Schools
+- Platform: Brandfolder
+- Kind of work: Taxonomy, governance
+- Page: https://antonio-fran.co/files/section-reorganization/
+
+Chicago Public Schools' library is divided into 30 sections. I led the reorganization. We used an automated rules based if-then approach where values had followed already existing published documantation
+
+### Self-service upload app
+
+Any member of staff can bring files into Brandfolder through a self-service upload app. So far 5,000+ have come in that way.
+
+A Google Apps Script web app renames legacy Google Drive files, sets metadata and blocks duplicates.
+
+- Employer: Chicago Public Schools
+- Platform: Brandfolder, Google Apps Script
+- Kind of work: Metadata, automation
+- Page: https://antonio-fran.co/files/self-service-upload-app/
+
+It is a Google Apps Script web app. It renames legacy Google Drive files, sets their metadata and blocks duplicates.
+
+### Photo-shoot ingestion
+
+I automated the ingestion of 30+ photo-shoot deliveries a month, from the vendor to the live library.
+
+Snappr photo shoots arrive in Brandfolder with compliant names and metadata. Anything uncertain goes to a review queue.
+
+- Employer: The Aspen Group
+- Platform: Brandfolder, Snappr vendor API
+- Tools: Python, Snappr vendor API, webhooks, Brandfolder REST API, reverse geocoding, Iconik API
+- Kind of work: Metadata, automation
+- Page: https://antonio-fran.co/files/photo-shoot-ingestion/
+
+#### Before
+
+Aspen Dental and Clear Choice commission 30+ professional photo shoots a month through Snappr, across hundreds of clinic locations. Every delivery used to be downloaded, renamed, tagged and filed by hand. It was slow and inconsistent, and there was no way to audit it afterwards.
+
+#### What I built
+
+The pipeline learns of a new delivery three ways: a webhook, polling, and a reconciler that runs every night. It checks Brandfolder itself to see what has already come in, so the same shoot is never ingested twice.
+
+Each delivery then goes through a compliance engine that:
+
+- generates filenames and metadata to the brand's naming convention
+- parses facility codes from the booking data
+- turns the shoot's GPS coordinates into a city and state when the title has no location
+- sends a shoot booked under one brand's account but belonging to another to the right brand
+- puts anything it is unsure of in a "Needs Review" queue for a person to sign off
+
+Video over Brandfolder's 50 MB limit goes to Iconik, TAG's video platform, and lands in the right project folder.
+
+#### What changed
+
+Shoots now arrive compliant and searchable without anyone touching them, and the exceptions are caught on the way in. The [Workfront integration](../workfront-integration/) and the [deliverable ledger](../vendor-source-ledger/) were both built on top of this pipeline later.
+
+### Deduplication
+
+I removed 1,000+ duplicate and misfiled assets and set 2,000+ more aside for review. Every step can be reverted.
+
+Copies are matched by byte hash, perceptual hash, machine vision and face. Nothing a live page depends on is touched.
+
+- Employer: The Aspen Group
+- Platform: Brandfolder
+- Tools: Python, byte hashing, perceptual hashing, machine-vision similarity, facial identity, CDN log analysis
+- Kind of work: Governance, automation
+- Page: https://antonio-fran.co/files/deduplication/
+
+#### Before
+
+Years of uploads had left the library with thousands of duplicate and misfiled assets. They took up storage and cluttered search. Deleting them blind was not an option, because the same library feeds live websites.
+
+#### What I built
+
+A dedup system that matches in layers: exact byte hash, perceptual hash (pHash), machine-vision similarity and facial identity. Between them they catch a copy even after it has been renamed or cropped.
+
+Before anything is touched, each candidate is checked against the CDN serving logs, so nothing that currently feeds a live site is removed. Every action is backed up and can be reverted. A scan of the whole DAM recurs, to catch what comes in later.
+
+#### What changed
+
+1,000+ confirmed duplicate and misfiled assets are gone. The recurring scan has found 2,000+ more (30+ GB), which are set aside for review, each with a full backup and a way back.
+
+### Taxonomy governance
+
+I modeled the company's vocabulary as a formal ontology, and I audit every asset in the library for drift from it.
+
+A formal OWL/SKOS taxonomy, an audit of every asset's fields, and clean-up campaigns against vocabulary drift.
+
+- Employer: The Aspen Group
+- Platform: Brandfolder
+- Tools: Protégé (OWL/SKOS), Python, Brandfolder API, machine-vision tagging
+- Kind of work: Taxonomy, governance
+- Page: https://antonio-fran.co/files/taxonomy-governance/
+
+#### Why
+
+Controlled vocabularies drift. Custom fields fill up with inconsistent values, and healthcare metadata has to stay accurate across four brands.
+
+#### What I built
+
+#### An ontology
+
+The company's vocabulary is modeled in Protégé as a formal OWL/SKOS taxonomy. Terms now have defined relationships to each other, where before there was a flat list of labels.
+
+#### An audit of the whole library
+
+A scan checks every asset's custom fields for completeness, consistency and drift from the vocabulary. It surfaces the bad values: malformed NPIs, a provider paired with the wrong NPI, entries that are not in the vocabulary at all.
+
+#### Clean-up campaigns
+
+I standardized 2,500+ City values to one "City, ST" format and corrected the required Enterprise Brand field on 790+ assets. I introduced a Room/Area Type field that is filled in tiers: from the filename first, then by machine vision, then by manual override. I also wrote the official legend that maps filename prefixes to asset types.
+
+#### What changed
+
+Search across the four brands now runs on metadata that is governed and can be audited, and the healthcare data in it can be trusted.
+
+### Talent Finder
+
+I built Talent Finder, an internal app that tracks who is licensed, for how long, and where their likeness is actually appearing.
+
+An app that tracks contracted talent, their usage rights and consent, and flags uses that are expired or undocumented.
+
+- Employer: The Aspen Group
+- Platform: Brandfolder, brand websites
+- Tools: Python, Streamlit, facial recognition, web-usage crawling, Brandfolder API
+- Kind of work: Usage rights, compliance
+- Page: https://antonio-fran.co/files/talent-finder/
+
+#### Before
+
+Contracted models and talent are licensed for a set period, and a use that is expired or undocumented is a legal exposure. Nothing tracked who was licensed, for how long, or where their likeness was actually showing up.
+
+#### What I built
+
+Talent Finder is a running internal application that tracks talent, usage rights and consent.
+
+Its compliance engine matches contracted talent by face across the DAM and the live brand websites, then compares what it finds with their licensing dates. It has flagged 20+ expired or undocumented uses so far, 16 of them confirmed by eye as live on the Aspen Dental and ClearChoice sites, and it drives a takedown list sorted into tiers.
+
+#### The larger idea
+
+I also used the app to argue that this work is a discipline of its own. I call it Talent Information Management, or TIM: a system of record for people and their likeness rights that the brand governs, a sibling to DAM, MAM and PIM.
+
+I wrote the category design document and built a concept site for it. As far as my research went, the framing is new. The existing tools are owned by the talent, and what differs here is that the enterprise holds the record.
+
+#### What changed
+
+A legal risk that used to be handled case by case is now a managed process, with evidence behind every flag.
+
+### Image-serving governance
+
+No custom-field change ships until it has been checked against what the brand websites need to serve their images.
+
+Every custom-field change is vetted against the layer that serves images to the brand websites before it ships.
+
+- Employer: The Aspen Group
+- Platform: Brandfolder, CDN
+- Tools: Python, Brandfolder API, CDN log analysis, BFF query layer
+- Kind of work: Governance
+- Page: https://antonio-fran.co/files/image-serving-governance/
+
+#### The risk
+
+TAG's websites serve provider and clinic images through a CDN and a Backend for Frontend (BFF) layer. That layer keys off specific Brandfolder custom fields: Provider ID, Enterprise Brand, Facility Code and Website Ready.
+
+A careless edit to one of them can break image serving across tens of thousands of live pages without any error showing.
+
+#### What I did
+
+I set a standing rule that any custom-field change is vetted against the BFF before it ships, and I mapped exactly which fields drive live serving. I also built tooling that detects over-tagging and reverts bad edits.
+
+To know what is really being served I read the CDN activity logs, since a crawl alone does not show it. The same logs gate the [dedup](../deduplication/) and clean-up work, so nothing live is ever removed.
+
+#### What changed
+
+Image serving on the live sites stayed stable through a large metadata clean-up, and every field change is checked before it ships.
+
+### Self-service tools
+
+Staff can add assets to the library themselves, and the tools make sure that what goes in is compliant.
+
+A headshot portal, a Figma plugin and an operations dashboard, so staff can add compliant assets themselves.
+
+- Employer: The Aspen Group
+- Platform: Brandfolder
+- Tools: Python, Streamlit, Figma Plugin API, Docker Compose, Brandfolder, Iconik and Workfront APIs
+- Kind of work: Tools, automation
+- Page: https://antonio-fran.co/files/self-service-tools/
+
+#### Why
+
+Every upload that has to pass through a DAM manager is a bottleneck. I wanted providers, designers and project managers to be able to add assets themselves, with the tool doing the compliance work.
+
+#### Built
+
+#### Headshot upload portal
+
+The tool starts from the provider's identity. A photo goes in, and a fully compliant asset lands directly in the live Care Providers library for Aspen Dental and ClearChoice, with its name, fields and date stamp generated automatically.
+
+#### Figma to Brandfolder uploader
+
+A Figma plugin with a local proxy pushes design frames straight into Brandfolder with structured metadata.
+
+#### Operations dashboard
+
+A Streamlit console with a snapshot builder, a job runner and gated action panels. It is packaged with Docker Compose so it can run on a shared server, and it comes with a read-only export bundle for coworkers.
+
+#### Next
+
+An Iconik to Brandfolder headshot uploader is designed and waiting to be built. I am also testing a one-click upload from Workfront to Brandfolder for project managers.
+
+#### What changed
+
+The DAM is moving away from a single gatekeeper. The tools enforce compliance themselves, so it no longer rests on someone reviewing each upload.
+
+### Workfront integration
+
+I connected the DAM to Adobe Workfront. A new shoot opens its own request, and the finished Brandfolder link is posted back when it delivers.
+
+Each new shoot opens a Workfront request, and the finished Brandfolder link is posted back on delivery.
+
+- Employer: The Aspen Group
+- Platform: Brandfolder, Adobe Workfront
+- Tools: Python, Adobe Workfront API, launchd scheduling, headless automation
+- Kind of work: Integration, automation
+- Page: https://antonio-fran.co/files/workfront-integration/
+
+#### Before
+
+Creative work was tracked in Adobe Workfront and the assets lived in Brandfolder, with nothing linking the two. Work was invisible to leadership unless someone wrote it up by hand.
+
+#### What I built
+
+The integration runs in both directions. Each new shoot opens a Workfront request automatically. When the shoot is delivered, the finished Brandfolder link is posted back onto the project's closeout task.
+
+For the governance side, a headless job reads our work and logs it to Workfront every week. The log is a change-management worklog with a three-level risk model (T0, T1, T2), kept alongside a living summary of each initiative. Leadership gets a continuous, accurate record, and nobody has to type it.
+
+An hourly "delivered sweep" works as a safety net. It does not depend on the ledger, so it can close out projects even when the main scheduler is down.
+
+#### What changed
+
+Project management and asset delivery are now one loop, and leadership can audit the function's work as it happens.
+
+### Drive deliverables audit
+
+I checked whether the finished files of 250+ Marketing projects in Google Drive had actually made it into Brandfolder.
+
+Each project's final files in Google Drive, checked one by one against Brandfolder, with a verdict on the team's tracker.
+
+- Employer: Chicago Public Schools
+- Platform: Brandfolder, Google Drive
+- Tools: Python, Brandfolder API, Google Drive API, Google Sheets, machine vision
+- Kind of work: Audit, governance
+- Page: https://antonio-fran.co/files/drive-deliverables-audit/
+
+#### The question
+
+Every Marketing project at CPS keeps its finished files in a "final deliverables" folder in Google Drive, and the team tracks the projects in a shared sheet hundreds of rows long. Nobody knew how many of those finished files had actually made it into Brandfolder. I checked, project by project, and wrote the answer into the tracker.
+
+The team set the scope. Only files sitting directly in a project's final deliverables folder count, so a Legacy Files subfolder is left out, and nothing made before July 1, 2022. The date comes from each file's name, because Brandfolder's own upload dates all show the day of the bulk migration.
+
+#### Matching
+
+A Drive file is matched on its attachment filename in Brandfolder. The display names there were often half-finished, with placeholders like DESC and DATE still in them.
+
+The first version searched Brandfolder by each project's code. It missed about 300 files whose Brandfolder copy had been filed under a different project's code. So I indexed every attachment in the library (12,797 assets, leaving out the editorial photo archive and B-roll, which never hold final deliverables) and matched each Drive file against all of it.
+
+#### Checking by eye
+
+Two files can share a name and still be different versions, so I rendered each Drive file next to its Brandfolder thumbnail and compared them. In a sample, every exact-name match was the same file, 7 out of 7. The looser matches were mixed, and none of them counted as confirmed until two independent visual checks agreed.
+
+The checks cut both ways. Fifteen Professional Learning logos had been paired with another department's logos and turned out to be absent. A logo filed in Brandfolder with no project code at all turned out to be present.
+
+I only checked what could change a verdict. A project with some confirmed files and some missing ones is partly present, whatever the uncertain files turn out to be.
+
+#### The verdicts
+
+Each project got one label in the tracker: validated, partially present, missing entirely, empty FD (the folder exists but holds nothing) or no FD (there is no folder). That came to about 180 department projects and 77 school projects, with more than 9,000 files checked.
+
+Of the 77 school projects, 5 were fully in Brandfolder, 49 partly and 12 not at all, and 11 had nothing in their deliverables folder. Some gaps were real ones: five new schools' 2026 brand packages were not in the DAM at all.
+
+Colleagues re-sort the shared tracker as they work, so every label was checked against its project's code after it was written. A row number is not an address on that sheet.
+
+#### What changed
+
+The team makes the final call for every project with evidence behind it: a spreadsheet linking each file, its match, and a link to the Brandfolder asset card. Missing files are listed, so the uploads can be planned.
+
+### SKYLINE migration
+
+I onboarded the SKYLINE curriculum design team and set up the move of their Google Drive library into Brandfolder: 3,938 files in 39 upload batches.
+
+A one-time copy of the upload portal, loaded with the curriculum team's Drive folder and the rules for their files.
+
+- Employer: Chicago Public Schools
+- Platform: Brandfolder, Google Drive
+- Tools: Google Apps Script, Python, Brandfolder API, Google Drive API
+- Kind of work: Migration, onboarding
+- Page: https://antonio-fran.co/files/skyline-migration/
+
+#### Before
+
+SKYLINE is the district's curriculum. Its design team kept years of work in one large Google Drive folder: final files next to drafts, working files, stock photos, video, and copies of things already in Brandfolder under older names.
+
+#### Taking stock
+
+I started with an inventory of the folder and a short list of rules for what goes in. No Getty stock photos, no working files, no website design drafts, nothing from before the 2022-23 school year, and video handled on its own. A Google Doc or Slides file goes in once as a PDF and once as its Word or PowerPoint version, both on the same asset.
+
+That left 3,938 files, which I sorted into 39 upload batches. Many were already in Brandfolder under older names and tags.
+
+#### A portal for one project
+
+The live upload app serves the whole district, so I made a one-time copy of it for SKYLINE with the batches loaded in. Picking a batch fills in the names, department, Teamwork ID, asset type and source. A few rules apply only here:
+
+- The original creation dates were lost, so a file is dated the day it was uploaded to Google Drive.
+- Icons and event photos have no text, so they carry no language.
+- Descriptions are tidied: "ReflectAssess black 256px" becomes "Reflect Assess Black".
+- A file that is already in Brandfolder is not uploaded twice. Once the bytes match, the existing copy is given exactly the name and fields the portal would give it.
+
+Big batches go through in groups, 20 renames or 50 uploads at a time, so none of them runs into Apps Script's six-minute limit.
+
+Alongside the portal I onboarded the curriculum design team, with an upload guide and live training sessions.
+
+#### The audit
+
+On 6 November I audited the Skyline collection, 1,827 assets, against the portal's own rules. 783 of the 804 new uploads were clean: the names follow the formula, every field matches the name, and there are no duplicates.
+
+The audit also found 365 Skyline assets sitting outside the collection, 304 of them in B-roll. It flagged one batch, before anyone ran it, that would have renamed 13 promo videos after their title pictures. At the time of the audit, the 534 older copies (uploaded between 2024 and September 2025) were queued for the batches that rename and re-tag them in place.
+
+#### What changed
+
+The curriculum team's work sits in the DAM under the same naming formula and fields as the rest of the library, and the team has a guide for adding its own.
+
+### Product and SKU tagging
+
+24,000+ of James Michelle's 98,000+ Air assets are tagged by product, and their SKUs fill in from the catalogue on their own.
+
+Product tags on 24,000+ of a jewelry brand's Air assets, with each product's SKUs filled in automatically.
+
+- Client: James Michelle Jewelry
+- Platform: Air, Shopify, Slack
+- Tools: Python, Air API, Shopify catalogue data, perceptual image hashing, Slack webhooks, a desktop app for Mac and Windows
+- Kind of work: Freelance: metadata, automation
+- Page: https://antonio-fran.co/files/james-michelle-product-tagging/
+
+#### Before
+
+James Michelle keeps about 98,800 photographs, videos and campaign files in Air. There was no dependable way to pull up every shot of one ring: the workspace's Product Title field held placeholder values and little else. Air also can't make one field fill in another, so even a tagged asset would not carry its SKUs. Usage-rights end dates sat in a field that nobody was watching.
+
+#### What I built
+
+Product fields fed by the Shopify catalogue export. One product per asset drives the SKUs, and separate hero and supporting tags cover shots that show several pieces. A sync reads the product tag and writes every SKU variant into the SKU field. The catalogue file is the source of truth, so a change there reaches Air on the next run.
+
+Then I tagged the back catalogue in passes, the surest first. Most tags came from the board an asset sat in. The rest came from file names, from file names matched against Shopify's product images, and last from comparing the pictures themselves with Shopify's product photos. Matches I couldn't trust were marked UNCERTAIN instead of guessed.
+
+The client's team runs it all from a small desktop app, on Mac or Windows, without a terminal. The app also checks usage rights every morning. A Slack channel hears about an asset 60, 30 and 7 days before its rights end, and again on the day. After that the asset moves to a dated Expired board on its own.
+
+#### What changed
+
+24,000+ assets carry a product tag, and their SKUs come from the catalogue without anyone typing them in. The rights check covers 1,600+ assets with an end date on their rights. The first check found 33 assets whose rights had already run out, still sitting on active boards.
