@@ -496,22 +496,44 @@ mark{background:var(--red);color:#fff;padding:0 0.06em}
   .poster.go .g-bars rect{transition:transform 0.4s cubic-bezier(0.2,0.7,0.1,1);transition-delay:calc(var(--i) * 16ms)}
   .poster.go .g-share .part{transition:stroke-dasharray 0.9s cubic-bezier(0.2,0.7,0.1,1)}
   /* Page to page, the old page fades into the new (Chrome, Edge, Safari 18.2 and later; elsewhere pages change as usual).
-     Opening a card: it grows into the cover of its page, and shrinks back on the way out. A plate in the card's own colour
-     does the growing; the card's words fade out early and the page's fade in late, so the two sizes of type never show together.
-     cards.js names the one card that matches ("poster") and sets the plate's colour (data-vt on the root element). */
+     Opening a card: it grows into the cover of its page, and shrinks back on the way out. cards.js names the parts and says
+     which way it goes (data-vt-dir on the root element) and in which colour (data-vt).
+     The plate: a box in the card's colour that grows from the card to the cover. Nothing in it is stretched: the card's own
+     words stay their size, pinned to its corner, and fade as it leaves (opening) or lands (closing).
+     The drawing and the title travel with it, each from its place on the card to its place on the cover. The sharp, large
+     picture is the one shown for most of the way: it takes over early when opening and hands back late when closing.
+     The cover's other words fade in place, once the plate is under them (opening) or before it leaves (closing).
+     The top line never moves; it changes colour as the plate passes beneath it. */
   @view-transition{navigation:auto}
   .cover.proj{view-transition-name:poster}
-  ::view-transition-group(root){animation-duration:0.3s}
-  ::view-transition-group(poster){overflow:clip;animation-duration:0.5s;animation-timing-function:cubic-bezier(0.3,0,0.1,1)}
+  ::view-transition-group(*){animation-duration:0.3s}
+  html[data-vt-dir="open"]{--vt:0.52s}
+  html[data-vt-dir="close"]{--vt:0.46s}
+  html[data-vt-dir]::view-transition-group(poster),html[data-vt-dir]::view-transition-group(poster-art),html[data-vt-dir]::view-transition-group(poster-title){animation-duration:var(--vt);animation-timing-function:cubic-bezier(0.3,0,0.1,1)}
+  /* the rest of the page: what is left goes first and what follows comes a little after, so two pages of words barely meet */
+  html[data-vt-dir]::view-transition-old(root){animation:vt-out calc(var(--vt) * 0.36) linear both}
+  html[data-vt-dir]::view-transition-new(root){animation:vt-in calc(var(--vt) * 0.46) linear calc(var(--vt) * 0.24) both}
+  ::view-transition-group(poster-art),::view-transition-group(poster-title),::view-transition-group(poster-head),::view-transition-group(poster-sub){z-index:1}
+  ::view-transition-group(poster-top){z-index:2}
+  ::view-transition-group(poster){overflow:clip}
   html[data-vt="red"]::view-transition-group(poster){background:var(--red)}
   html[data-vt="black"]::view-transition-group(poster){background:#000}
   html[data-vt="white"]::view-transition-group(poster){background:#fff}
-  ::view-transition-old(poster),::view-transition-new(poster){width:100%;height:100%;object-fit:cover;object-position:0 0;overflow:clip;mix-blend-mode:normal}
-  ::view-transition-old(poster){animation:vt-out 0.16s linear both}
-  ::view-transition-new(poster){animation:vt-in 0.26s linear 0.24s both}
-  /* a cover or card with no partner on the other page fades with the rest of the page */
-  ::view-transition-old(poster):only-child{animation:vt-out 0.3s linear both}
-  ::view-transition-new(poster):only-child{animation:vt-in 0.3s linear both}
+  ::view-transition-old(poster),::view-transition-new(poster){width:100%;height:100%;object-fit:none;object-position:0 0;mix-blend-mode:normal}
+  html[data-vt-dir]::view-transition-old(poster){animation:vt-out calc(var(--vt) * 0.2) linear both}
+  html[data-vt-dir]::view-transition-new(poster){animation:vt-in calc(var(--vt) * 0.28) linear calc(var(--vt) * 0.72) both}
+  /* two pictures of the same thing, one fading out as the other fades in: added together they stay solid */
+  html[data-vt-dir]::view-transition-old(poster-art),html[data-vt-dir]::view-transition-new(poster-art),html[data-vt-dir]::view-transition-old(poster-title),html[data-vt-dir]::view-transition-new(poster-title),html[data-vt-dir]::view-transition-old(poster-top),html[data-vt-dir]::view-transition-new(poster-top){mix-blend-mode:plus-lighter}
+  html[data-vt-dir="open"]::view-transition-old(poster-art),html[data-vt-dir="open"]::view-transition-old(poster-title){animation:vt-out calc(var(--vt) * 0.3) linear both}
+  html[data-vt-dir="open"]::view-transition-new(poster-art),html[data-vt-dir="open"]::view-transition-new(poster-title){animation:vt-in calc(var(--vt) * 0.3) linear both}
+  html[data-vt-dir="close"]::view-transition-old(poster-art),html[data-vt-dir="close"]::view-transition-old(poster-title){animation:vt-out calc(var(--vt) * 0.3) linear calc(var(--vt) * 0.62) both}
+  html[data-vt-dir="close"]::view-transition-new(poster-art),html[data-vt-dir="close"]::view-transition-new(poster-title){animation:vt-in calc(var(--vt) * 0.3) linear calc(var(--vt) * 0.62) both}
+  html[data-vt-dir="open"]::view-transition-new(poster-sub),html[data-vt-dir="open"]::view-transition-new(poster-head){animation:vt-in calc(var(--vt) * 0.36) linear calc(var(--vt) * 0.5) both}
+  html[data-vt-dir="close"]::view-transition-old(poster-sub),html[data-vt-dir="close"]::view-transition-old(poster-title):only-child{animation:vt-out calc(var(--vt) * 0.2) linear both}
+  html[data-vt-dir="open"]::view-transition-old(poster-top){animation:vt-out calc(var(--vt) * 0.12) linear calc(var(--vt) * 0.5) both}
+  html[data-vt-dir="open"]::view-transition-new(poster-top){animation:vt-in calc(var(--vt) * 0.12) linear calc(var(--vt) * 0.5) both}
+  html[data-vt-dir="close"]::view-transition-old(poster-top){animation:vt-out calc(var(--vt) * 0.12) linear calc(var(--vt) * 0.1) both}
+  html[data-vt-dir="close"]::view-transition-new(poster-top){animation:vt-in calc(var(--vt) * 0.12) linear calc(var(--vt) * 0.1) both}
   @keyframes vt-out{to{opacity:0}}
   @keyframes vt-in{from{opacity:0}}
 }

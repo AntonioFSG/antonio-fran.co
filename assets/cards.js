@@ -2,7 +2,7 @@
    What it does, all of it optional: without it the cards are plain links.
    1. First seen in a visit: a card's number counts up, a word is drawn in, the red dots fill.
    2. Read before: the card says "Opened" (kept in this browser only, nothing is sent anywhere).
-   3. Opening and closing: tells the page-to-page transition which card grows into, or shrinks back from, a project's cover.
+   3. Opening and closing: names the parts of the card that grow into, or shrink back from, a project's cover.
    4. A project's cover leads back to the Files page: coming from there, it goes back to the place on the wall that was left.
    The styles are in site.css ("Card states" and the last block). */
 (function () {
@@ -19,37 +19,86 @@
   }
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Opening and closing. The cover of a project page and one card share the name "poster", so the browser draws one growing
-     into the other. Any other change of page drops the name and gets the plain fade. */
-  function carry(e, other) {
+  /* Opening and closing. A card and the cover of its page are the same poster at two sizes, so the browser draws one growing
+     into the other. The parts that both have are named in pairs and travel: the plate ("poster"), the drawing or figure
+     ("poster-art") and the title ("poster-title", when it breaks into the same lines in both). The top line ("poster-top")
+     stays where it is. The cover's line under the drawing ("poster-sub"), and a title that breaks differently ("poster-head"),
+     have no partner: they fade in last, in place. Any other change of page gets the plain fade.
+     The page being left says what it named (kept for the tab, for a few seconds), so the page that follows pairs up only
+     when there is something to pair with. */
+  var HAND = 'af-vt', named = [];
+  function give(el, name, width) {
+    if (!el) return;
+    el.style.viewTransitionName = name;
+    if (width) el.style.width = width;   /* a box as wide as its words, so the small one and the large one scale alike */
+    named.push(el);
+  }
+  function drop() {
+    named.forEach(function (el) { el.style.viewTransitionName = ''; el.style.width = ''; });
+    named = []; root.removeAttribute('data-vt'); root.removeAttribute('data-vt-dir');
+  }
+  /* how a title is set: its words, where they break into lines, and the width of the longest line */
+  function setting(el) {
+    var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), r = document.createRange();
+    var n, i, box, count = 0, top = null, left = Infinity, right = -Infinity, breaks = [];
+    while ((n = walk.nextNode())) for (i = 0; i < n.length; i++, count++) {
+      r.setStart(n, i); r.setEnd(n, i + 1); box = r.getBoundingClientRect();
+      if (!box.height) continue;
+      if (top !== null && box.top > top + box.height / 2) breaks.push(count);
+      top = box.top; left = Math.min(left, box.left); right = Math.max(right, box.right);
+    }
+    return { sig: el.textContent.trim() + '|' + breaks.join(','), width: right > left ? Math.ceil(right - left) + 1 + 'px' : '' };
+  }
+  function leave(note) { note.t = Date.now(); try { sessionStorage.setItem(HAND, JSON.stringify(note)); } catch (e) {} }
+  function taken() {
+    try {
+      var note = JSON.parse(sessionStorage.getItem(HAND) || 'null'); sessionStorage.removeItem(HAND);
+      return note && Date.now() - note.t < 4000 ? note : null;
+    } catch (e) { return null; }
+  }
+  function carry(e, other, leaving) {
     var vt = e.viewTransition; if (!vt) return;
     /* a transition the browser skips or drops is not an error */
     [vt.ready, vt.finished, vt.updateCallbackDone].forEach(function (pr) { if (pr && pr.catch) pr.catch(function () {}); });
-    var cover = document.querySelector('.cover.proj'), tone = '';
+    drop(); vt.finished.then(drop, drop);
+    var cover = document.querySelector('.cover.proj'), note = leaving ? null : taken(), tone = '', title, set, pair;
     if (cover) {
-      /* on a project page: pair up only with a page of cards */
-      var base = (/^(.*\/)files\/[a-z0-9-]+\/(?:index\.html)?$/.exec(location.pathname) || [])[1], to = path(other).replace(/index\.html$/, '');
-      var onCards = !!base && (to === base || to === base + 'files/');
-      if (!onCards) { cover.style.viewTransitionName = 'none'; vt.finished.then(function () { cover.style.viewTransitionName = ''; }, function () {}); return; }
+      /* a project page pairs up only with a page of cards: the one it is leaving for, or the one that named this card */
+      var slug = slugOf(location.href);
+      if (leaving) {
+        var base = (/^(.*\/)files\/[a-z0-9-]+\/(?:index\.html)?$/.exec(location.pathname) || [])[1], to = path(other).replace(/index\.html$/, '');
+        pair = !!base && (to === base || to === base + 'files/');
+      } else pair = !!note && note.from === 'cards' && note.slug === slug;
+      if (!pair) { give(cover, 'none'); return; }
+      title = cover.querySelector('h1'); set = setting(title);
+      var art = cover.querySelector('.dots,.gfx,.bigfig');
+      give(art, 'poster-art', art && art.classList.contains('bigfig') ? 'fit-content' : '');
+      give(cover.querySelector('.bigsub'), 'poster-sub');
+      give(cover.querySelector('.top'), 'poster-top');
+      if (leaving) { give(title, 'poster-title', set.width); leave({ from: 'cover', slug: slug, sig: set.sig }); return; }
+      if (note.sig === set.sig) give(title, 'poster-title', set.width); else give(title, 'poster-head');
       tone = (/\bt-(red|black|white)\b/.exec(cover.className) || [])[1] || '';
+      root.setAttribute('data-vt-dir', 'open');
     } else {
-      /* on a page of cards: name the card of the project being opened or left, if it is one of those shown */
-      var p = posterFor(slugOf(other));
+      /* a page of cards: the card of the project being opened or left, if it is one of those in sight */
+      if (!leaving && !(note && note.from === 'cover')) return;
+      var p = posterFor(leaving ? slugOf(other) : note.slug);
       if (!p || p.offsetParent === null) return;
-      var art = p.querySelector('article'), box = art.getBoundingClientRect();
+      var card = p.querySelector('article'), box = card.getBoundingClientRect();
       if (box.bottom <= 0 || box.top >= innerHeight) return;   /* out of sight: the page just fades */
-      art.style.viewTransitionName = 'poster';
+      var fig = card.querySelector('.dots,.gfx,.fig'); title = p.querySelector('.pt'); set = setting(title);
+      give(card, 'poster');
+      give(fig, 'poster-art', fig && fig.classList.contains('fig') ? 'fit-content' : '');
+      give(document.querySelector('.top'), 'poster-top');
+      if (leaving) { give(title, 'poster-title', set.width); leave({ from: 'cards', slug: slugOf(other), sig: set.sig }); return; }
+      if (note.sig === set.sig) give(title, 'poster-title', set.width);
       tone = (/\bp-(red|black|white)\b/.exec(p.className) || [])[1] || '';
-      vt.finished.then(function () { art.style.viewTransitionName = ''; }, function () {});
+      root.setAttribute('data-vt-dir', 'close');
     }
     if (tone) root.setAttribute('data-vt', tone);
-    vt.finished.then(function () { root.removeAttribute('data-vt'); }, function () {});
   }
-  addEventListener('pageswap', function (e) { carry(e, e.activation && e.activation.entry && e.activation.entry.url); });
-  addEventListener('pagereveal', function (e) {
-    var nav = window.navigation && navigation.activation;
-    carry(e, nav && nav.from && nav.from.url);
-  });
+  addEventListener('pageswap', function (e) { carry(e, e.activation && e.activation.entry && e.activation.entry.url, true); });
+  addEventListener('pagereveal', function (e) { carry(e, '', false); });
 
   /* The cover of a project page is a link to the Files page. If that is the page the visitor came from, go back to it instead
      of loading it afresh, so the wall returns where it was left and the cover shrinks into its card. */
