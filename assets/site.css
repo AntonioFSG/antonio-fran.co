@@ -514,25 +514,26 @@ mark{background:var(--red);color:#fff;padding:0 0.06em}
   /* the rest of the page: what is left goes first and what follows comes a little after, so two pages of words barely meet */
   html[data-vt-dir]::view-transition-old(root){animation:vt-out calc(var(--vt) * 0.36) linear both}
   html[data-vt-dir]::view-transition-new(root){animation:vt-in calc(var(--vt) * 0.46) linear calc(var(--vt) * 0.24) both}
-  ::view-transition-group(poster-art),::view-transition-group(poster-title),::view-transition-group(poster-head),::view-transition-group(poster-sub){z-index:1}
+  ::view-transition-group(poster-art),::view-transition-group(poster-title),::view-transition-group(poster-head),::view-transition-group(poster-sub),::view-transition-group(poster-note),::view-transition-group(poster-word){z-index:1}
   ::view-transition-group(poster-top){z-index:2}
   ::view-transition-group(poster){overflow:clip}
   html[data-vt="red"]::view-transition-group(poster){background:var(--red)}
   html[data-vt="black"]::view-transition-group(poster){background:#000}
   html[data-vt="white"]::view-transition-group(poster){background:#fff}
-  ::view-transition-old(poster),::view-transition-new(poster){width:100%;height:100%;object-fit:none;object-position:0 0;transform-origin:0 0;mix-blend-mode:normal}
+  ::view-transition-old(poster),::view-transition-new(poster){width:100%;height:100%;object-fit:none;object-position:0 0;mix-blend-mode:normal}
   html[data-vt-glide]::view-transition-old(poster),html[data-vt-glide]::view-transition-new(poster){object-fit:fill}
-  html[data-vt-dir]::view-transition-old(root),html[data-vt-dir]::view-transition-new(root){mix-blend-mode:normal}
+  /* a card's other words (its line under the drawing, a title with no partner on the cover) travel apart from the plate, which
+     is then plain colour: gone first on the way in, back last on the way out, as when they were part of the plate's picture */
+  html[data-vt-dir="open"]::view-transition-old(poster-note){animation:vt-out calc(var(--vt) * 0.2) linear both}
+  html[data-vt-dir="close"]::view-transition-new(poster-note),html[data-vt-dir="close"]::view-transition-new(poster-word){animation:vt-in calc(var(--vt) * 0.28) linear calc(var(--vt) * 0.72) both}
   html[data-vt-dir]::view-transition-old(poster){animation:vt-out calc(var(--vt) * 0.2) linear both}
   html[data-vt-dir]::view-transition-new(poster){animation:vt-in calc(var(--vt) * 0.28) linear calc(var(--vt) * 0.72) both}
-  /* the drawing and the title are the same picture at two sizes: the new one fades in over the old, which leaves once it is covered */
-  html[data-vt-dir]::view-transition-old(poster-art),html[data-vt-dir]::view-transition-new(poster-art),html[data-vt-dir]::view-transition-old(poster-title),html[data-vt-dir]::view-transition-new(poster-title){mix-blend-mode:normal}
-  html[data-vt-dir="open"]::view-transition-old(poster-art),html[data-vt-dir="open"]::view-transition-old(poster-title){animation:vt-out 1ms linear calc(var(--vt) * 0.3) both}
+  /* two pictures of the same thing, one fading out as the other fades in: added together they stay solid */
+  html[data-vt-dir]::view-transition-old(poster-art),html[data-vt-dir]::view-transition-new(poster-art),html[data-vt-dir]::view-transition-old(poster-title),html[data-vt-dir]::view-transition-new(poster-title),html[data-vt-dir]::view-transition-old(poster-top),html[data-vt-dir]::view-transition-new(poster-top){mix-blend-mode:plus-lighter}
+  html[data-vt-dir="open"]::view-transition-old(poster-art),html[data-vt-dir="open"]::view-transition-old(poster-title){animation:vt-out calc(var(--vt) * 0.3) linear both}
   html[data-vt-dir="open"]::view-transition-new(poster-art),html[data-vt-dir="open"]::view-transition-new(poster-title){animation:vt-in calc(var(--vt) * 0.3) linear both}
-  html[data-vt-dir="close"]::view-transition-old(poster-art),html[data-vt-dir="close"]::view-transition-old(poster-title){animation:vt-out 1ms linear calc(var(--vt) * 0.92) both}
+  html[data-vt-dir="close"]::view-transition-old(poster-art),html[data-vt-dir="close"]::view-transition-old(poster-title){animation:vt-out calc(var(--vt) * 0.3) linear calc(var(--vt) * 0.62) both}
   html[data-vt-dir="close"]::view-transition-new(poster-art),html[data-vt-dir="close"]::view-transition-new(poster-title){animation:vt-in calc(var(--vt) * 0.3) linear calc(var(--vt) * 0.62) both}
-  /* the top line is two pictures cross-fading: added together they stay solid */
-  html[data-vt-dir]::view-transition-old(poster-top),html[data-vt-dir]::view-transition-new(poster-top){mix-blend-mode:plus-lighter}
   html[data-vt-dir="open"]::view-transition-new(poster-sub),html[data-vt-dir="open"]::view-transition-new(poster-head){animation:vt-in calc(var(--vt) * 0.36) linear calc(var(--vt) * 0.5) both}
   html[data-vt-dir="close"]::view-transition-old(poster-sub),html[data-vt-dir="close"]::view-transition-old(poster-title):only-child{animation:vt-out calc(var(--vt) * 0.2) linear both}
   html[data-vt-dir="open"]::view-transition-old(poster-top){animation:vt-out calc(var(--vt) * 0.12) linear calc(var(--vt) * 0.5) both}

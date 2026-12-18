@@ -4,6 +4,7 @@
    2. Read before: the card says "Opened" (kept in this browser only, nothing is sent anywhere).
    3. Opening and closing: names the parts of the card that grow into, or shrink back from, a project's cover.
    4. A project's cover leads back to the Files page: coming from there, it goes back to the place on the wall that was left.
+      A project opened from the Résumé page ("See the project") leads back to the Résumé instead, at the place that was left.
    The styles are in site.css ("Card states" and the last block). */
 (function () {
   'use strict';
@@ -23,10 +24,11 @@
      into the other. The parts that both have are named in pairs and travel: the plate ("poster"), the drawing or figure
      ("poster-art") and the title ("poster-title", when it breaks into the same lines in both). The top line ("poster-top")
      stays where it is. The cover's line under the drawing ("poster-sub"), and a title that breaks differently ("poster-head"),
-     have no partner: they fade in last, in place. Any other change of page gets the plain fade.
+     have no partner: they fade in last, in place. The card's own line under the drawing ("poster-note") has none either: it
+     goes first, and comes back last, as does a card's title that breaks differently from the cover's ("poster-word"). Any other change of page gets the plain fade.
      The page being left says what it named (kept for the tab, for a few seconds), so the page that follows pairs up only
      when there is something to pair with. */
-  var HAND = 'af-vt', named = [], hold = null;
+  var HAND = 'af-vt', named = [], rides = [];
   function give(el, name, width) {
     if (!el) return;
     el.style.viewTransitionName = name;
@@ -36,46 +38,43 @@
   function drop() {
     named.forEach(function (el) { el.style.viewTransitionName = ''; el.style.width = ''; });
     named = []; root.removeAttribute('data-vt'); root.removeAttribute('data-vt-dir'); root.removeAttribute('data-vt-glide');
-    if (hold) { hold.cancel(); hold = null; }
+    rides.forEach(function (an) { an.cancel(); }); rides = [];
   }
   /* Left to itself, the browser moves each travelling part by giving its box a new width and height at every frame. That is
      work for the page's own thread, and on a large or busy screen it stutters. glide() asks for the same movement as a scale
-     of a box that already has its final size, which the graphics card does on its own. The plate's first words (the card's
-     when opening, the cover's when closing) get the opposite scale while they fade, so they keep their size. A browser that
-     cannot do any of this keeps its own way of moving, untouched. */
-  function curve(easing) {
-    var m = /cubic-bezier\(([^)]+)\)/.exec(easing || ''), c = m ? m[1].split(',').map(Number) : easing === 'linear' ? [0, 0, 1, 1] : [0.25, 0.1, 0.25, 1];
-    function at(a, b, t) { return 3 * (1 - t) * (1 - t) * t * a + 3 * (1 - t) * t * t * b + t * t * t; }
-    return function (x) {
-      for (var lo = 0, hi = 1, i = 0, t; i < 24; i++) { t = (lo + hi) / 2; if (at(c[0], c[2], t) < x) lo = t; else hi = t; }
-      return at(c[1], c[3], (lo + hi) / 2);
-    };
-  }
+     of a box that already has its final size, which the graphics card does on its own. No words are reshaped by it: the
+     drawing and the title grow by one figure across and down, exactly as the browser grows them, and only the plate, which
+     is plain colour, changes shape. That is why a card's other words (its line under the drawing, and a title with no
+     partner on the cover) are named apart from the plate: they ride with the plate's corner, at their own size.
+     A browser that cannot do any of this keeps its own way of moving, untouched. */
   function glide() {
     if (!document.getAnimations) return;
+    var plate = null;
     document.getAnimations().forEach(function (an) {
       var fx = an.effect, name = fx && fx.pseudoElement, m = name && /^::view-transition-group\((poster[a-z-]*)\)$/.exec(name);
       if (!m || !fx.getKeyframes || !fx.setKeyframes) return;
       var was = fx.getKeyframes(), from = was[0], w = from && parseFloat(from.width), h = from && parseFloat(from.height);
       if (!w || !h || !from.transform || from.transform === 'none') return;
       try {
-        /* with the size no longer animated, the box reads as the size it ends at */
-        fx.setKeyframes([{ offset: 0, easing: from.easing, transform: from.transform }]);
-        var end = getComputedStyle(root, name), sx = w / parseFloat(end.width), sy = h / parseFloat(end.height);
+        /* with nothing animated, the box reads as it will be at the end */
+        fx.setKeyframes([]);
+        var end = getComputedStyle(root, name), to = end.transform, sx = w / parseFloat(end.width), sy = h / parseFloat(end.height);
         /* the scale is measured from the box's top left corner, which this site's stylesheet sets: without it (an older copy
            of the stylesheet still in the visitor's browser), leave the movement alone */
         if (!/^0px 0px/.test(end.transformOrigin) || !(sx > 0 && sy > 0 && isFinite(sx) && isFinite(sy))) throw 0;
+        if (m[1] !== 'poster') sy = sx;
         fx.setKeyframes([{ offset: 0, easing: from.easing, transform: from.transform + ' scale(' + sx + ',' + sy + ')' }]);
-        if (m[1] !== 'poster') return;
-        var ease = curve(from.easing), frames = [0, 0.02, 0.04, 0.06, 0.08, 0.1, 0.13, 0.16, 0.2, 0.25].map(function (f) {
-          var k = ease(f);
-          return { offset: f, transform: 'scale(' + sx / (sx + (1 - sx) * k) + ',' + sy / (sy + (1 - sy) * k) + ')' };
-        });
-        frames.push({ offset: 1, transform: frames[frames.length - 1].transform });
-        hold = root.animate(frames, { pseudoElement: '::view-transition-old(poster)', duration: fx.getComputedTiming().duration, fill: 'both' });
-        root.setAttribute('data-vt-glide', '');
+        if (m[1] === 'poster') { plate = { from: from.transform, to: to, easing: from.easing, time: fx.getComputedTiming().duration }; root.setAttribute('data-vt-glide', ''); }
       } catch (err) { try { fx.setKeyframes(was); } catch (e2) {} }
     });
+    if (!plate) return;
+    try {
+      var a = new DOMMatrix(plate.from), b = new DOMMatrix(plate.to), by = (b.e - a.e) + 'px ' + (b.f - a.f) + 'px', back = (a.e - b.e) + 'px ' + (a.f - b.f) + 'px';
+      ['poster-note', 'poster-word'].forEach(function (n) {
+        rides.push(root.animate(root.getAttribute('data-vt-dir') === 'close' ? [{ translate: back }, { translate: '0px 0px' }] : [{ translate: '0px 0px' }, { translate: by }],
+          { pseudoElement: '::view-transition-group(' + n + ')', duration: plate.time, easing: plate.easing, fill: 'both' }));
+      });
+    } catch (err) {}
   }
   /* how a title is set: its words, where they break into lines, and the width of the longest line */
   function setting(el) {
@@ -129,9 +128,10 @@
       var fig = card.querySelector('.dots,.gfx,.fig'); title = p.querySelector('.pt'); set = setting(title);
       give(card, 'poster');
       give(fig, 'poster-art', fig && fig.classList.contains('fig') ? 'fit-content' : '');
+      give(card.querySelector('.sub'), 'poster-note');
       give(document.querySelector('.top'), 'poster-top');
       if (leaving) { give(title, 'poster-title', set.width); leave({ from: 'cards', slug: slugOf(other), sig: set.sig }); return; }
-      if (note.sig === set.sig) give(title, 'poster-title', set.width);
+      if (note.sig === set.sig) give(title, 'poster-title', set.width); else give(title, 'poster-word');
       tone = (/\bp-(red|black|white)\b/.exec(p.className) || [])[1] || '';
       root.setAttribute('data-vt-dir', 'close');
     }
@@ -167,13 +167,26 @@
   })();
 
   /* The cover of a project page is a link to the Files page. If that is the page the visitor came from, go back to it instead
-     of loading it afresh, so the wall returns where it was left and the cover shrinks into its card. */
+     of loading it afresh, so the wall returns where it was left and the cover shrinks into its card.
+     A visitor who came from the Résumé page (its "See the project" links) is led back there instead: lead() points the cover's
+     link at the Résumé when the project page opens, and the click then goes back to it in the same way. */
+  function before() {
+    var nav = window.navigation, cur = nav && nav.currentEntry, list = nav && nav.entries ? nav.entries() : [];
+    var prev = cur && cur.index > 0 ? list[cur.index - 1] : null;
+    return prev && prev.url ? path(prev.url).replace(/index\.html$/, '') : '';
+  }
+  function lead() {
+    var a = document.querySelector('.cover.proj .back'), base = (/^(.*\/)files\/[a-z0-9-]+\/(?:index\.html)?$/.exec(location.pathname) || [])[1];
+    if (!a || !base) return;
+    var resume = base + 'resume/', ref = '';
+    try { var from = new URL(document.referrer); if (from.origin === location.origin) ref = from.pathname.replace(/index\.html$/, ''); } catch (e) {}
+    if (before() !== resume && ref !== resume) return;
+    a.setAttribute('href', resume); a.setAttribute('aria-label', 'Back to R\u00e9sum\u00e9'); a.setAttribute('title', 'Back to R\u00e9sum\u00e9');
+  }
   addEventListener('click', function (e) {
     var a = e.target && e.target.closest && e.target.closest('.cover.proj .back');
     if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    var nav = window.navigation, cur = nav && nav.currentEntry, list = nav && nav.entries ? nav.entries() : [];
-    var prev = cur && cur.index > 0 ? list[cur.index - 1] : null;
-    if (prev && prev.url && path(prev.url).replace(/index\.html$/, '') === path(a.href)) { e.preventDefault(); history.back(); }
+    if (before() === path(a.href)) { e.preventDefault(); history.back(); }
   });
 
   function countUp(el, from, to, tail) {
@@ -201,7 +214,7 @@
   function cards() {
     var here = slugOf(location.href);
     if (here) add(localStorage, OPENED, here);
-    mark();
+    mark(); lead();
     var arrived = read(sessionStorage, ARRIVED), page = location.pathname;
     var list = [].slice.call(document.querySelectorAll('.poster')), watch = [];
     list.forEach(function (p) {
