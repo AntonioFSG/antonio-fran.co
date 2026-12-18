@@ -87,7 +87,10 @@
       if (top !== null && box.top > top + box.height / 2) breaks.push(count);
       top = box.top; left = Math.min(left, box.left); right = Math.max(right, box.right);
     }
-    return { sig: el.textContent.trim() + '|' + breaks.join(','), width: right > left ? Math.ceil(right - left) + 1 + 'px' : '' };
+    /* the words are measured as drawn, and a card being pressed is drawn a little smaller than it is laid out: the width is
+       wanted as laid out, or the box comes out too narrow and the title breaks onto a second line */
+    var drawn = el.getBoundingClientRect().width, laid = el.offsetWidth, k = laid && drawn && Math.abs(drawn - laid) > 0.5 ? drawn / laid : 1;
+    return { sig: el.textContent.trim() + '|' + breaks.join(','), width: right > left ? Math.ceil((right - left) / k) + 1 + 'px' : '' };
   }
   function leave(note) { note.t = Date.now(); try { sessionStorage.setItem(HAND, JSON.stringify(note)); } catch (e) {} }
   function taken() {
