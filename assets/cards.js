@@ -4,7 +4,8 @@
    2. Read before: the card says "Opened" (kept in this browser only, nothing is sent anywhere).
    3. Opening and closing: names the parts of the card that grow into, or shrink back from, a project's cover.
    4. A project's cover leads back to the Files page: coming from there, it goes back to the place on the wall that was left.
-      A project opened from the Résumé page ("See the project") leads back to the Résumé instead, at the place that was left.
+      A project opened from the Résumé page or a skill page ("See the project") leads back to that page instead, at the
+      place that was left.
    The styles are in site.css ("Card states" and the last block). */
 (function () {
   'use strict';
@@ -168,20 +169,29 @@
 
   /* The cover of a project page is a link to the Files page. If that is the page the visitor came from, go back to it instead
      of loading it afresh, so the wall returns where it was left and the cover shrinks into its card.
-     A visitor who came from the Résumé page (its "See the project" links) is led back there instead: lead() points the cover's
-     link at the Résumé when the project page opens, and the click then goes back to it in the same way. */
+     A visitor who came from the Résumé page or a skill page (their "See the project" links) is led back there instead:
+     lead() points the cover's link at that page when the project page opens, and the click then goes back to it in the same
+     way. A skill page leaves its name in the browser's session storage, for the link's label. */
   function before() {
     var nav = window.navigation, cur = nav && nav.currentEntry, list = nav && nav.entries ? nav.entries() : [];
     var prev = cur && cur.index > 0 ? list[cur.index - 1] : null;
     return prev && prev.url ? path(prev.url).replace(/index\.html$/, '') : '';
   }
   function lead() {
-    var a = document.querySelector('.cover.proj .back'), base = (/^(.*\/)files\/[a-z0-9-]+\/(?:index\.html)?$/.exec(location.pathname) || [])[1];
+    var here = location.pathname.replace(/index\.html$/, ''), h1 = document.querySelector('h1');
+    if (/\/skills\/[a-z0-9-]+\/$/.test(here)) { try { if (h1) sessionStorage.setItem('af-name:' + here, h1.textContent.trim()); } catch (e) {} return; }
+    var a = document.querySelector('.cover.proj .back'), base = (/^(.*\/)files\/[a-z0-9-]+\/$/.exec(here) || [])[1];
     if (!a || !base) return;
-    var resume = base + 'resume/', ref = '';
+    var ref = '', back = '', name = '';
     try { var from = new URL(document.referrer); if (from.origin === location.origin) ref = from.pathname.replace(/index\.html$/, ''); } catch (e) {}
-    if (before() !== resume && ref !== resume) return;
-    a.setAttribute('href', resume); a.setAttribute('aria-label', 'Back to R\u00e9sum\u00e9'); a.setAttribute('title', 'Back to R\u00e9sum\u00e9');
+    /* the page before this one in the tab's history, else the page whose link was followed */
+    [before(), ref].forEach(function (p) {
+      var rest = !back && p.indexOf(base) === 0 ? p.slice(base.length) : '';
+      if (rest === 'resume/') { back = p; name = 'R\u00e9sum\u00e9'; }
+      else if (/^skills\/[a-z0-9-]+\/$/.test(rest)) { back = p; try { name = sessionStorage.getItem('af-name:' + p) || ''; } catch (e) {} name = name || 'the skill page'; }
+    });
+    if (!back) return;
+    a.setAttribute('href', back); a.setAttribute('aria-label', 'Back to ' + name); a.setAttribute('title', 'Back to ' + name);
   }
   addEventListener('click', function (e) {
     var a = e.target && e.target.closest && e.target.closest('.cover.proj .back');
