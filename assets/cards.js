@@ -26,7 +26,7 @@
      have no partner: they fade in last, in place. Any other change of page gets the plain fade.
      The page being left says what it named (kept for the tab, for a few seconds), so the page that follows pairs up only
      when there is something to pair with. */
-  var HAND = 'af-vt', named = [];
+  var HAND = 'af-vt', named = [], hold = null;
   function give(el, name, width) {
     if (!el) return;
     el.style.viewTransitionName = name;
@@ -35,7 +35,47 @@
   }
   function drop() {
     named.forEach(function (el) { el.style.viewTransitionName = ''; el.style.width = ''; });
-    named = []; root.removeAttribute('data-vt'); root.removeAttribute('data-vt-dir');
+    named = []; root.removeAttribute('data-vt'); root.removeAttribute('data-vt-dir'); root.removeAttribute('data-vt-glide');
+    if (hold) { hold.cancel(); hold = null; }
+  }
+  /* Left to itself, the browser moves each travelling part by giving its box a new width and height at every frame. That is
+     work for the page's own thread, and on a large or busy screen it stutters. glide() asks for the same movement as a scale
+     of a box that already has its final size, which the graphics card does on its own. The plate's first words (the card's
+     when opening, the cover's when closing) get the opposite scale while they fade, so they keep their size. A browser that
+     cannot do any of this keeps its own way of moving, untouched. */
+  function curve(easing) {
+    var m = /cubic-bezier\(([^)]+)\)/.exec(easing || ''), c = m ? m[1].split(',').map(Number) : easing === 'linear' ? [0, 0, 1, 1] : [0.25, 0.1, 0.25, 1];
+    function at(a, b, t) { return 3 * (1 - t) * (1 - t) * t * a + 3 * (1 - t) * t * t * b + t * t * t; }
+    return function (x) {
+      for (var lo = 0, hi = 1, i = 0, t; i < 24; i++) { t = (lo + hi) / 2; if (at(c[0], c[2], t) < x) lo = t; else hi = t; }
+      return at(c[1], c[3], (lo + hi) / 2);
+    };
+  }
+  function glide() {
+    if (!document.getAnimations) return;
+    document.getAnimations().forEach(function (an) {
+      var fx = an.effect, name = fx && fx.pseudoElement, m = name && /^::view-transition-group\((poster[a-z-]*)\)$/.exec(name);
+      if (!m || !fx.getKeyframes || !fx.setKeyframes) return;
+      var was = fx.getKeyframes(), from = was[0], w = from && parseFloat(from.width), h = from && parseFloat(from.height);
+      if (!w || !h || !from.transform || from.transform === 'none') return;
+      try {
+        /* with the size no longer animated, the box reads as the size it ends at */
+        fx.setKeyframes([{ offset: 0, easing: from.easing, transform: from.transform }]);
+        var end = getComputedStyle(root, name), sx = w / parseFloat(end.width), sy = h / parseFloat(end.height);
+        /* the scale is measured from the box's top left corner, which this site's stylesheet sets: without it (an older copy
+           of the stylesheet still in the visitor's browser), leave the movement alone */
+        if (!/^0px 0px/.test(end.transformOrigin) || !(sx > 0 && sy > 0 && isFinite(sx) && isFinite(sy))) throw 0;
+        fx.setKeyframes([{ offset: 0, easing: from.easing, transform: from.transform + ' scale(' + sx + ',' + sy + ')' }]);
+        if (m[1] !== 'poster') return;
+        var ease = curve(from.easing), frames = [0, 0.02, 0.04, 0.06, 0.08, 0.1, 0.13, 0.16, 0.2, 0.25].map(function (f) {
+          var k = ease(f);
+          return { offset: f, transform: 'scale(' + sx / (sx + (1 - sx) * k) + ',' + sy / (sy + (1 - sy) * k) + ')' };
+        });
+        frames.push({ offset: 1, transform: frames[frames.length - 1].transform });
+        hold = root.animate(frames, { pseudoElement: '::view-transition-old(poster)', duration: fx.getComputedTiming().duration, fill: 'both' });
+        root.setAttribute('data-vt-glide', '');
+      } catch (err) { try { fx.setKeyframes(was); } catch (e2) {} }
+    });
   }
   /* how a title is set: its words, where they break into lines, and the width of the longest line */
   function setting(el) {
@@ -96,9 +136,35 @@
       root.setAttribute('data-vt-dir', 'close');
     }
     if (tone) root.setAttribute('data-vt', tone);
+    vt.ready.then(function () { try { glide(); } catch (err) {} }, function () {});
   }
   addEventListener('pageswap', function (e) { carry(e, e.activation && e.activation.entry && e.activation.entry.url, true); });
   addEventListener('pagereveal', function (e) { carry(e, '', false); });
+
+  /* On a server the next page takes a moment to arrive, and nothing moves until it has. So a page of this site is asked for
+     as soon as the pointer rests on its link, or the mouse button or a finger goes down on it: the click then finds it in the
+     browser's own store. Each page once every few minutes, and not on a connection that asked to save data. A request
+     still on its way when the visitor leaves is dropped, so this page can be kept whole for the way back. */
+  (function () {
+    var conn = navigator.connection, asked = {}, wait = 0, stop = null;
+    if ((conn && conn.saveData) || !window.fetch) return;
+    function page(e) {
+      var a = e.target && e.target.closest && e.target.closest('a[href]');
+      if (!a || a.origin !== location.origin || a.target || !/\/$/.test(a.pathname) || a.pathname === location.pathname) return null;
+      return Date.now() - (asked[a.pathname] || 0) > 300000 ? a : null;
+    }
+    function ask(a) {
+      asked[a.pathname] = Date.now();
+      try {
+        if (!stop && window.AbortController) stop = new AbortController();
+        fetch(a.origin + a.pathname + a.search, stop ? { signal: stop.signal } : {}).catch(function () {});
+      } catch (err) {}
+    }
+    addEventListener('mouseover', function (e) { var a = page(e); clearTimeout(wait); if (a) wait = setTimeout(function () { ask(a); }, 70); }, { passive: true });
+    addEventListener('mousedown', function (e) { var a = page(e); if (a) ask(a); }, { passive: true });
+    addEventListener('touchstart', function (e) { var a = page(e); if (a) ask(a); }, { passive: true });
+    addEventListener('pagehide', function () { clearTimeout(wait); if (stop) { stop.abort(); stop = null; } });
+  })();
 
   /* The cover of a project page is a link to the Files page. If that is the page the visitor came from, go back to it instead
      of loading it afresh, so the wall returns where it was left and the cover shrinks into its card. */
