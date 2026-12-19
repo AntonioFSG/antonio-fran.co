@@ -266,10 +266,33 @@ Audited the taxonomy and wrote the rules that recategorize 855 assets.
 
 - Employer: Chicago Public Schools
 - Platform: Brandfolder
+- Tools: Python, Brandfolder API, Google Apps Script
 - Kind of work: Taxonomy, governance
 - Page: https://antonio-fran.co/files/taxonomy-audit/
 
-Almost half of the labels, 91 of 202, turned out to be redundant. I also synced the department, asset-type and vendor terms to Brandfolder's controlled vocabulary. This resulted in easier search and a more organized archive.
+#### Before
+
+Brandfolder gives a library four ways to say what an asset is: sections, custom fields, labels and tags. At Chicago Public Schools all four had grown side by side: 30 sections, 19 custom fields, 478 tags and a tree of 202 labels, four levels deep. I wanted to know how much of that was the same thing said twice.
+
+#### What I found
+
+I indexed every asset in the library with its labels, then compared each label against the section names, the tags and the allowed values of the custom fields.
+
+91 of the 202 labels repeated something that already existed. All 14 labels at the top of the tree named a section, so an asset in the Logos section that also carried the Logos label held the same fact twice. 79 labels were also tags: most of the icon vocabulary had been built once as a label tree and again as a tag list.
+
+Most of the others were doing real work. The social platform labels are the clearest case. A filename records which crop was made, and the label records where it was posted, which nothing else in the library holds.
+
+#### Vocabularies
+
+I also synced the department, asset-type and vendor terms to Brandfolder's controlled vocabulary. Those three fields accept only listed values: 150+ asset types, 80+ departments and 60+ vendors. A filename spells the same terms its own way, so I mapped the naming standard's lists onto the fields' exact values.
+
+#### The rules
+
+Then I wrote the rules that recategorize 855 assets. Nearly all of them sit in the Vendor Ads section, where an ad had often been typed by its format, as a web banner or a poster: 626 become vendor ads. Another 219 are ads made for a social platform, and they become social media graphics. That rule reads each file's real dimensions, since the same 1080 by 1920 frame serves a social story and a street kiosk screen.
+
+#### What changed
+
+This resulted in easier search and a more organized archive. The same vocabularies now feed the [upload app](../self-service-upload-app/), which sets each field from the file's name.
 
 ### Headshot auto-tagging
 
@@ -305,10 +328,29 @@ Headshots now arrive attributed to the right provider and carrying registry-veri
 
 - Employer: Chicago Public Schools
 - Platform: Brandfolder
+- Tools: Python, Brandfolder API, Google Sheets
 - Kind of work: Taxonomy, governance
 - Page: https://antonio-fran.co/files/section-reorganization/
 
-Chicago Public Schools' library is divided into 30 sections. I led the reorganization. We used an automated rules based if-then approach where values had followed already existing published documantation
+#### Before
+
+Chicago Public Schools' library is divided into 30 sections, and an asset's type decides which one it belongs in. The Marketing team publishes that map for 130+ asset types: a logo belongs in Logos, a flyer in Collateral, and so on. I set out to measure how closely the library followed it.
+
+#### What I did
+
+I led the reorganization. We used an automated, rules-based if-then approach, where the values followed documentation that already existed and was published: if an asset has this type, then it belongs in that section.
+
+I pulled all 35,000+ assets with their section and type and ran them against the map. 3,019 sat in a different section from the one the map gives their type. I sorted those into 147 groups by where they were, how they were typed and where the map sends them, and each group was checked before anything moved. Each one also came with a search that anyone on the team can paste into Brandfolder to see the same assets.
+
+#### The moves
+
+The moves ran in batches of 25. Every batch was recorded before it ran and read back afterwards. At the end I pulled the whole library again: the same number of assets as before, every moved one in its target section, nothing else changed. The log of each move, from and to, is kept, so any of it can be undone.
+
+The 27 files waiting in the Staging section were a different job. Those were opened one at a time and filed where their content belongs, which left Staging empty.
+
+#### What changed
+
+A new file no longer depends on someone picking a section by hand. The [upload app](../self-service-upload-app/) carries the same map and sends each file to the section its type belongs in.
 
 ### Self-service upload app
 
@@ -318,10 +360,36 @@ A Google Apps Script web app renames legacy Google Drive files, sets metadata an
 
 - Employer: Chicago Public Schools
 - Platform: Brandfolder, Google Apps Script
+- Tools: Google Apps Script, Brandfolder API, Google Drive API
 - Kind of work: Metadata, automation
 - Page: https://antonio-fran.co/files/self-service-upload-app/
 
-It is a Google Apps Script web app. It renames legacy Google Drive files, sets their metadata and blocks duplicates.
+#### Before
+
+Years of finished work sat in Google Drive under names older than the district's file-naming standard. Getting a folder into Brandfolder meant renaming every file by hand, uploading it and then setting its fields.
+
+#### What I built
+
+A Google Apps Script web app that any member of staff can open. It runs as the person using it, so everyone works on their own Drive files with their own Brandfolder access.
+
+A member of staff pastes the link to a Drive folder. The app reads each filename, however it was written, and rebuilds it to the standard: department, project and its ID, asset type, description, size, print or digital, language, date and version. Old names are untidy in recurring ways (a size written three different ways, a date split by underscores, a vendor's name where the type should be), and the reading rules came from real folders.
+
+Then the app:
+
+- renames the files in place in Drive, with nothing downloaded
+- reads a logo's or an image's true size from the file itself when the name has none
+- sets the Brandfolder fields from the name, among them department, project, asset type, language and vendor
+- sends each file to the section its asset type belongs in
+- uploads a Google Doc or Slides deck as one asset holding the PDF and its Word or PowerPoint version
+- checks Brandfolder for duplicates before anything is uploaded, by the file's bytes and by its name, and holds back every match until the person decides
+
+#### The audit
+
+The same app audits what is already in Brandfolder. It scans a section for names that break the standard and rebuilds them from each asset's own metadata. Tuning it on 1,868 real filenames raised the share of Vendor Ads files it can fix on its own from 2.3% to 12.7%, with zero false positives. It saves a snapshot of the current names before it changes any of them.
+
+#### What changed
+
+5,000+ files have come into Brandfolder this way so far, named to the standard and with their fields set on the way in. A one-time copy of the app carried the [SKYLINE migration](../skyline-migration/).
 
 ### Photo-shoot ingestion
 
