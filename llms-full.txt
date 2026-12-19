@@ -955,7 +955,7 @@ I based the restructure on the library's usage data for 2022. The benefits I lis
 
 #### Phase one
 
-By February 2023 the home of the library was restructured. I deleted the assets and collections nobody needed, improved the pinned searches, reorganized the photo library into the one place for photos, made the enablement materials easier to reach, and added the brand refresh assets.
+By February 2023 the home of the library was restructured. I curated assets and collections, improved pinned searches, reorganized the photo library in one place, made the enablement materials easier to reach, and added the brand refresh assets.
 
 #### After
 
@@ -987,7 +987,7 @@ Supported the creative teams' Midjourney pilot and built the sections of the pro
 
 #### The pilot
 
-In 2023 HubSpot's creative teams piloted Midjourney, the image generator, to find out what it was good for. Twelve teams each had a channel, and the activity ran from May to July.
+In 2023 HubSpot's creative teams piloted Midjourney, the image generator, to find out what it was good for. Twelve teams each had a channel, which provided rich metadata for reporting.
 
 #### My part
 
@@ -997,6 +997,6 @@ I also wrote up how a prompt evolves from first try to final, with two worked ex
 
 #### What the team concluded
 
-My manager presented the team's position in September 2023. Midjourney was best suited to ideation and discovery, and the creatives should keep using it. It was not recommended as a self-service tool for marketers to make publishable work, and it was not a replacement for Getty.
+My manager presented the team's position in September 2023. Midjourney was best suited to ideation and discovery, and the creatives should keep using it. It was not recommended as a self-service tool for marketers to make publishable work, and it was not a replacement for Getty Images.
 
 Three things stood in the way of wider use: it could not reliably produce on-brand work ready to publish, it lacked the billing and support a company expects from a vendor, and it ran on Discord, a third-party chat platform, with the security and legal questions that brings.
