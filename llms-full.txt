@@ -119,21 +119,21 @@ Tagged assets using controlled vocabularies and coordinated deliverables for edi
 I design and maintain the taxonomies and controlled vocabularies that keep a media library searchable. At Chicago Public Schools my audit found 91 of 202 labels redundant, and at The Aspen Group I authored an OWL/SKOS taxonomy in Protégé.
 
 Page: https://antonio-fran.co/skills/taxonomy/
-Projects: Taxonomy audit; Section reorganization; Taxonomy governance.
+Projects: Taxonomy audit; Section reorganization; Taxonomy governance; Stock keyword study.
 
 ### Metadata management
 
 I govern a library’s metadata and build the tools that apply it: naming standards, custom fields, alt-text guidelines and auto-tagging. At The Aspen Group a facial-recognition pipeline I built tags new provider headshots and adds each provider’s NPI registry data.
 
 Page: https://antonio-fran.co/skills/metadata/
-Projects: Taxonomy audit; Headshot auto-tagging; Self-service upload app; Photo-shoot ingestion; Taxonomy governance; Image-serving governance; Self-service tools; Product and SKU tagging.
+Projects: Taxonomy audit; Headshot auto-tagging; Self-service upload app; Photo-shoot ingestion; Taxonomy governance; Image-serving governance; Self-service tools; Product and SKU tagging; Monthly usage reporting; Multi-lingual library; Alt-text guidelines; Photo library cull.
 
 ### Digital asset management governance
 
 I keep large media libraries in order: who has access, where each asset belongs, what is a duplicate and what a change might break. Recent work includes an access review of 100+ accounts, 3,019 misplaced assets moved to their correct sections, and 1,000+ duplicate and misfiled assets removed.
 
 Page: https://antonio-fran.co/skills/governance/
-Projects: Vendor-source ledger; Taxonomy audit; Section reorganization; Deduplication; Taxonomy governance; Talent Finder; Image-serving governance; Drive deliverables audit.
+Projects: Vendor-source ledger; Taxonomy audit; Section reorganization; Deduplication; Taxonomy governance; Talent Finder; Image-serving governance; Drive deliverables audit; Alt-text guidelines; Library restructure.
 
 ### DAM automation with Python
 
@@ -147,7 +147,7 @@ Projects: Vendor-source ledger; Headshot auto-tagging; Self-service upload app; 
 I run the path an asset takes from request to delivery, and I look for ways to shorten it. That has included an Asana pipeline handling 20+ requests a month at HubSpot, intake through delivery in Aprimo at Boston Scientific, and a team producing 40,000+ images a week at iFIT.
 
 Page: https://antonio-fran.co/skills/workflow/
-Projects: Photo-shoot ingestion; Workfront integration.
+Projects: Photo-shoot ingestion; Workfront integration; Multi-lingual library; Product illustration tracker.
 
 ### Usage rights management
 
@@ -175,7 +175,7 @@ Projects: SKYLINE migration.
 I report how a library is used, so that content decisions rest on numbers. I report DAM usage to creative operations leadership every month at The Aspen Group, and I build asset-usage dashboards for content planning at Chicago Public Schools.
 
 Page: https://antonio-fran.co/skills/reporting/
-Projects: Workfront integration.
+Projects: Workfront integration; Stock keyword study; Monthly usage reporting.
 
 ### Team leadership
 
@@ -189,7 +189,7 @@ Projects: Section reorganization.
 Brandfolder is the platform I know best. I have managed it at HubSpot (600+ users), Chicago Public Schools (300+ users, 35,000+ assets) and The Aspen Group (500+ users), and I automate it through its REST API.
 
 Page: https://antonio-fran.co/skills/brandfolder/
-Projects: Vendor-source ledger; Taxonomy audit; Headshot auto-tagging; Section reorganization; Self-service upload app; Photo-shoot ingestion; Deduplication; Taxonomy governance; Talent Finder; Image-serving governance; Self-service tools; Workfront integration; Drive deliverables audit; SKYLINE migration.
+Projects: Vendor-source ledger; Taxonomy audit; Headshot auto-tagging; Section reorganization; Self-service upload app; Photo-shoot ingestion; Deduplication; Taxonomy governance; Talent Finder; Image-serving governance; Self-service tools; Workfront integration; Drive deliverables audit; SKYLINE migration; Stock keyword study; Monthly usage reporting; Multi-lingual library; Alt-text guidelines; Product illustration tracker; Photo library cull; Library restructure; Midjourney pilot.
 
 ### Iconik
 
@@ -203,6 +203,7 @@ Projects: Photo-shoot ingestion; Self-service tools.
 At HubSpot I managed the company’s Canva asset library alongside its Brandfolder library.
 
 Page: https://antonio-fran.co/skills/canva/
+Projects: Monthly usage reporting.
 
 ### Aprimo
 
@@ -727,3 +728,275 @@ The client's team runs it all from a small desktop app, on Mac or Windows, witho
 #### What changed
 
 24,000+ assets carry a product tag, and their SKUs come from the catalogue without anyone typing them in. The rights check covers 1,600+ assets with an end date on their rights. The first check found 33 assets whose rights had already run out, still sitting on active boards.
+
+### Stock keyword study
+
+A year of Getty downloads, set against our own photo keywords: an estimated 1 in 7 could have come from pictures we already had.
+
+Compared a year of stock-photo downloads with the brand library's keywords, to see what the library was missing.
+
+- Employer: HubSpot
+- Platform: Brandfolder, Getty Images
+- Tools: Brandfolder tags and CSV import, Getty Images download data, AI-assisted keyword expansion
+- Kind of work: Taxonomy, reporting
+- Page: https://antonio-fran.co/files/stock-keyword-study/
+
+#### The question
+
+HubSpot's teams had two places to find a photograph: the brand photo library I managed in Brandfolder, and a Getty Images subscription. My team was studying whether to take over the management of the Getty account, and we were given its download data for 2022: 7,504 downloads.
+
+The data could answer four questions. Who was using Getty, and for what? Could its keywords enrich our own taxonomy? Could it tell the brand team what to shoot next? And which of those downloads could have come from our own library?
+
+#### Two word lists
+
+To compare the two libraries they had to share a vocabulary. Our photo taxonomy had 60 keywords. We used AI to expand it to 313. We also removed the keywords that confused search, such as the names of brand colors, and cut two-word terms to one, so "CRM platform" became "CRM".
+
+On the Getty side we split each image's description into single words, cleaned out typos, fragments and irrelevant terms, and left out images with fewer than four keywords or a description that was not in English.
+
+Then we searched the Getty list for each of our expanded keywords.
+
+#### What it showed
+
+An estimated 1,063 of the 7,504 downloads matched what our own library already covered: about 1 in 7.
+
+The rest showed where our photography had gaps. The top 50 search terms covered 86% of the volume the two lists shared, and searches for women outnumbered searches for men four to one. That became a recommendation to the brand team for its next shoots: more women than men, more groups, more office settings, and keep the technology in the frame.
+
+#### In the library
+
+The expanded keywords went into Brandfolder as tags. In the library export of 28 March 2023 a photo carried 15 tags on average. A day later it carried 56, and the number of distinct tags in the library had gone from 199 to 292.
+
+#### Afterwards
+
+I presented the study to the creative teams in March 2023. When the first quarter's photos reached the library in June, they addressed many of the gaps the study had named, and the September usage report found that the research held up. That autumn I drew up a list of keywords to consider removing.
+
+### Monthly usage reporting
+
+Every month I pulled the library's usage data, built the dashboard and told the creative teams what people were looking for.
+
+Built the monthly usage dashboard for the asset library and presented what it showed to the creative teams.
+
+- Employer: HubSpot
+- Platform: Brandfolder, Canva
+- Tools: Looker Studio, Brandfolder Insights exports, spreadsheets, Google Slides, MySQL
+- Kind of work: Reporting
+- Page: https://antonio-fran.co/files/usage-reporting/
+
+#### The proposal
+
+In July 2022, two months into the job, I proposed a monthly meeting with the creative teams. The aim I wrote down was to take the asset library from "nice to have" to "how did I live without this" for the whole company.
+
+#### Every month
+
+Brandfolder records every view, download, share and search. Each month I pulled that data, cleaned it and built a dashboard in Looker Studio, with a page each for asset performance, active users, the vendor kit and the partner collections. From April 2023 Canva's numbers sat beside Brandfolder's, since I managed that asset library too.
+
+Then I presented it. The recordings of those meetings run from August 2022 to September 2023.
+
+#### What the data said
+
+About 380 people used the library in a typical month, and 425 in March 2023. Overall search volume rose from 470 in January 2023 to 829 in April.
+
+Roughly 40% of that search volume came from pins, the saved searches pinned at the top of the library. "Logo" and "CRM" were the most popular typed searches.
+
+For the first quarter of 2023 I compared the users of Brandfolder, Canva and the landing pages, to see who each one was reaching and how much they overlapped.
+
+A photography report for the first half of 2023 found the still-life photos of props about 30% more popular than studio portraits. It also found that only one of the six most-used photos was vertical, while most of the photo library was.
+
+#### Where it went
+
+I reported the most-used keywords to inform content strategy, and took the usage data into the vendor reviews with Brandfolder. Some of it came back as other projects: the [stock keyword study](../stock-keyword-study/) and the [photo library cull](../photo-library-cull/) both start from these numbers. In September 2023 I set up a MySQL database to hold the Brandfolder data.
+
+### Multi-lingual library
+
+I gave HubSpot's localized product visuals one home, findable by language and by product.
+
+Gave the localized product visuals one home in Brandfolder, findable by language and by product.
+
+- Employer: HubSpot
+- Platform: Brandfolder
+- Tools: Brandfolder collections, custom fields, pinned searches and labels, CSV import
+- Kind of work: Metadata, workflow
+- Page: https://antonio-fran.co/files/multi-lingual-library/
+
+#### The problem
+
+HubSpot's localization team handed out its translated assets through Dropbox. The recurring problem was that people asked for the same asset to be translated more than once.
+
+#### One collection
+
+In spring 2023 I set up a collection in Brandfolder for everything translated and laid out its taxonomy. It was first called International Assets and later the Multi-Lingual Library. Assets in it carry a language field. Pinned searches filter the collection by language, and labels sort it by product.
+
+#### What went in
+
+The localization team translated all 138 of the product's simplified illustrations into five languages: German, French, Spanish, Portuguese and Japanese. That made 690 new assets, close to a tenth of everything in the library at the time. Product screenshots in the same five languages followed, from the web strategy team. By the count in my later brief, the first phase delivered 1,055 new assets.
+
+#### The guide
+
+I made a one-page guide to the collection. Its summary line: pins by language, labels for products.
+
+#### Phase two
+
+In September 2023 I was the driver of the next phase. Its brief set out three things: a taxonomy for localized content, moving the localization team's assets out of Dropbox and into Brandfolder, and training that team to upload and maintain its own part of the library. The aim was a single source of truth for every localized asset in the company.
+
+In April 2024 the collection held 860 assets, with 154 or 155 in each of the five languages.
+
+### Alt-text guidelines
+
+I wrote HubSpot's alt-text guidelines, then put alt text on the 500 most-used photos in the library.
+
+Wrote the company's alt-text guidelines and put alt text on the 500 most-used photos in the library.
+
+- Employer: HubSpot
+- Platform: Brandfolder
+- Tools: Brandfolder descriptions, tags and saved searches, the company wiki
+- Kind of work: Accessibility, metadata
+- Page: https://antonio-fran.co/files/alt-text-guidelines/
+
+#### The aim
+
+Alt text is the description a screen reader speaks in place of a picture. The aim I wrote down in 2022 was to make HubSpot's site more accessible to people who use screen readers, and to take the guessing game out of alt text as much as we could.
+
+#### The guidelines
+
+I wrote the company's alt-text guidelines as a wiki page, with feedback from the accessibility team. The rules I worked from were short. Alt text depends on context. It conveys why the photo is there. It runs to roughly 150 characters at most.
+
+#### The 500
+
+The guidelines came with a start: the 500 most-used photos in the library, each with alt text written into its description and each tagged "top500", so that one search pulls the whole set. The library export of March 2023 shows 502 photos with the tag, all of them with alt text. The typical one is 71 characters long.
+
+#### Decorative
+
+Not every picture needs describing. A still life of props is usually decoration, and a screen reader should pass over it. Another 582 photos carried one standard line saying so: in most situations the image is decorative, so do not include alt text.
+
+#### The rest
+
+A Brandfolder search for photos with an empty alt-text field showed what was left to do. By the end of October 2023 every photo in the library, 2,227 of them, had a description.
+
+### Product illustration tracker
+
+I tracked all 295 of HubSpot's product illustrations and screenshots in one Asana board, by type, status, year and language.
+
+Tracked every product illustration and screenshot in one Asana board, by type, status, year and language.
+
+- Employer: HubSpot
+- Platform: Asana, Brandfolder
+- Tools: Asana, CSV import, Brandfolder
+- Kind of work: Workflow
+- Page: https://antonio-fran.co/files/product-illustration-tracker/
+
+#### The problem
+
+HubSpot shows its product in marketing through simplified illustrations of its screens, along with real screenshots and a few animations. They go out of date as the product changes, and each can exist in six languages. The goal, set in April 2023, was a workflow for updating them as they expire.
+
+#### One board
+
+By May 2023 I had a tracking system for every product illustration. From November 2023 the entries went into a board in Asana, one for each visual, grouped by product. An entry gives the type, the status, the version year and the platform, and has a link column for each language: English, German, Spanish, French, Japanese and Portuguese.
+
+#### By the batch
+
+In March 2024 I worked out how to create and update the entries in bulk from a CSV file. The Commerce Hub set went in that way in April: 79 entries in one batch.
+
+#### Where it stood
+
+The export of 25 April 2024 lists 295 visuals: 167 illustrations, 120 screenshots and 8 animations. 284 were live, 10 archived and 1 in production. The export of two days earlier lists 145.
+
+#### Handing over
+
+Part of the work was training other teams to take ownership of the product screenshots themselves.
+
+### Photo library cull
+
+I named and keyworded the brand photography as it arrived, and took the photo library from 4,430 photos to 2,227.
+
+Named and keyworded the brand photography as it arrived, and took the photo library from 4,430 photos to 2,227.
+
+- Employer: HubSpot
+- Platform: Brandfolder
+- Tools: Brandfolder, CSV exports and imports, Google Drive
+- Kind of work: Curation, metadata
+- Page: https://antonio-fran.co/files/photo-library-cull/
+
+#### Coming in
+
+HubSpot commissions its own brand photography. The pictures came to me from the photographers through Google Drive, and I renamed, keyworded and uploaded them to the photo library in Brandfolder.
+
+#### Names
+
+In November 2022 the creative team and I agreed who names what. The creative team owns the file name: the date, the section and a serial number. My team owns the asset name: the section and the serial number. The library has six sections: studio props and still life, studio portraits, environmental portraits, HubSpot's people and clients, events, and stock.
+
+#### Checking a delivery
+
+I proposed two things for each delivery: a count of the assets, and folders under 2 GB each, so that what arrived could be checked against what was sent.
+
+#### The cull
+
+The library grew with every shoot: 3,535 photos in March 2023, 4,430 by September. In late August and September the cull was drawn up as lists: 1,259 studio portraits to remove, 155 studio portraits filed in the wrong place, 91 environmental portraits, 83 photos of props and 56 duplicates.
+
+By the export of 31 October the library held 2,227 photos, half of September's count. Every one has a description, and a photo carries 53 keywords on average.
+
+#### What the usage said
+
+The [usage report](../usage-reporting/) for the first half of 2023 had found the still-life photos of props about 30% more popular than the studio portraits.
+
+### Library restructure
+
+I restructured the home of HubSpot's asset library in early 2023, then wrote the brief for a second pass when it reached Brandfolder's 50-section limit.
+
+Restructured the asset library's home in early 2023, then wrote the brief for a second pass when it reached Brandfolder's 50-section limit.
+
+- Employer: HubSpot
+- Platform: Brandfolder
+- Tools: Brandfolder sections, collections and pinned searches, Loom, Asana, Slack
+- Kind of work: Governance, enablement
+- Page: https://antonio-fran.co/files/library-restructure/
+
+#### Why
+
+I based the restructure on the library's usage data for 2022. The benefits I listed for it were plain: easier to find what you are looking for, fewer choices to wade through, better brand governance, and more people using the library in the first half of 2023.
+
+#### Phase one
+
+By February 2023 the home of the library was restructured. I deleted the assets and collections nobody needed, improved the pinned searches, reorganized the photo library into the one place for photos, made the enablement materials easier to reach, and added the brand refresh assets.
+
+#### After
+
+Between 1 January and 4 April 2023 the active assets across the library grew from 5,802 to 7,428, up 28%. Activity went up across the board, and March reached 425 monthly active users. My reading at the time gave the restructure part of the credit, along with more assets and more relevant ones.
+
+#### Enablement
+
+Enablement ran alongside: walkthroughs I recorded in Loom, a wiki, a Slack channel for the library and an intake form in Asana for requests.
+
+#### Access
+
+For the core brand assets I planned access by request: a form, an approver, access for a limited time, and a tracking sheet that records when it ends.
+
+#### The limit
+
+Brandfolder allows a library 50 sections, and by September 2023 ours was right up against it. Support for the video and localization teams was coming, and so was a brand evolution with new assets to add and old ones to archive. I wrote the brief for the second phase as its driver: look again at the structures in place, and build ones that scale. It left banners and visual changes out on purpose.
+
+### Midjourney pilot
+
+I supported the creative teams' Midjourney pilot and built the sections of the prompt library that kept what it produced.
+
+Supported the creative teams' Midjourney pilot and built the sections of the prompt library that kept what it produced.
+
+- Employer: HubSpot
+- Platform: Midjourney, Brandfolder
+- Tools: Midjourney, Discord, Brandfolder
+- Kind of work: Pilot support
+- Page: https://antonio-fran.co/files/midjourney-pilot/
+
+#### The pilot
+
+In 2023 HubSpot's creative teams piloted Midjourney, the image generator, to find out what it was good for. Twelve teams each had a channel, and the activity ran from May to July.
+
+#### My part
+
+My part was support, and the library side of it. In April 2023 we made a proof of concept of a Prompt Library in Brandfolder. I gave it a section for each type of prompt, such as environmental portraits and studio portraiture, beside a showcase collection for what the creatives made. A field on each asset records which AI engine produced it.
+
+I also wrote up how a prompt evolves from first try to final, with two worked examples.
+
+#### What the team concluded
+
+My manager presented the team's position in September 2023. Midjourney was best suited to ideation and discovery, and the creatives should keep using it. It was not recommended as a self-service tool for marketers to make publishable work, and it was not a replacement for Getty.
+
+Three things stood in the way of wider use: it could not reliably produce on-brand work ready to publish, it lacked the billing and support a company expects from a vendor, and it ran on Discord, a third-party chat platform, with the security and legal questions that brings.
