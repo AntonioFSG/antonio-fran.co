@@ -6,13 +6,16 @@
    The typeface is linked separately (see build.py): a local copy for previews, a licensed web font for release. */
 
 :root{
-  --red:#E0222B;
-  --ink:#000000;
-  --paper:#FFFFFF;
-  --wall:#E7E7E4;
-  --dim:#3A3A3A;    /* second-level text on white and on the wall */
-  --quiet:#6B6B68;  /* stand-in text on white */
-  --pale:#BDBDB9;   /* second-level text on black */
+  /* Colours since 21 Dec 2026: Sanzo Wada's combination 117, Carmine and Black, on speckled paper. */
+  --red:#D60036;    /* Carmine */
+  --ink:#000000;    /* Black */
+  --paper:#FBF8F1;  /* the page, and the type that sits on red and on black */
+  --wall:#F0EADC;   /* the wall behind the files and the résumé */
+  --white:#FFFFFF;  /* the white cards and their covers */
+  --red-sub:var(--ink);                                     /* the second line on a red card */
+  --dim:color-mix(in srgb,var(--ink) 82%,var(--paper));     /* second-level text on paper and on the wall */
+  --quiet:color-mix(in srgb,var(--ink) 66%,var(--paper));   /* stand-in text on paper */
+  --pale:color-mix(in srgb,var(--paper) 78%,var(--ink));    /* second-level text on black */
   --font:"NHG Text","Neue Haas Grotesk Text Pro","neue-haas-grotesk-text","Helvetica Neue",Helvetica,Arial,sans-serif;
   --hair:color-mix(in srgb,currentColor 26%,transparent);  /* the line between rows; a firm 2px line opens a list */
   --pad:clamp(28px,10vw,12rem);  /* the page margin: a tenth of the width (a twenty-fifth until 16 Dec 2026). The least is in px, so enlarged text does not eat the column */
@@ -30,19 +33,19 @@ img{display:block;max-width:100%;height:auto}
 p{text-wrap:pretty}
 h1,h2,h3,.big,.dek,.pt,.sub,.series,.bigsub{text-wrap:balance}
 [hidden]{display:none !important}
-::selection{background:var(--red);color:#fff}
+::selection{background:var(--red);color:var(--paper)}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:0.18em;transition:color 0.12s ease}
 a:hover{color:var(--red)}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .nb{white-space:nowrap}
-.skip{position:absolute;left:var(--pad);top:-5rem;z-index:20;padding:0.5rem 0.8rem;background:#000;color:#fff;font-weight:700;text-decoration:none}
-.skip:focus{top:0.5rem;color:#fff}
+.skip{position:absolute;left:var(--pad);top:-5rem;z-index:20;padding:0.5rem 0.8rem;background:var(--ink);color:var(--paper);font-weight:700;text-decoration:none}
+.skip:focus{top:0.5rem;color:var(--paper)}
 
 /* Tones: a cover or first screen takes one */
-.t-red{--bg:var(--red);--fg:#fff;--hov:#000;--mark:#fff;--sub:#fff}
-.t-black{--bg:#000;--fg:#fff;--hov:var(--red);--mark:var(--red);--sub:var(--pale)}
-.t-white{--bg:#fff;--fg:#000;--hov:var(--red);--mark:var(--red);--sub:var(--dim)}
-.t-wall{--bg:var(--wall);--fg:#000;--hov:var(--red);--mark:var(--red);--sub:var(--dim)}
+.t-red{--bg:var(--red);--fg:var(--paper);--hov:var(--ink);--mark:var(--paper);--sub:var(--paper)}
+.t-black{--bg:var(--ink);--fg:var(--paper);--hov:var(--red);--mark:var(--red);--sub:var(--pale)}
+.t-white{--bg:var(--paper);--fg:var(--ink);--hov:var(--red);--mark:var(--red);--sub:var(--dim)}
+.t-wall{--bg:var(--wall);--fg:var(--ink);--hov:var(--red);--mark:var(--red);--sub:var(--dim)}
 .lead,.cover{background:var(--bg);color:var(--fg)}
 .lead a,.cover a{color:var(--fg);text-decoration:none}
 .lead a:hover,.cover a:hover{color:var(--hov)}
@@ -70,7 +73,7 @@ a:hover{color:var(--red)}
 .lead{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(1.5rem,4.4vw,4rem) var(--pad) clamp(1.75rem,4.6vw,4.25rem)}
 .say{align-self:center;padding-block:0.2em 0.24em;margin-left:-0.045em;font-weight:700;font-size:min(calc(15.4vw * var(--k)),11.4svh);line-height:0.94;letter-spacing:-0.045em}
 .say .who,.say .does,.say .who span,.say .does > *{display:block}
-.say .who{color:#000}
+.say .who{color:var(--ink)}
 .facts{display:grid;gap:0.6rem var(--gap);font-size:0.9375rem;line-height:1.35}
 .facts p{max-width:25em}
 
@@ -103,14 +106,14 @@ a:hover{color:var(--red)}
 .poster .meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 0.9rem}
 .poster .st{margin-left:auto;font-size:0.8125rem;line-height:1.4;white-space:nowrap}
 .poster .st::before{content:"";display:inline-block;width:0.5em;height:0.5em;margin-right:0.45em;background:var(--red);translate:0 -0.08em}
-.p-red article{background:var(--red);color:#fff}
-.p-red .sub{color:#000}
-.p-white article{background:#fff;color:#000}
+.p-red article{background:var(--red);color:var(--paper)}
+.p-red .sub{color:var(--ink)}
+.p-white article{background:var(--paper);color:var(--ink)}
 .p-white .fig{color:var(--red)}
-.p-black article{background:#000;color:#fff}
+.p-black article{background:var(--ink);color:var(--paper)}
 .p-black .fig{color:var(--red)}
 .dots{display:grid;grid-template-columns:repeat(17,1fr)}
-.dots i{aspect-ratio:1;border-radius:50%;background:#000}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--ink)}
 .dots i.r{background:var(--red)}
 .poster .dots{margin-top:auto;gap:1.25cqw}
 .poster .dots + .sub{margin-top:5cqw}
@@ -118,11 +121,11 @@ a:hover{color:var(--red)}
 .gfx{display:block;overflow:visible;color:var(--red)}
 .gfx rect,.gfx .part{fill:currentColor}
 .g-rings circle{fill:none;stroke:currentColor;stroke-width:2.2}
-.g-share .all{fill:#000}
+.g-share .all{fill:var(--ink)}
 .g-share .part{fill:none;stroke:currentColor;stroke-width:25}
 /* the drawn figures share three paints: a = the mark colour, b = the second colour (black, or white on a black card), o = an empty outline */
 .gfx .a{fill:currentColor}
-.gfx .b{fill:#000}
+.gfx .b{fill:var(--ink)}
 .gfx .o{fill:none;stroke:currentColor;stroke-width:1.6}
 .g-frame .l{fill:none;stroke:currentColor;stroke-width:4}
 .g-overlap .ring{fill:none;stroke:currentColor;stroke-width:2.2}
@@ -138,8 +141,8 @@ a:hover{color:var(--red)}
 .poster .g-overlap{width:84%}
 .poster .g-tick{width:64%}
 .poster .gfx + .sub{margin-top:5cqw}
-.p-red .gfx{color:#fff}
-.p-black .g-share .all,.p-black .gfx .b{fill:#fff}
+.p-red .gfx{color:var(--paper)}
+.p-black .g-share .all,.p-black .gfx .b{fill:var(--paper)}
 /* set on its side, reading upward from the poster's foot: placed against the card, whose top 125cqw the poster fills */
 .p-turn .fig{position:absolute;right:7.5cqw;top:7cqw;height:111cqw;margin:0;writing-mode:vertical-rl;transform:rotate(180deg);line-height:0.78}
 .p-turn .pt{max-width:47cqw}
@@ -154,10 +157,10 @@ a:hover{color:var(--red)}
 .poster.p-turn .fig{transform-origin:50% 50%}
 .poster .fig.word{clip-path:inset(-0.4em -0.3em -0.4em -0.1em)}
 .poster.pre .fig.word{clip-path:inset(-0.4em 100% -0.4em -0.1em)}
-.poster.pre .dots i.r{background:#000}
+.poster.pre .dots i.r{background:var(--ink)}
 .poster.pre :is(.g-squares,.g-rings,.g-lines,.g-shapes,.g-exchange) > *,.poster.pre .g-hundred .a,.poster.pre .g-frame > *,.poster.pre .g-overlap .same{opacity:0}
 .poster.pre .g-frame .l{transform:scale(1.25)}
-.poster.pre .g-stray .a{transform:none;fill:#000}
+.poster.pre .g-stray .a{transform:none;fill:var(--ink)}
 .poster.pre .g-overlap .ring{transform:translateX(13px)}
 .poster.pre .g-even .a{transform:scaleX(var(--s))}
 .poster:is(.pre,.go) .g-tick path{stroke-dasharray:100 100}
@@ -177,12 +180,12 @@ a:hover{color:var(--red)}
 .poster:active .pt a::after{scale:1.0257}
 
 /* ---------- Photographs: pictures whole, on black, type beside or beneath ---------- */
-.on-black{background:#000;color:#fff}
-.dark{background:#000;color:#fff;padding:clamp(3rem,7vw,6rem) var(--pad)}
+.on-black{background:var(--ink);color:var(--paper)}
+.dark{background:var(--ink);color:var(--paper);padding:clamp(3rem,7vw,6rem) var(--pad)}
 .cover + .dark{padding-top:clamp(1.5rem,3vw,2.5rem)}
-.dark a{color:#fff}
+.dark a{color:var(--paper)}
 .dark a:hover{color:var(--red)}
-.dark :focus-visible{outline-color:#fff}
+.dark :focus-visible{outline-color:var(--paper)}
 .dark .sec-note{color:var(--pale)}
 .frame{display:block;width:100%}
 .feature{display:grid;gap:1.1rem var(--gap);grid-template-columns:minmax(0,1fr)}
@@ -193,16 +196,16 @@ a:hover{color:var(--red)}
 .series{margin-left:-0.035em;font-size:min(clamp(1.9rem,3.7vw,3.4rem),11vw);font-weight:700;line-height:0.98;letter-spacing:-0.04em}
 .series a{text-decoration:none}
 .feature .words p{margin-top:0.85rem;max-width:25em;color:var(--pale)}
-.feature .words .count{margin-top:1.1rem;color:#fff;font-size:0.9375rem;line-height:1.4}
+.feature .words .count{margin-top:1.1rem;color:var(--paper);font-size:0.9375rem;line-height:1.4}
 .feature .words .count span{color:var(--red);margin-right:0.6em}
 .feature .words .count + p{margin-top:0.3rem}
-.feature .words .go{color:#fff;font-size:0.9375rem}
+.feature .words .go{color:var(--paper);font-size:0.9375rem}
 .prints{margin-top:clamp(2rem,5vw,4rem);display:grid;gap:clamp(1.75rem,3vw,2.5rem) var(--gap);grid-template-columns:minmax(0,1fr);align-items:end}
 .prints + .prints{margin-top:clamp(1.75rem,3vw,2.5rem)}
 /* A picture's label reads like a poster's: its title in plain type, then place and year, smaller and paler */
 .prints p,.shot figcaption{margin-top:0.8rem;font-size:0.8125rem;line-height:1.4;color:var(--pale)}
 .prints p{min-height:2.6rem}
-.prints b,.shot figcaption b{display:block;margin-bottom:0.15rem;font-weight:400;font-size:0.9375rem;color:#fff}
+.prints b,.shot figcaption b{display:block;margin-bottom:0.15rem;font-weight:400;font-size:0.9375rem;color:var(--paper)}
 .dark .mock{margin-top:clamp(1.75rem,4vw,3rem);color:var(--pale)}
 .dark .part-title{margin:clamp(3.5rem,9vw,8rem) 0 0 -0.03em;font-weight:700;font-size:min(clamp(1.9rem,4vw,3.5rem),11vw);line-height:0.98;letter-spacing:-0.04em}
 /* A series, one picture after another, each as large as the screen allows */
@@ -220,7 +223,7 @@ a:hover{color:var(--red)}
 /* ---------- Writing: titles do the work ---------- */
 .writing{padding:clamp(3rem,7vw,6rem) var(--pad)}
 .cover + .writing{padding-top:clamp(1.5rem,3vw,2.5rem)}
-.essays{border-top:2px solid #000}
+.essays{border-top:2px solid var(--ink)}
 .essays li{border-bottom:1px solid var(--hair)}
 .essay{display:grid;grid-template-columns:minmax(0,1fr);gap:0.4rem var(--gap);align-items:baseline;padding-block:clamp(1rem,2vw,1.6rem) clamp(1.15rem,2.3vw,1.9rem);text-decoration:none}
 .essay .yr{color:var(--red);font-variant-numeric:tabular-nums}
@@ -234,7 +237,7 @@ a.essay:hover .t{color:var(--red)}
 .resume-home{background:var(--wall);padding:clamp(3rem,7vw,6rem) var(--pad);display:grid;gap:clamp(2rem,5vw,4rem) var(--gap);grid-template-columns:minmax(0,1fr)}
 .big{font-size:min(clamp(1.5rem,3.5vw,3.25rem),9.5vw);line-height:1.1;letter-spacing:-0.028em;max-width:23em}
 .big + .big{margin-top:0.7em}
-.times{border-top:2px solid #000}
+.times{border-top:2px solid var(--ink)}
 .times li{display:grid;grid-template-columns:minmax(0,1fr);gap:0.1rem var(--gap);padding-block:0.8rem 0.9rem;border-bottom:1px solid var(--hair);align-items:baseline}
 .times .yr{color:var(--red);font-variant-numeric:tabular-nums}
 .times .emp{font-weight:700;font-size:1.3125rem;line-height:1.15;letter-spacing:-0.015em}
@@ -243,11 +246,11 @@ a.essay:hover .t{color:var(--red)}
 
 /* ---------- Contact ---------- */
 /* Quiet on every page, the first one included: a small label, the email at text size, two links (16 Dec 2026). */
-.end{background:#000;color:#fff;padding:clamp(2.25rem,4.5vw,3.5rem) var(--pad) clamp(1.5rem,3vw,2rem);display:grid;grid-template-columns:minmax(0,1fr);gap:0.5rem var(--gap)}
-.on-black .end{border-top:1px solid #3A3A3A}
-.end a{color:#fff}
+.end{background:var(--ink);color:var(--paper);padding:clamp(2.25rem,4.5vw,3.5rem) var(--pad) clamp(1.5rem,3vw,2rem);display:grid;grid-template-columns:minmax(0,1fr);gap:0.5rem var(--gap)}
+.on-black .end{border-top:1px solid color-mix(in srgb,var(--paper) 22%,var(--ink))}
+.end a{color:var(--paper)}
 .end a:hover{color:var(--red)}
-.end :focus-visible{outline-color:#fff}
+.end :focus-visible{outline-color:var(--paper)}
 .end .sec-head{margin:0}
 .end .sec-title{margin:0;font-size:0.875rem;line-height:1.3;letter-spacing:0;color:var(--pale)}
 .mail{font-weight:700;overflow-wrap:anywhere}
@@ -272,7 +275,7 @@ a.essay:hover .t{color:var(--red)}
 .bigfig{margin:clamp(2rem,7vw,6rem) 0 0 -0.05em;font-weight:700;line-height:0.8;letter-spacing:-0.055em;font-size:calc(var(--f) * 0.98vw * var(--k));white-space:nowrap;color:var(--mark)}
 .bigfig.desc{margin-bottom:0.14em}
 .bigsub{margin-top:0.55em;font-weight:700;font-size:clamp(1.25rem,3vw,2.5rem);line-height:1;letter-spacing:-0.025em}
-.t-red .bigsub{color:#000}
+.t-red .bigsub{color:var(--ink)}
 .cover .dots{margin-top:clamp(2rem,6vw,5rem);max-width:46rem;gap:clamp(3px,0.9vw,12px)}
 .cover .gfx{margin-top:clamp(2rem,6vw,5rem);width:100%;height:auto;color:var(--mark)}
 .cover .g-squares{max-width:30rem}
@@ -287,7 +290,7 @@ a.essay:hover .t{color:var(--red)}
 .cover .g-overlap{max-width:min(27rem,84%)}
 .cover .g-tick{max-width:min(19rem,64%)}
 .cover :is(.g-shapes,.g-exchange){max-width:30rem}
-.t-black .g-share .all,.t-black .gfx .b{fill:#fff}
+.t-black .g-share .all,.t-black .gfx .b{fill:var(--paper)}
 /* The page that is not there */
 .lost .say{font-size:min(calc(13vw * var(--k)),17svh)}
 
@@ -307,19 +310,19 @@ a.essay:hover .t{color:var(--red)}
 .prose li + li{margin-top:0.35em}
 .prose sup,.side sup,.quote sup{font-size:0.62em;line-height:0;font-weight:700;margin-left:0.12em}
 .prose sup a,.side sup a,.quote sup a{color:var(--red);text-decoration:none;padding:0.3em 0.15em}
-.prose sup a:hover,.side sup a:hover{color:#000}
+.prose sup a:hover,.side sup a:hover{color:var(--ink)}
 .quote p{color:var(--red);font-size:min(clamp(1.5rem,3vw,2.6rem),9.4vw);line-height:1.12;letter-spacing:-0.025em;max-width:21em;margin-left:-0.02em}
 .quote cite{display:block;margin-top:0.9rem;font-style:normal;color:var(--dim)}
-.quote sup a{color:#000}
+.quote sup a{color:var(--ink)}
 .block > * ~ .quote{margin-top:clamp(0.75rem,2vw,1.5rem)}
 .block > .quote ~ .prose{margin-top:clamp(0.75rem,2vw,1.5rem)}
-.side{border-top:2px solid #000}
+.side{border-top:2px solid var(--ink)}
 .side > div{padding-block:0.75rem 0.95rem;border-bottom:1px solid var(--hair)}
 .side h3,.side dt{font-weight:700}
 .side p,.side dd{margin-top:0.2rem;font-size:0.9375rem;line-height:1.4;max-width:34em}
 .side p + p{margin-top:0.6rem}
 .scroll{overflow-x:auto;max-width:40.4rem;margin-top:1.75rem}
-.prose table{width:100%;border-collapse:collapse;border-top:2px solid #000;font-variant-numeric:tabular-nums}
+.prose table{width:100%;border-collapse:collapse;border-top:2px solid var(--ink);font-variant-numeric:tabular-nums}
 .prose caption{caption-side:top;text-align:left;font-weight:700;padding-bottom:0.55rem}
 .prose th,.prose td{text-align:left;vertical-align:baseline;padding:0.5rem 0.9rem 0.55rem 0;border-bottom:1px solid var(--hair)}
 .prose th{font-weight:700}
@@ -328,13 +331,13 @@ a.essay:hover .t{color:var(--red)}
 .crowd{container-type:inline-size;max-width:40.4rem;margin-top:1.75rem}
 .crowd + .crowd{margin-top:1.4rem}
 .crowd .field{display:grid;grid-template-columns:repeat(51,1fr);gap:0.45cqw}
-.crowd .field i{aspect-ratio:1;border-radius:50%;background:#000}
+.crowd .field i{aspect-ratio:1;border-radius:50%;background:var(--ink)}
 .crowd .field i.r{background:var(--red)}
 .crowd figcaption{margin-top:0.6rem;font-size:0.9375rem;line-height:1.4}
 .crowd figcaption b{display:block}
 .prose .pic{max-width:40.4rem;margin-top:1.75rem}
 .prose .pic figcaption{margin-top:0.6rem;font-size:0.9375rem;line-height:1.4;color:var(--dim)}
-.sources{border-top:2px solid #000;counter-reset:n}
+.sources{border-top:2px solid var(--ink);counter-reset:n}
 .sources li{counter-increment:n;display:grid;grid-template-columns:2.2rem minmax(0,1fr);padding-block:0.55rem 0.65rem;border-bottom:1px solid var(--hair);font-size:0.9375rem;line-height:1.4}
 .sources li::before{content:counter(n);color:var(--red);font-variant-numeric:tabular-nums}
 .sources li:target{background:var(--wall)}
@@ -344,8 +347,8 @@ a.essay:hover .t{color:var(--red)}
 .onward .next{font-size:0.9375rem;font-weight:700}
 .onward .next a{display:block;margin:0.35rem 0 0 -0.03em;font-weight:700;font-size:min(clamp(1.75rem,3.3vw,3rem),10vw);line-height:1;letter-spacing:-0.035em;text-decoration:none}
 .onward .all{font-size:0.9375rem}
-.dark + .onward,.on-black .onward{background:#000;color:#fff}
-.on-black .onward a{color:#fff}
+.dark + .onward,.on-black .onward{background:var(--ink);color:var(--paper)}
+.on-black .onward a{color:var(--paper)}
 .on-black .onward a:hover{color:var(--red)}
 
 @media (min-width:22.5em){.posters{--cols:2}}
@@ -406,7 +409,7 @@ a.essay:hover .t{color:var(--red)}
 /* Quiet like the rest: the roles and lists sit in the text columns, the filter in the label column on wide screens. */
 .vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .block > h2.plate-no{margin-left:0;max-width:none;font-size:0.875rem;line-height:1.3;letter-spacing:0}
-.roles,.rows{border-top:2px solid #000}
+.roles,.rows{border-top:2px solid var(--ink)}
 .role,.rows > li{display:grid;grid-template-columns:minmax(0,1fr);gap:0.75rem var(--gap);padding-block:1rem 1.5rem;border-bottom:1px solid var(--hair)}
 .rows > li{gap:0.3rem var(--gap);padding-block:0.85rem 1rem}
 .when{color:var(--red);font-size:0.9375rem;font-variant-numeric:tabular-nums}
@@ -427,18 +430,18 @@ a.essay:hover .t{color:var(--red)}
 .see{margin-left:0.15em;font-size:0.875rem;color:var(--dim);white-space:nowrap}
 .line.ctx > .t,.line.ctx > .see{color:var(--quiet)}
 .lines li.ctx::before{opacity:0.45}
-mark{background:var(--red);color:#fff;padding:0 0.06em}
+mark{background:var(--red);color:var(--paper);padding:0 0.06em}
 @media screen{.out{display:none !important}}
 .finder{font-size:0.9375rem;margin-bottom:0.5rem}
 .finder .g{display:block;margin-bottom:0.45rem;font-weight:700}
-.finder input{box-sizing:border-box;width:100%;margin:0 0 1.25rem;padding:0.55rem 0.65rem;font:inherit;font-size:1rem;color:#000;background:#fff;border:1px solid #000;border-radius:0;-webkit-appearance:none;appearance:none}
+.finder input{box-sizing:border-box;width:100%;margin:0 0 1.25rem;padding:0.55rem 0.65rem;font:inherit;font-size:1rem;color:var(--ink);background:var(--paper);border:1px solid var(--ink);border-radius:0;-webkit-appearance:none;appearance:none}
 .finder input::placeholder{color:var(--quiet);opacity:1}
 .group + .group{margin-top:1.1rem}
 .facets{display:flex;flex-wrap:wrap;gap:0.4rem}
-.facet{display:inline-flex;align-items:baseline;gap:0.45em;padding:0.4rem 0.6rem;font:inherit;color:#000;background:#fff;border:1px solid var(--hair);border-radius:0;cursor:pointer;text-align:left}
+.facet{display:inline-flex;align-items:baseline;gap:0.45em;padding:0.4rem 0.6rem;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--hair);border-radius:0;cursor:pointer;text-align:left}
 .facet .n{font-size:0.8125rem;color:var(--quiet);font-variant-numeric:tabular-nums}
 .facet:hover{color:var(--red)}
-.facet[aria-pressed="true"]{background:#000;color:#fff;border-color:#000}
+.facet[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .facet[aria-pressed="true"] .n{color:var(--pale)}
 .facet.zero:not([aria-pressed="true"]){color:var(--quiet)}
 .tally{margin-top:1.1rem;font-weight:700}
@@ -462,7 +465,7 @@ mark{background:var(--red);color:#fff;padding:0 0.06em}
   .role .v,.rows .v{grid-column:4/-1}
   .rs + .rs > .roles,.rs + .rs > .rows{border-top:0}
   .rs + .rs > .roles > li:first-child,.rs + .rs > .rows > li:first-child{padding-top:0}
-  .finder .facets{display:block;border-top:2px solid #000}
+  .finder .facets{display:block;border-top:2px solid var(--ink)}
   .finder .facet{display:flex;justify-content:space-between;width:100%;padding:0.4rem 0.1rem 0.45rem;border:0;border-bottom:1px solid var(--hair)}
   .finder .facet[aria-pressed="true"]{padding-inline:0.45rem}
 }
@@ -518,8 +521,8 @@ mark{background:var(--red);color:#fff;padding:0 0.06em}
   ::view-transition-group(poster-top){z-index:2}
   ::view-transition-group(poster){overflow:clip}
   html[data-vt="red"]::view-transition-group(poster){background:var(--red)}
-  html[data-vt="black"]::view-transition-group(poster){background:#000}
-  html[data-vt="white"]::view-transition-group(poster){background:#fff}
+  html[data-vt="black"]::view-transition-group(poster){background:var(--ink)}
+  html[data-vt="white"]::view-transition-group(poster){background:var(--paper)}
   ::view-transition-old(poster),::view-transition-new(poster){width:100%;height:100%;object-fit:none;object-position:0 0;mix-blend-mode:normal}
   html[data-vt-glide]::view-transition-old(poster),html[data-vt-glide]::view-transition-new(poster){object-fit:fill}
   /* a card's other words (its line under the drawing, a title with no partner on the cover) travel apart from the plate, which
@@ -546,4 +549,96 @@ mark{background:var(--red);color:#fff;padding:0 0.06em}
 @media print{
   .top nav,.skip,.onward,.end ul,.cover.proj .back{display:none}
   .cover,.lead{min-height:0}
+}
+
+/* ================= Paper, first screen, graded cards, margin names (21 Dec 2026) =================
+   Two colours on speckled paper. The cards, the covers and the first screen carry the colour; the paper around
+   them stays quiet. The first screen alone carries a full gradient: a carmine sky falling into black. Every red
+   and black card, and its cover, has one graded band along the top edge; white cards stay flat.
+   Chosen from the mock-up in mock-japanese-swiss/ (previews/mock-japanese-swiss-2026-12-21/finalize.py made this part). */
+:root{
+  --speck:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.35' numOctaves='1' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.2  0 0 0 0 0.15  0 0 0 0 0.2  3 0 0 0 -2.04'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");   /* sparse dark flecks on the paper */
+  --dither:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='2.2' numOctaves='1' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.3 0 0 0 0.35  0.3 0 0 0 0.35  0.3 0 0 0 0.35  0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");   /* next to nothing: keeps the long gradient of the first screen from banding */
+  --on-red:var(--paper);   /* text and marks on red */
+  --red-b:var(--ink);      /* a figure's second paint on red */
+  --accent:var(--red);     /* red as text or marks on paper */
+  --lt-b:var(--ink);       /* a figure's second paint on a white card */
+  --lt-r:var(--red);       /* the marked dots of a dot figure on white or paper */
+  --dk-mark:var(--red);    /* marks on black */
+  --dk-b:var(--white);     /* a figure's second paint on black */
+  --who:var(--paper);      /* the name on the first screen */
+  --g-md:#7A001A;          /* the band at the top of a red card: toward black */
+  --g-dk:#5E0012;          /* the band at the top of a black card: toward red */
+}
+/* Paper: speckled, where the page was plain white; the wall is the same paper, a tone darker */
+body{background:var(--paper) var(--speck) 0 0/320px 320px}
+.wall,.resume-home,.cover.t-wall{background:var(--wall) var(--speck) 0 0/320px 320px}
+.cover.t-white:not(.proj){background:var(--paper) var(--speck) 0 0/320px 320px}
+
+/* What sits on each surface */
+.t-red{--fg:var(--on-red);--mark:var(--on-red);--hov:var(--red-b);--sub:var(--on-red)}
+.t-black{--hov:var(--dk-mark);--mark:var(--dk-mark)}
+.proj.t-white{--bg:var(--white)}
+.t-red .bigsub,.p-red .sub{color:var(--red-sub)}
+
+.p-white article{background:var(--white);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent)}
+.p-black .fig,.p-black .gfx{color:var(--dk-mark)}
+.p-black .g-share .all,.p-black .gfx .b,.t-black .g-share .all,.t-black .gfx .b{fill:var(--dk-b)}
+
+/* First screen: a sky in carmine falling into black. The top line sits in the sky. */
+.lead.t-red{--sky:calc(clamp(1.5rem,4.4vw,4rem) + 2.5rem);--fg:var(--paper);--hov:var(--dk-mark);background:
+    var(--dither) 0 0/320px 320px,
+    linear-gradient(180deg in oklab,var(--red) 0,var(--red) var(--sky),var(--ink) 64%,var(--ink) 76%,
+      color-mix(in oklch,var(--red) 45%,var(--ink)) 100%);background-blend-mode:soft-light,normal}
+.lead.t-red .top,.lead.t-red .top a{color:var(--on-red)}
+.lead.t-red .top a:hover{color:var(--red-b)}
+.lead.t-red .top :focus-visible{outline-color:var(--on-red)}
+.say .who{color:var(--who)}
+@media (max-width:30em){.lead.t-red{--sky:calc(clamp(1.5rem,4.4vw,4rem) + 4rem)}}
+
+@media (prefers-reduced-motion:no-preference){
+  html[data-vt="white"]::view-transition-group(poster){background:var(--white)}
+}
+
+.t-white,.t-wall{--hov:var(--accent);--mark:var(--accent)}
+.gfx{color:var(--accent)}
+.gfx .b,.g-share .all{fill:var(--lt-b)}
+.dots i.r,.crowd .field i.r{background:var(--lt-r)}
+.p-red article{color:var(--on-red)}
+.p-red .gfx{color:var(--on-red)}
+.p-red .gfx .b,.p-red .g-share .all,
+.t-red .gfx .b,.t-red .g-share .all{fill:var(--red-b)}
+.p-white .fig{color:var(--accent)}
+
+a:hover,.essay .yr,a.essay:hover .t,
+.times .yr,.plate-no,.prose sup a,
+.side sup a,.quote sup a,.quote p,
+.prose table.numbered td:first-child,.sources li::before,
+.when,.facet:hover,.clear:hover{color:var(--accent)}
+.dark a:hover,.end a:hover,.on-black .onward a:hover,
+.feature .words .count span{color:var(--dk-mark)}
+.poster .st::before{background:var(--accent)}
+mark{color:var(--on-red)}
+:focus-visible{outline-color:var(--accent)}
+
+/* Graded cards: one graded band along the top edge of every red and black card and of its cover
+   (ichimonji bokashi, the band at the top of a woodblock sky). Titles sit in it; figures stay on flat colour. */
+.p-red article,.proj.t-red{background-image:linear-gradient(180deg in oklab,color-mix(in oklab,var(--g-md) 100%,var(--red)) 0%,color-mix(in oklab,var(--g-md) 76%,var(--red)) 10.0%,color-mix(in oklab,var(--g-md) 50%,var(--red)) 20.0%,color-mix(in oklab,var(--g-md) 27%,var(--red)) 30.0%,color-mix(in oklab,var(--g-md) 9%,var(--red)) 40.0%,var(--red) 50%)}
+.p-black article,.proj.t-black{background-image:linear-gradient(180deg in oklab,color-mix(in oklab,var(--g-dk) 100%,var(--ink)) 0%,color-mix(in oklab,var(--g-dk) 76%,var(--ink)) 10.0%,color-mix(in oklab,var(--g-dk) 50%,var(--ink)) 20.0%,color-mix(in oklab,var(--g-dk) 27%,var(--ink)) 30.0%,color-mix(in oklab,var(--g-dk) 9%,var(--ink)) 40.0%,var(--ink) 50%)}
+@media (prefers-reduced-motion:no-preference){
+  html[data-vt="red"]::view-transition-group(poster){background:var(--red) linear-gradient(180deg in oklab,color-mix(in oklab,var(--g-md) 100%,var(--red)) 0%,color-mix(in oklab,var(--g-md) 76%,var(--red)) 10.0%,color-mix(in oklab,var(--g-md) 50%,var(--red)) 20.0%,color-mix(in oklab,var(--g-md) 27%,var(--red)) 30.0%,color-mix(in oklab,var(--g-md) 9%,var(--red)) 40.0%,var(--red) 50%)}
+  html[data-vt="black"]::view-transition-group(poster){background:var(--ink) linear-gradient(180deg in oklab,color-mix(in oklab,var(--g-dk) 100%,var(--ink)) 0%,color-mix(in oklab,var(--g-dk) 76%,var(--ink)) 10.0%,color-mix(in oklab,var(--g-dk) 50%,var(--ink)) 20.0%,color-mix(in oklab,var(--g-dk) 27%,var(--ink)) 30.0%,color-mix(in oklab,var(--g-dk) 9%,var(--ink)) 40.0%,var(--ink) 50%)}
+}
+
+/* Section names run up the left margin of the home page, where the margin is wide enough to hold them */
+@media (min-width:48em){
+  .lead ~ main > section{position:relative;--sec-top:clamp(3rem,7vw,6rem);--st:min(clamp(2.5rem,6.2vw,5.5rem),14.6vw)}
+  .lead ~ main > section.wall:not(.resume-home){--sec-top:clamp(3.5rem,8vw,7rem)}
+  .lead ~ main > section .sec-head > .sec-title{position:absolute;top:var(--sec-top);left:calc((var(--pad) - 0.92em) / 2);margin:0;
+    writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
+  .lead ~ main > #files{min-height:calc(var(--sec-top) * 2 + var(--st) * 2.5)}
+  .lead ~ main > #photographs{min-height:calc(var(--sec-top) * 2 + var(--st) * 5.9)}
+  .lead ~ main > #writing{min-height:calc(var(--sec-top) * 2 + var(--st) * 3.8)}
+  .lead ~ main > #resume{min-height:calc(var(--sec-top) * 2 + var(--st) * 4)}
+  .lead ~ main > .resume-home .sec-head .more{margin-left:0}
 }
