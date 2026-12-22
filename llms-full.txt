@@ -126,14 +126,14 @@ Projects: Taxonomy audit; Section reorganization; Taxonomy governance; Stock key
 I govern a library’s metadata and build the tools that apply it: naming standards, custom fields, alt-text guidelines and auto-tagging. At The Aspen Group a facial-recognition pipeline I built tags new provider headshots and adds each provider’s NPI registry data.
 
 Page: https://antonio-fran.co/skills/metadata/
-Projects: Taxonomy audit; Headshot auto-tagging; Self-service upload app; Photo-shoot ingestion; Taxonomy governance; Image-serving governance; Self-service tools; Product and SKU tagging; Monthly usage reporting; Multi-lingual library; Alt-text guidelines; Photo library cull.
+Projects: Taxonomy audit; Headshot auto-tagging; Self-service upload app; Photo-shoot ingestion; Taxonomy governance; Image-serving governance; Self-service tools; Product and SKU tagging; Monthly usage reporting; Multi-lingual library; Alt-text guidelines.
 
 ### Digital asset management governance
 
 I keep large media libraries in order: who has access, where each asset belongs, what is a duplicate and what a change might break. Recent work includes an access review of 100+ accounts, 3,019 misplaced assets moved to their correct sections, and 1,000+ duplicate and misfiled assets removed.
 
 Page: https://antonio-fran.co/skills/governance/
-Projects: Vendor-source ledger; Taxonomy audit; Section reorganization; Deduplication; Taxonomy governance; Talent Finder; Image-serving governance; Drive deliverables audit; Alt-text guidelines; Library restructure.
+Projects: Vendor-source ledger; Taxonomy audit; Section reorganization; Deduplication; Taxonomy governance; Talent Finder; Image-serving governance; Drive deliverables audit; Alt-text guidelines.
 
 ### DAM automation with Python
 
@@ -189,7 +189,7 @@ Projects: Section reorganization.
 Brandfolder is the platform I know best. I have managed it at HubSpot (600+ users), Chicago Public Schools (300+ users, 35,000+ assets) and The Aspen Group (500+ users), and I automate it through its REST API.
 
 Page: https://antonio-fran.co/skills/brandfolder/
-Projects: Vendor-source ledger; Taxonomy audit; Headshot auto-tagging; Section reorganization; Self-service upload app; Photo-shoot ingestion; Deduplication; Taxonomy governance; Talent Finder; Image-serving governance; Self-service tools; Workfront integration; Drive deliverables audit; SKYLINE migration; Stock keyword study; Monthly usage reporting; Multi-lingual library; Alt-text guidelines; Product illustration tracker; Photo library cull; Library restructure; Midjourney pilot.
+Projects: Vendor-source ledger; Taxonomy audit; Headshot auto-tagging; Section reorganization; Self-service upload app; Photo-shoot ingestion; Deduplication; Taxonomy governance; Talent Finder; Image-serving governance; Self-service tools; Workfront integration; Drive deliverables audit; SKYLINE migration; Stock keyword study; Monthly usage reporting; Multi-lingual library; Alt-text guidelines; Product illustration tracker; Midjourney pilot.
 
 ### Iconik
 
@@ -803,7 +803,7 @@ A photography report for the first half of 2023 found the still-life photos of p
 
 #### Where it went
 
-I reported the most-used keywords to inform content strategy, and took the usage data into the vendor reviews with Brandfolder. Some of it came back as other projects: the [stock keyword study](../stock-keyword-study/) and the [photo library cull](../photo-library-cull/) both start from these numbers. In September 2023 I set up a MySQL database to hold the Brandfolder data.
+I reported the most-used keywords to inform content strategy, and took the usage data into the vendor reviews with Brandfolder. Some of it came back as another project: the [stock keyword study](../stock-keyword-study/) starts from these numbers. In September 2023 I set up a MySQL database to hold the Brandfolder data.
 
 ### Multi-lingual library
 
@@ -902,76 +902,6 @@ The export of 25 April 2024 lists 295 visuals: 167 illustrations, 120 screenshot
 #### Handing over
 
 Part of the work was training other teams to take ownership of the product screenshots themselves.
-
-### Photo library cull
-
-I named and keyworded the brand photography as it arrived, and took the photo library from 4,430 photos to 2,227.
-
-Named and keyworded the brand photography as it arrived, and took the photo library from 4,430 photos to 2,227.
-
-- Employer: HubSpot
-- Platform: Brandfolder
-- Tools: Brandfolder, CSV exports and imports, Google Drive
-- Kind of work: Curation, metadata
-- Page: https://antonio-fran.co/files/photo-library-cull/
-
-#### Coming in
-
-HubSpot commissions its own brand photography. The pictures came to me from the photographers through Google Drive, and I renamed, keyworded and uploaded them to the photo library in Brandfolder.
-
-#### Names
-
-In November 2022 the creative team and I agreed who names what. The creative team owns the file name: the date, the section and a serial number. My team owns the asset name: the section and the serial number. The library has six sections: studio props and still life, studio portraits, environmental portraits, HubSpot's people and clients, events, and stock.
-
-#### Checking a delivery
-
-I proposed two things for each delivery: a count of the assets, and folders under 2 GB each, so that what arrived could be checked against what was sent.
-
-#### The cull
-
-The library grew with every shoot: 3,535 photos in March 2023, 4,430 by September. In late August and September the cull was drawn up as lists: 1,259 studio portraits to remove, 155 studio portraits filed in the wrong place, 91 environmental portraits, 83 photos of props and 56 duplicates.
-
-By the export of 31 October the library held 2,227 photos, half of September's count. Every one has a description, and a photo carries 53 keywords on average.
-
-#### What the usage said
-
-The [usage report](../usage-reporting/) for the first half of 2023 had found the still-life photos of props about 30% more popular than the studio portraits.
-
-### Library restructure
-
-I restructured the home of HubSpot's asset library in early 2023, then wrote the brief for a second pass when it reached Brandfolder's 50-section limit.
-
-Restructured the asset library's home in early 2023, then wrote the brief for a second pass when it reached Brandfolder's 50-section limit.
-
-- Employer: HubSpot
-- Platform: Brandfolder
-- Tools: Brandfolder sections, collections and pinned searches, Loom, Asana, Slack
-- Kind of work: Governance, enablement
-- Page: https://antonio-fran.co/files/library-restructure/
-
-#### Why
-
-I based the restructure on the library's usage data for 2022. The benefits I listed for it were plain: easier to find what you are looking for, fewer choices to wade through, better brand governance, and more people using the library in the first half of 2023.
-
-#### Phase one
-
-By February 2023 the home of the library was restructured. I curated assets and collections, improved pinned searches, reorganized the photo library in one place, made the enablement materials easier to reach, and added the brand refresh assets.
-
-#### After
-
-Between 1 January and 4 April 2023 the active assets across the library grew from 5,802 to 7,428, up 28%. Activity went up across the board, and March reached 425 monthly active users. My reading at the time gave the restructure part of the credit, along with more assets and more relevant ones.
-
-#### Enablement
-
-Enablement ran alongside: walkthroughs I recorded in Loom, a wiki, a Slack channel for the library and an intake form in Asana for requests.
-
-#### Access
-
-For the core brand assets I planned access by request: a form, an approver, access for a limited time, and a tracking sheet that records when it ends.
-
-#### The limit
-
-Brandfolder allows a library 50 sections, and by September 2023 ours was right up against it. Support for the video and localization teams was coming, and so was a brand evolution with new assets to add and old ones to archive. I wrote the brief for the second phase as its driver: look again at the structures in place, and build ones that scale. It left banners and visual changes out on purpose.
 
 ### Midjourney pilot
 

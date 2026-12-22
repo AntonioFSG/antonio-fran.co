@@ -59,8 +59,6 @@ This is the personal site of Antonio Franco, Digital Asset Manager. Every fact o
 - [Multi-lingual library](https://antonio-fran.co/files/multi-lingual-library/): Gave the localized product visuals one home in Brandfolder, findable by language and by product. (HubSpot; Brandfolder)
 - [Alt-text guidelines](https://antonio-fran.co/files/alt-text-guidelines/): Wrote the company's alt-text guidelines and put alt text on the 500 most-used photos in the library. (HubSpot; Brandfolder)
 - [Product illustration tracker](https://antonio-fran.co/files/product-illustration-tracker/): Tracked every product illustration and screenshot in one Asana board, by type, status, year and language. (HubSpot; Asana, Brandfolder)
-- [Photo library cull](https://antonio-fran.co/files/photo-library-cull/): Named and keyworded the brand photography as it arrived, and took the photo library from 4,430 photos to 2,227. (HubSpot; Brandfolder)
-- [Library restructure](https://antonio-fran.co/files/library-restructure/): Restructured the asset library's home in early 2023, then wrote the brief for a second pass when it reached Brandfolder's 50-section limit. (HubSpot; Brandfolder)
 - [Midjourney pilot](https://antonio-fran.co/files/midjourney-pilot/): Supported the creative teams' Midjourney pilot and built the sections of the prompt library that kept what it produced. (HubSpot; Midjourney, Brandfolder)
 
 ## Optional
