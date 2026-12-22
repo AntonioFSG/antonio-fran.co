@@ -16,7 +16,7 @@
   --dim:color-mix(in srgb,var(--ink) 82%,var(--paper));     /* second-level text on paper and on the wall */
   --quiet:color-mix(in srgb,var(--ink) 66%,var(--paper));   /* stand-in text on paper */
   --pale:color-mix(in srgb,var(--paper) 78%,var(--ink));    /* second-level text on black */
-  --font:"NHG Text","Neue Haas Grotesk Text Pro","neue-haas-grotesk-text","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --font:"NHG Text","Neue Haas Grotesk Text Pro","neue-haas-grotesk-text",Helvetica,"Helvetica Neue",Arial,sans-serif;
   --hair:color-mix(in srgb,currentColor 26%,transparent);  /* the line between rows; a firm 2px line opens a list */
   --pad:clamp(28px,10vw,12rem);  /* the page margin: a tenth of the width (a twenty-fifth until 16 Dec 2026). The least is in px, so enlarged text does not eat the column */
   --k:0.87;         /* the type that fills the screen is scaled to the column those margins leave: 80 parts of the width, where it had 92 */
