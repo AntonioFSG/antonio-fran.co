@@ -783,13 +783,13 @@ Built the monthly usage dashboard for the asset library and presented what it sh
 
 #### The proposal
 
-In July 2022, two months into the job, I proposed a monthly meeting with the creative teams. The aim I wrote down was to take the asset library from "nice to have" to "how did I live without this" for the whole company.
+I proposed a monthly meeting with the creative teams. The aim was to increase Brandfolder user adoption; to report the types of most used assets to drive creative production in that direction, increasing user adoption long term.
 
 #### Every month
 
-Brandfolder records every view, download, share and search. Each month I pulled that data, cleaned it and built a dashboard in Looker Studio, with a page each for asset performance, active users, the vendor kit and the partner collections. From April 2023 Canva's numbers sat beside Brandfolder's, since I managed that asset library too.
+Brandfolder records every view, download, share and search. Each month I pulled that data, cleaned it and built a dashboard in Looker Studio, with a page each for asset performance, active users, the vendor kit and the partner collections. Canva's numbers sat beside Brandfolder's, since I managed that asset library too.
 
-Then I presented it. The recordings of those meetings run from August 2022 to September 2023.
+Then I presented it to senior leadership on a monthly basis.
 
 #### What the data said
 
@@ -799,7 +799,7 @@ Roughly 40% of that search volume came from pins, the saved searches pinned at t
 
 For the first quarter of 2023 I compared the users of Brandfolder, Canva and the landing pages, to see who each one was reaching and how much they overlapped.
 
-A photography report for the first half of 2023 found the still-life photos of props about 30% more popular than studio portraits. It also found that only one of the six most-used photos was vertical, while most of the photo library was.
+A photography report for the first half of 2023 found the still-life photos of props about 30% more popular than studio portraits. It also found that only one of the six most-used photos was vertical, while most of the photo library was horizontal.
 
 #### Where it went
 
