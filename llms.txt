@@ -2,7 +2,7 @@
 
 > Antonio Franco is a Digital Asset Manager working on enterprise DAM platforms since 2019: Brandfolder, Acquia DAM, Adobe Experience Manager and Aprimo. Projects, résumé, photographs and essays.
 
-Current work: Digital Asset Creative Application Engineer at The Aspen Group; Digital Asset Manager (contract) at Chicago Public Schools.
+Current work: Digital Asset Creative Application Engineer at The Aspen Group; Digital Asset Manager at Chicago Public Schools.
 
 - Role: Digital Asset Manager
 - Platforms: Brandfolder, Iconik, Canva, Aprimo, Acquia DAM, AEM Assets, PhotoShelter
