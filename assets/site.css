@@ -551,14 +551,12 @@ mark{background:var(--red);color:var(--paper);padding:0 0.06em}
   .cover,.lead{min-height:0}
 }
 
-/* ================= Paper, first screen, graded cards, margin names (21 Dec 2026) =================
-   Two colours on speckled paper. The cards, the covers and the first screen carry the colour; the paper around
-   them stays quiet. The first screen alone carries a full gradient: a carmine sky falling into black. Every red
-   and black card, and its cover, has one graded band along the top edge; white cards stay flat.
-   Chosen from the mock-up in mock-japanese-swiss/ (previews/mock-japanese-swiss-2026-12-21/finalize.py made this part). */
+/* ================= Paper and flat colour (21 and 22 Dec 2026) =================
+   Two colours on speckled paper. The cards, the covers and the first screen carry the colour, flat; the paper around
+   them stays quiet. The graded sky, the graded bands on the cards and the upright section names of 21 Dec were
+   taken out on 22 Dec 2026 (the stylesheet with them: previews/before-flat-colours-2026-12-22/). */
 :root{
   --speck:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.35' numOctaves='1' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.2  0 0 0 0 0.15  0 0 0 0 0.2  3 0 0 0 -2.04'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");   /* sparse dark flecks on the paper */
-  --dither:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='2.2' numOctaves='1' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.3 0 0 0 0.35  0.3 0 0 0 0.35  0.3 0 0 0 0.35  0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");   /* next to nothing: keeps the long gradient of the first screen from banding */
   --on-red:var(--paper);   /* text and marks on red */
   --red-b:var(--ink);      /* a figure's second paint on red */
   --accent:var(--red);     /* red as text or marks on paper */
@@ -566,9 +564,6 @@ mark{background:var(--red);color:var(--paper);padding:0 0.06em}
   --lt-r:var(--red);       /* the marked dots of a dot figure on white or paper */
   --dk-mark:var(--red);    /* marks on black */
   --dk-b:var(--white);     /* a figure's second paint on black */
-  --who:var(--paper);      /* the name on the first screen */
-  --g-md:#7A001A;          /* the band at the top of a red card: toward black */
-  --g-dk:#5E0012;          /* the band at the top of a black card: toward red */
 }
 /* Paper: speckled, where the page was plain white; the wall is the same paper, a tone darker */
 body{background:var(--paper) var(--speck) 0 0/320px 320px}
@@ -584,17 +579,6 @@ body{background:var(--paper) var(--speck) 0 0/320px 320px}
 .p-white article{background:var(--white);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent)}
 .p-black .fig,.p-black .gfx{color:var(--dk-mark)}
 .p-black .g-share .all,.p-black .gfx .b,.t-black .g-share .all,.t-black .gfx .b{fill:var(--dk-b)}
-
-/* First screen: a sky in carmine falling into black. The top line sits in the sky. */
-.lead.t-red{--sky:calc(clamp(1.5rem,4.4vw,4rem) + 2.5rem);--fg:var(--paper);--hov:var(--dk-mark);background:
-    var(--dither) 0 0/320px 320px,
-    linear-gradient(180deg in oklab,var(--red) 0,var(--red) var(--sky),var(--ink) 64%,var(--ink) 76%,
-      color-mix(in oklch,var(--red) 45%,var(--ink)) 100%);background-blend-mode:soft-light,normal}
-.lead.t-red .top,.lead.t-red .top a{color:var(--on-red)}
-.lead.t-red .top a:hover{color:var(--red-b)}
-.lead.t-red .top :focus-visible{outline-color:var(--on-red)}
-.say .who{color:var(--who)}
-@media (max-width:30em){.lead.t-red{--sky:calc(clamp(1.5rem,4.4vw,4rem) + 4rem)}}
 
 @media (prefers-reduced-motion:no-preference){
   html[data-vt="white"]::view-transition-group(poster){background:var(--white)}
@@ -620,25 +604,3 @@ a:hover,.essay .yr,a.essay:hover .t,
 .poster .st::before{background:var(--accent)}
 mark{color:var(--on-red)}
 :focus-visible{outline-color:var(--accent)}
-
-/* Graded cards: one graded band along the top edge of every red and black card and of its cover
-   (ichimonji bokashi, the band at the top of a woodblock sky). Titles sit in it; figures stay on flat colour. */
-.p-red article,.proj.t-red{background-image:linear-gradient(180deg in oklab,color-mix(in oklab,var(--g-md) 100%,var(--red)) 0%,color-mix(in oklab,var(--g-md) 76%,var(--red)) 10.0%,color-mix(in oklab,var(--g-md) 50%,var(--red)) 20.0%,color-mix(in oklab,var(--g-md) 27%,var(--red)) 30.0%,color-mix(in oklab,var(--g-md) 9%,var(--red)) 40.0%,var(--red) 50%)}
-.p-black article,.proj.t-black{background-image:linear-gradient(180deg in oklab,color-mix(in oklab,var(--g-dk) 100%,var(--ink)) 0%,color-mix(in oklab,var(--g-dk) 76%,var(--ink)) 10.0%,color-mix(in oklab,var(--g-dk) 50%,var(--ink)) 20.0%,color-mix(in oklab,var(--g-dk) 27%,var(--ink)) 30.0%,color-mix(in oklab,var(--g-dk) 9%,var(--ink)) 40.0%,var(--ink) 50%)}
-@media (prefers-reduced-motion:no-preference){
-  html[data-vt="red"]::view-transition-group(poster){background:var(--red) linear-gradient(180deg in oklab,color-mix(in oklab,var(--g-md) 100%,var(--red)) 0%,color-mix(in oklab,var(--g-md) 76%,var(--red)) 10.0%,color-mix(in oklab,var(--g-md) 50%,var(--red)) 20.0%,color-mix(in oklab,var(--g-md) 27%,var(--red)) 30.0%,color-mix(in oklab,var(--g-md) 9%,var(--red)) 40.0%,var(--red) 50%)}
-  html[data-vt="black"]::view-transition-group(poster){background:var(--ink) linear-gradient(180deg in oklab,color-mix(in oklab,var(--g-dk) 100%,var(--ink)) 0%,color-mix(in oklab,var(--g-dk) 76%,var(--ink)) 10.0%,color-mix(in oklab,var(--g-dk) 50%,var(--ink)) 20.0%,color-mix(in oklab,var(--g-dk) 27%,var(--ink)) 30.0%,color-mix(in oklab,var(--g-dk) 9%,var(--ink)) 40.0%,var(--ink) 50%)}
-}
-
-/* Section names run up the left margin of the home page, where the margin is wide enough to hold them */
-@media (min-width:48em){
-  .lead ~ main > section{position:relative;--sec-top:clamp(3rem,7vw,6rem);--st:min(clamp(2.5rem,6.2vw,5.5rem),14.6vw)}
-  .lead ~ main > section.wall:not(.resume-home){--sec-top:clamp(3.5rem,8vw,7rem)}
-  .lead ~ main > section .sec-head > .sec-title{position:absolute;top:var(--sec-top);left:calc((var(--pad) - 0.92em) / 2);margin:0;
-    writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
-  .lead ~ main > #files{min-height:calc(var(--sec-top) * 2 + var(--st) * 2.5)}
-  .lead ~ main > #photographs{min-height:calc(var(--sec-top) * 2 + var(--st) * 5.9)}
-  .lead ~ main > #writing{min-height:calc(var(--sec-top) * 2 + var(--st) * 3.8)}
-  .lead ~ main > #resume{min-height:calc(var(--sec-top) * 2 + var(--st) * 4)}
-  .lead ~ main > .resume-home .sec-head .more{margin-left:0}
-}
