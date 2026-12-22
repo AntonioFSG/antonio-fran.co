@@ -552,8 +552,8 @@ mark{background:var(--red);color:var(--paper);padding:0 0.06em}
 }
 
 /* ================= Paper and flat colour (21 and 22 Dec 2026) =================
-   Two colours on speckled paper. The cards, the covers and the first screen carry the colour, flat; the paper around
-   them stays quiet. The graded sky, the graded bands on the cards and the upright section names of 21 Dec were
+   Two colours on speckled paper. The cards and the covers carry the colour, flat; the paper around them stays
+   quiet, the first screen included. The graded sky, the graded bands on the cards and the upright section names of 21 Dec were
    taken out on 22 Dec 2026 (the stylesheet with them: previews/before-flat-colours-2026-12-22/). */
 :root{
   --speck:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.35' numOctaves='1' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.2  0 0 0 0 0.15  0 0 0 0 0.2  3 0 0 0 -2.04'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");   /* sparse dark flecks on the paper */
@@ -568,7 +568,7 @@ mark{background:var(--red);color:var(--paper);padding:0 0.06em}
 /* Paper: speckled, where the page was plain white; the wall is the same paper, a tone darker */
 body{background:var(--paper) var(--speck) 0 0/320px 320px}
 .wall,.resume-home,.cover.t-wall{background:var(--wall) var(--speck) 0 0/320px 320px}
-.cover.t-white:not(.proj){background:var(--paper) var(--speck) 0 0/320px 320px}
+.cover.t-white:not(.proj),.lead.t-white{background:var(--paper) var(--speck) 0 0/320px 320px}
 
 /* What sits on each surface */
 .t-red{--fg:var(--on-red);--mark:var(--on-red);--hov:var(--red-b);--sub:var(--on-red)}
@@ -585,6 +585,8 @@ body{background:var(--paper) var(--speck) 0 0/320px 320px}
 }
 
 .t-white,.t-wall{--hov:var(--accent);--mark:var(--accent)}
+/* The home page's first screen is paper since 22 Dec 2026: carmine is the accent there, on the name and on hover */
+.lead.t-white .say .who{color:var(--accent)}
 .gfx{color:var(--accent)}
 .gfx .b,.g-share .all{fill:var(--lt-b)}
 .dots i.r,.crowd .field i.r{background:var(--lt-r)}
