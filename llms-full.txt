@@ -853,7 +853,7 @@ Wrote the company's alt-text guidelines and put alt text on the 500 most-used ph
 
 #### The aim
 
-Alt text is the description a screen reader speaks in place of a picture. The aim I wrote down in 2022 was to make HubSpot's site more accessible to people who use screen readers, and to take the guessing game out of alt text as much as we could.
+Alt text is the description a screen reader speaks in place of a picture. The aim was to make HubSpot's site more accessible to people who use screen readers, and to take the guessing game out of alt text as much as we could.
 
 #### The guidelines
 
@@ -861,15 +861,11 @@ I wrote the company's alt-text guidelines as a wiki page, with feedback from the
 
 #### The 500
 
-The guidelines came with a start: the 500 most-used photos in the library, each with alt text written into its description and each tagged "top500", so that one search pulls the whole set. The library export of March 2023 shows 502 photos with the tag, all of them with alt text. The typical one is 71 characters long.
+The guidelines came with a running start: the 500 most-used photos in the library, each with alt text written into its description and each tagged "top500", so that one search pulls the whole set. The typical one is 71 characters long.
 
-#### Decorative
+#### The exception
 
 Not every picture needs describing. A still life of props is usually decoration, and a screen reader should pass over it. Another 582 photos carried one standard line saying so: in most situations the image is decorative, so do not include alt text.
-
-#### The rest
-
-A Brandfolder search for photos with an empty alt-text field showed what was left to do. By the end of October 2023 every photo in the library, 2,227 of them, had a description.
 
 ### Product illustration tracker
 
@@ -885,19 +881,15 @@ Tracked every product illustration and screenshot in one Asana board, by type, s
 
 #### The problem
 
-HubSpot shows its product in marketing through simplified illustrations of its screens, along with real screenshots and a few animations. They go out of date as the product changes, and each can exist in six languages. The goal, set in April 2023, was a workflow for updating them as they expire.
+HubSpot shows its product in marketing through simplified illustrations of its screens, along with real screenshots and a few animations. They go out of date as the product changes, and each can exist in six languages. The goal was a workflow for updating them as they expire.
 
 #### One board
 
-By May 2023 I had a tracking system for every product illustration. From November 2023 the entries went into a board in Asana, one for each visual, grouped by product. An entry gives the type, the status, the version year and the platform, and has a link column for each language: English, German, Spanish, French, Japanese and Portuguese.
+I had a tracking system for every product illustration.  Entries went into a board in Asana, one for each visual, grouped by product. An entry gives the type, the status, the version year and the platform, and has a link column for each language: English, German, Spanish, French, Japanese and Portuguese.
 
 #### By the batch
 
-In March 2024 I worked out how to create and update the entries in bulk from a CSV file. The Commerce Hub set went in that way in April: 79 entries in one batch.
-
-#### Where it stood
-
-The export of 25 April 2024 lists 295 visuals: 167 illustrations, 120 screenshots and 8 animations. 284 were live, 10 archived and 1 in production. The export of two days earlier lists 145.
+I worked out how to create and update the entries in Asana  in bulk from a CSV file.
 
 #### Handing over
 
