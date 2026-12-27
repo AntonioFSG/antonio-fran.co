@@ -1,25 +1,30 @@
 /* Antonio Franco. One stylesheet for every page.
    Three bodies of work share one voice: files (numbers), photographs (pictures), writing (titles).
-   Colour says where you are: grey wall = files and about, black = photographs, white = writing, red = covers.
-   The posters, the covers and the first screen are loud. Everything around them is quiet and exact, the way
-   a gallery's walls, labels and signs are quiet: small regular type, hairlines, one grid of twelve columns.
+   Colour says where you are: beige wall = files and résumé, black = photographs, paper = writing, red = covers.
+   The structure is in view (since 27 Dec 2026): solid black rules, posters locked into a ruled sheet, section names as wide
+   as the column, and every project in a ruled list on the Files page. Text itself stays small, regular and exact, on one
+   grid of twelve columns. A rule separates real things or it is not there.
    The typeface is linked separately (see build.py): a local copy for previews, a licensed web font for release. */
 
 :root{
-  /* Colours since 21 Dec 2026: Sanzo Wada's combination 117, Carmine and Black, on speckled paper. */
-  --red:#D60036;    /* Carmine */
+  /* Red and black on speckled paper. The red since 27 Dec 2026 is a plain signal red: no lean to pink (the Carmine #D60036
+     of 21 to 27 Dec read raspberry on this warm paper) and none to orange. It has to stay about this dark: small red text
+     on the beige wall and paper text on red both need 4.5:1 (it has 4.54 and 5.04), and it needs 3:1 against black (3.93).
+     The colourblind palette, lower down, swaps it for a blue. */
+  --red:#D80013;
   --ink:#000000;    /* Black */
   --paper:#FBF8F1;  /* the page, and the type that sits on red and on black */
-  --wall:#F0EADC;   /* the wall behind the files and the résumé */
+  --wall:#F2ECDF;   /* the wall behind the files and the résumé; two steps lighter since 22 Dec 2026 so small red text on it reaches 4.5:1 (was #F0EADC, 4.47:1) */
   --white:#FFFFFF;  /* the white cards and their covers */
   --red-sub:var(--ink);                                     /* the second line on a red card */
   --dim:color-mix(in srgb,var(--ink) 82%,var(--paper));     /* second-level text on paper and on the wall */
   --quiet:color-mix(in srgb,var(--ink) 66%,var(--paper));   /* stand-in text on paper */
   --pale:color-mix(in srgb,var(--paper) 78%,var(--ink));    /* second-level text on black */
   --font:"NHG Text","Neue Haas Grotesk Text Pro","neue-haas-grotesk-text",Helvetica,"Helvetica Neue",Arial,sans-serif;
-  --hair:color-mix(in srgb,currentColor 26%,transparent);  /* the line between rows; a firm 2px line opens a list */
-  --pad:clamp(28px,10vw,12rem);  /* the page margin: a tenth of the width (a twenty-fifth until 16 Dec 2026). The least is in px, so enlarged text does not eat the column */
-  --k:0.87;         /* the type that fills the screen is scaled to the column those margins leave: 80 parts of the width, where it had 92 */
+  /* One scale of rules, all solid: 1px between rows, 2px opens a list, then these two */
+  --line:4px;       /* the sheet the posters sit in, the top bar, the parts of a page */
+  --open:8px;       /* opens a section */
+  --pad:clamp(20px,4vw,4rem);  /* the page margin: a twenty-fifth of the width (a tenth from 16 to 27 Dec 2026). The least is in px, so enlarged text does not eat the column */
   --gap:clamp(0.9rem,2.1vw,1.75rem);
 }
 
@@ -52,39 +57,60 @@ a:hover{color:var(--red)}
 .lead :focus-visible,.cover :focus-visible{outline-color:var(--fg)}
 
 /* Top bar */
-.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0.25rem 1.5rem;font-size:0.9375rem;font-weight:700}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0.25rem 1.5rem;padding-bottom:0.55rem;border-bottom:var(--line) solid currentColor;font-size:0.9375rem;font-weight:700}
 .top p{font-size:1.125rem;letter-spacing:-0.012em}
 .top nav{font-weight:400}
 .top nav:only-child{margin-left:auto}
 .top ul{display:flex;flex-wrap:wrap;gap:0 1.5em}
+@media (max-width:47.99em){.top ul{gap:0 min(1.5em,3vw)}}   /* so the five sections fit on one line of a phone */
 .top a[aria-current]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:0.38em}
 
-/* Section openers: the section's word, large, with one plain line beside it */
-.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:0.4rem 1.75rem;margin-bottom:clamp(1.25rem,2.6vw,2.25rem)}
-.sec-title{margin-left:-0.04em;font-size:min(clamp(2.5rem,6.2vw,5.5rem),14.6vw);font-weight:700;line-height:0.92;letter-spacing:-0.045em}
+/* Section openers: the section's word, as large as the column allows, hung from the heaviest rule, with one plain line beneath */
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:0.6rem 2rem;margin-bottom:clamp(1.25rem,2.6vw,2.25rem);border-top:var(--open) solid currentColor;padding-top:clamp(0.7rem,1.5vw,1.4rem)}
+.sec-title{flex:0 0 100%;margin-left:-0.04em;padding-bottom:0.09em;font-size:min(clamp(3rem,12vw,12rem),14.6vw);font-weight:700;line-height:0.82;letter-spacing:-0.055em}
 .sec-title a{text-decoration:none}
 .sec-note{max-width:28em}
 .sec-head .more{margin-left:auto;font-size:0.9375rem}
+
+/* The colourblind palette (27 Dec 2026): every red on the site becomes this blue. To red-blind eyes any red dark enough for
+   small text on this paper comes close to black (about 2.6:1 against it), so red marks on a black card and black words on
+   red fade. This blue keeps at least 4.5:1 with the paper and the beige, and 3:1 with black, for ordinary sight and for the
+   three kinds of colour blindness (worked out with the Machado, Oliveira and Fernandes model of 2009).
+   The switch is one button (build.py, swap()): in the top line from 1024px, and in the footer everywhere. The script in each
+   page's head keeps the choice in the visitor's browser and puts "data-colors" on the root element; without scripts that
+   attribute is missing and the button stays hidden. */
+:root[data-colors="cb"]{--red:#0851D1}
+.swap{display:none;align-items:baseline;gap:0.5em;min-height:1.5rem;margin:0;padding:0;font:inherit;color:inherit;background:none;border:0;border-radius:0;cursor:pointer;text-align:left;-webkit-appearance:none;appearance:none}
+:root[data-colors] .swap{display:inline-flex}
+/* its state is a small square, empty or filled, as on the lists of the résumé */
+.swap::before{content:"";flex:none;width:0.62em;height:0.62em;box-shadow:inset 0 0 0 1.5px currentColor}
+.swap[aria-pressed="true"]::before{background:currentColor}
+.swap:hover{color:var(--accent)}
+.lead .swap:hover,.cover .swap:hover{color:var(--hov)}
+.top li.opt{display:none}
+@media (min-width:64em){:root[data-colors] .top li.opt{display:block;padding-left:1.5em;border-left:1px solid currentColor}}
 
 /* Notes to the owner about stand-in content. They disappear when the real content is in. */
 .mock{display:inline-block;padding:0.4rem 0.65rem;border:1px dashed currentColor;font-size:0.875rem;line-height:1.35;max-width:36em}
 
 /* ---------- Home: first screen ---------- */
-.lead{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(1.5rem,4.4vw,4rem) var(--pad) clamp(1.75rem,4.6vw,4.25rem)}
-.say{align-self:center;padding-block:0.2em 0.24em;margin-left:-0.045em;font-weight:700;font-size:min(calc(15.4vw * var(--k)),11.4svh);line-height:0.94;letter-spacing:-0.045em}
+.lead{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(1rem,1.8vw,1.75rem) var(--pad) clamp(1.25rem,2.4vw,2.25rem)}
+.say{align-self:center;padding-block:0.2em 0.24em;margin-left:-0.045em;font-weight:700;font-size:min(15.4vw,11.4svh);line-height:0.94;letter-spacing:-0.045em}
 .say .who,.say .does,.say .who span,.say .does > *{display:block}
 .say .who{color:var(--ink)}
-.facts{display:grid;gap:0.6rem var(--gap);font-size:0.9375rem;line-height:1.35}
+.facts{display:grid;gap:0.6rem var(--gap);border-top:var(--line) solid currentColor;padding-top:0.85rem;font-size:0.9375rem;line-height:1.35}
 .facts p{max-width:25em}
 
-/* ---------- Files: a wall of posters ---------- */
-.wall{background:var(--wall);padding:clamp(3.5rem,8vw,7rem) var(--pad)}
+/* ---------- Files: the posters, locked into one ruled sheet ---------- */
+/* No space between the posters, only the line: each card, its words included, is a cell with the line drawn around it. */
+.wall{background:var(--wall);padding:clamp(1.25rem,2.4vw,2.25rem) var(--pad) clamp(3rem,6vw,5.5rem)}
 .cover + .wall{padding-top:clamp(1.5rem,3vw,2.5rem)}
 /* Posters to a row: one, two from 360px, three from 768px, four from 1152px ("--cols", set near the end of this file). */
-.posters{display:grid;gap:clamp(2rem,4.2vw,3.75rem) var(--gap);grid-template-columns:repeat(var(--cols,1),minmax(0,1fr))}
+.posters{display:grid;gap:var(--line);padding:var(--line);grid-template-columns:repeat(var(--cols,1),minmax(0,1fr))}
 /* The home page shows two full rows: six posters, eight where four fit a row. The Files page shows them all. */
+.poster{container-type:inline-size;position:relative;display:flex;flex-direction:column}
+.poster,.spare{background:var(--paper);box-shadow:0 0 0 var(--line) var(--ink)}
 .sel .poster:nth-child(n+7){display:none}
-.poster{container-type:inline-size;position:relative}
 /* The poster itself is not a positioning box: the title's link is stretched over the whole card (.poster), words beneath included. */
 .poster article{overflow:hidden;aspect-ratio:4/5;display:flex;flex-direction:column;padding:7cqw}
 .poster .pt{font-size:max(0.875rem,6.2cqw);font-weight:700;line-height:1.05;letter-spacing:-0.02em}
@@ -98,8 +124,8 @@ a:hover{color:var(--red)}
 .poster .fig{margin-top:auto;margin-left:-0.05em;font-weight:700;line-height:0.8;letter-spacing:-0.055em;font-size:calc(var(--f) * 1cqw);white-space:nowrap}
 .poster .fig.desc{margin-bottom:0.16em}
 .poster .sub{font-weight:700;font-size:max(0.875rem,6.2cqw);line-height:1;letter-spacing:-0.02em;margin-top:2.5cqw}
-/* The label under a poster, as beside a work on a gallery wall */
-.poster .cap{margin-top:0.8rem;display:grid;gap:0.3rem}
+/* The words under a poster, in the same cell. They fill it, so the whole of it can turn over (see "Card states"). */
+.poster .cap{flex:1;display:grid;align-content:start;gap:0.3rem;padding:max(0.6rem,4.5cqw) 7cqw max(0.8rem,6cqw);border-top:var(--line) solid var(--ink)}
 .poster .claim{font-size:0.9375rem;line-height:1.4;max-width:29em}
 .poster .by{font-size:0.8125rem;line-height:1.4;color:var(--dim)}
 /* "Opened", with a red mark, beside the employer once a file has been read (assets/cards.js adds it) */
@@ -150,11 +176,11 @@ a:hover{color:var(--red)}
 @container (max-width:13rem){.p-turn .pt{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 5 4}}
 
 /* Card states. Seen for the first time: the figure counts up, a word is drawn in, the red dots fill (cards.js sets "pre", then "go").
-   Pointed at or reached by keyboard: the figure grows from its corner and the title is underlined. Pressed: the card gives a little.
+   Pointed at or reached by keyboard: the title is underlined and the words beneath turn over, at once: paper on black.
+   Nothing grows and nothing shrinks, so the sheet stays closed.
    Read before: "Opened". Opening: the card grows into the cover of its page (the last block of this file). */
-/* a figure that grows on hover is painted over the card's link, so clicks have to pass through it to the link */
-.poster .fig,.poster .dots,.poster .gfx{transform-origin:0 100%;pointer-events:none}
-.poster.p-turn .fig{transform-origin:50% 50%}
+/* a figure may be painted over the card's link, so clicks have to pass through it to the link */
+.poster .fig,.poster .dots,.poster .gfx{pointer-events:none}
 .poster .fig.word{clip-path:inset(-0.4em -0.3em -0.4em -0.1em)}
 .poster.pre .fig.word{clip-path:inset(-0.4em 100% -0.4em -0.1em)}
 .poster.pre .dots i.r{background:var(--ink)}
@@ -172,16 +198,64 @@ a:hover{color:var(--red)}
 .poster.pre .g-bars rect{transform:scaleY(0)}
 .poster.pre .g-share .part{stroke-dasharray:0 100}
 @media (hover:hover){
-  .poster:is(:hover,:focus-within) :is(.fig,.dots,.gfx){scale:1.05}
-  .poster.p-turn:is(:hover,:focus-within) .fig{scale:1.04}
+  .poster:hover .cap,.spare:hover{background:var(--ink);color:var(--paper)}
+  .poster:hover .by{color:var(--pale)}
 }
-/* the card shrinks under a press, and the link over it grows back by as much, so a press at the very edge still counts */
-.poster:active{scale:0.975}
-.poster:active .pt a::after{scale:1.0257}
+.poster:has(:focus-visible) .cap,.spare:has(:focus-visible){background:var(--ink);color:var(--paper)}
+.poster:has(:focus-visible) .by{color:var(--pale)}
+/* Two black posters side by side would run into one: a paper line on the second parts them. One rule for each number to a row. */
+@media (min-width:22.5em) and (max-width:47.99em){.p-black + .p-black:nth-child(2n) article{box-shadow:inset var(--line) 0 0 var(--paper)}}
+@media (min-width:48em) and (max-width:71.99em){.p-black + .p-black:not(:nth-child(3n+1)) article{box-shadow:inset var(--line) 0 0 var(--paper)}}
+@media (min-width:72em){.p-black + .p-black:not(:nth-child(4n+1)) article{box-shadow:inset var(--line) 0 0 var(--paper)}}
+/* The Files page: a last row that is not full is closed by one wide cell, a link (build.py, spare() says how wide) */
+.spare{position:relative;display:none;flex-direction:column;justify-content:space-between;gap:1.5rem;padding:clamp(0.7rem,1.6vw,1.4rem);font-size:0.9375rem;line-height:1.4}
+.spare .way{font-weight:700;font-size:min(clamp(1.5rem,7.4vw,7rem),11vw);line-height:0.88;letter-spacing:-0.05em}
+.spare a{text-decoration:none}
+.spare a:hover{color:inherit}
+.spare a:focus-visible{outline:none}
+.spare a::after{content:"";position:absolute;inset:0}
+.spare a:focus-visible::after{outline:3px solid currentColor;outline-offset:-0.5rem}
+@media (min-width:22.5em) and (max-width:47.99em){.spare.s2{display:flex}}
+@media (min-width:48em) and (max-width:71.99em){.spare.s3{display:flex;grid-column:span var(--s3)}}
+@media (min-width:72em){.spare.s4{display:flex;grid-column:span var(--s4)}}
+
+/* ---------- Files: every project on one ruled line, above the posters ---------- */
+.register{font-size:0.9375rem;line-height:1.35}
+.register ol{border-top:2px solid var(--ink)}
+.register li{border-bottom:1px solid var(--ink)}
+.entry{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:0.15rem 0.9rem;align-items:baseline;margin-inline:-0.75rem;padding:0.7rem 0.75rem 0.8rem;color:var(--ink);text-decoration:none;transition:none;scroll-margin-top:3.5rem}
+.entry .no{font-variant-numeric:tabular-nums}
+.entry .t{font-weight:700;font-size:clamp(1.25rem,1.8vw,1.625rem);line-height:1.08;letter-spacing:-0.03em}
+.entry :is(.t,.res,.what){grid-column:2/-1}
+.entry .res{font-weight:700}
+.entry :is(.t,.res){text-wrap:balance}
+/* the kind of work and the employer: one above the other on a phone, side by side where every pair fits, then in columns */
+.entry .what{display:grid}
+@media (min-width:32em){.entry .what{display:flex;gap:1rem}}
+@media (hover:hover){a.entry:hover{background:var(--ink);color:var(--paper)}}
+a.entry:focus-visible{background:var(--ink);color:var(--paper);outline:0}
+.entry.cols{display:none}
+#cards{margin-top:clamp(3rem,6vw,5.5rem);scroll-margin-top:1.25rem}
+/* a part of the page, not a page: smaller than the word "Files" on the cover, with its line beside it */
+#cards .sec-title{flex:none;padding-bottom:0;font-size:min(clamp(2.5rem,6.2vw,5.5rem),14.6vw);line-height:0.92;letter-spacing:-0.045em}
+@media (min-width:48em){
+  .entry{grid-template-columns:2.25rem minmax(0,1fr) minmax(0,1fr);gap:0.25rem 1.5rem}
+  .entry .what{display:contents}
+  .entry :is(.t,.kind){grid-column:2}
+  .entry :is(.res,.for){grid-column:3}
+}
+@media (min-width:72em){
+  .entry{grid-template-columns:2.25rem minmax(0,3.9fr) minmax(0,3.9fr) minmax(0,2.3fr) minmax(0,2.2fr);padding-block:0.72rem 0.78rem}
+  .entry :is(.t,.res,.kind,.for){grid-column:auto}
+  /* the column names stay in sight while the list scrolls under them, and carry the line that opens it */
+  .register ol{border-top:0}
+  .entry.cols{display:grid;position:sticky;top:0;z-index:2;margin-inline:0;padding:0.6rem 0 0.5rem;border-block:var(--line) solid var(--ink);border-bottom-width:2px;background:var(--wall);font-size:0.875rem;font-weight:700}
+  .entry.cols .t{font-size:inherit;letter-spacing:0;line-height:inherit}
+}
 
 /* ---------- Photographs: pictures whole, on black, type beside or beneath ---------- */
 .on-black{background:var(--ink);color:var(--paper)}
-.dark{background:var(--ink);color:var(--paper);padding:clamp(3rem,7vw,6rem) var(--pad)}
+.dark{background:var(--ink);color:var(--paper);padding:clamp(1.25rem,2.4vw,2.25rem) var(--pad) clamp(3rem,6vw,5.5rem)}
 .cover + .dark{padding-top:clamp(1.5rem,3vw,2.5rem)}
 .dark a{color:var(--paper)}
 .dark a:hover{color:var(--red)}
@@ -203,7 +277,7 @@ a:hover{color:var(--red)}
 .prints{margin-top:clamp(2rem,5vw,4rem);display:grid;gap:clamp(1.75rem,3vw,2.5rem) var(--gap);grid-template-columns:minmax(0,1fr);align-items:end}
 .prints + .prints{margin-top:clamp(1.75rem,3vw,2.5rem)}
 /* A picture's label reads like a poster's: its title in plain type, then place and year, smaller and paler */
-.prints p,.shot figcaption{margin-top:0.8rem;font-size:0.8125rem;line-height:1.4;color:var(--pale)}
+.prints p,.shot figcaption{margin-top:0.8rem;font-size:0.875rem;line-height:1.4;color:var(--pale)}
 .prints p{min-height:2.6rem}
 .prints b,.shot figcaption b{display:block;margin-bottom:0.15rem;font-weight:400;font-size:0.9375rem;color:var(--paper)}
 .dark .mock{margin-top:clamp(1.75rem,4vw,3rem);color:var(--pale)}
@@ -215,16 +289,16 @@ a:hover{color:var(--red)}
 .shot figcaption{display:flex;flex-wrap:wrap;gap:0 1.25rem}
 .shot figcaption .n{font-variant-numeric:tabular-nums}
 /* Empty frames: soft grey fields, plainly not photographs */
-.ph-a{background:linear-gradient(180deg,#A9A9A5 0%,#8C8C88 44%,#4A4A48 52%,#1E1E1D 100%)}
-.ph-b{background:radial-gradient(120% 90% at 28% 30%,#C4C4C0 0%,#7B7B78 38%,#2A2A29 100%)}
-.ph-c{background:linear-gradient(200deg,#2A2A29 0%,#5F5F5C 45%,#B5B5B1 100%)}
-.ph-d{background:radial-gradient(90% 120% at 75% 70%,#9D9D99 0%,#4D4D4B 45%,#181818 100%)}
+.ph-a{background:#8C8C88}
+.ph-b{background:#7B7B78}
+.ph-c{background:#5F5F5C}
+.ph-d{background:#4D4D4B}
 
 /* ---------- Writing: titles do the work ---------- */
-.writing{padding:clamp(3rem,7vw,6rem) var(--pad)}
+.writing{padding:clamp(1.25rem,2.4vw,2.25rem) var(--pad) clamp(3rem,6vw,5.5rem)}
 .cover + .writing{padding-top:clamp(1.5rem,3vw,2.5rem)}
-.essays{border-top:2px solid var(--ink)}
-.essays li{border-bottom:1px solid var(--hair)}
+.essays{border-top:var(--line) solid var(--ink)}
+.essays li{border-bottom:1px solid currentColor}
 .essay{display:grid;grid-template-columns:minmax(0,1fr);gap:0.4rem var(--gap);align-items:baseline;padding-block:clamp(1rem,2vw,1.6rem) clamp(1.15rem,2.3vw,1.9rem);text-decoration:none}
 .essay .yr{color:var(--red);font-variant-numeric:tabular-nums}
 .essay .t{margin-left:-0.04em;font-weight:700;font-size:min(clamp(2rem,5.4vw,5rem),13vw);line-height:0.95;letter-spacing:-0.045em}
@@ -234,11 +308,11 @@ a.essay:hover .t{color:var(--red)}
 .writing .mock{margin-top:1.5rem;color:var(--quiet)}
 
 /* ---------- Résumé section of the home page ---------- */
-.resume-home{background:var(--wall);padding:clamp(3rem,7vw,6rem) var(--pad);display:grid;gap:clamp(2rem,5vw,4rem) var(--gap);grid-template-columns:minmax(0,1fr)}
+.resume-home{background:var(--wall);padding:clamp(1.25rem,2.4vw,2.25rem) var(--pad) clamp(3rem,6vw,5.5rem);display:grid;gap:clamp(2rem,5vw,4rem) var(--gap);grid-template-columns:minmax(0,1fr)}
 .big{font-size:min(clamp(1.5rem,3.5vw,3.25rem),9.5vw);line-height:1.1;letter-spacing:-0.028em;max-width:23em}
 .big + .big{margin-top:0.7em}
-.times{border-top:2px solid var(--ink)}
-.times li{display:grid;grid-template-columns:minmax(0,1fr);gap:0.1rem var(--gap);padding-block:0.8rem 0.9rem;border-bottom:1px solid var(--hair);align-items:baseline}
+.times{border-top:var(--line) solid var(--ink)}
+.times li{display:grid;grid-template-columns:minmax(0,1fr);gap:0.1rem var(--gap);padding-block:0.8rem 0.9rem;border-bottom:1px solid currentColor;align-items:baseline}
 .times .yr{color:var(--red);font-variant-numeric:tabular-nums}
 .times .emp{font-weight:700;font-size:1.3125rem;line-height:1.15;letter-spacing:-0.015em}
 .times .job{color:var(--dim)}
@@ -249,17 +323,17 @@ a.essay:hover .t{color:var(--red)}
 .end{background:var(--ink);color:var(--paper);padding:clamp(2.25rem,4.5vw,3.5rem) var(--pad) clamp(1.5rem,3vw,2rem);display:grid;grid-template-columns:minmax(0,1fr);gap:0.5rem var(--gap)}
 .on-black .end{border-top:1px solid color-mix(in srgb,var(--paper) 22%,var(--ink))}
 .end a{color:var(--paper)}
-.end a:hover{color:var(--red)}
+.end :is(a,.swap):hover{color:var(--red)}
 .end :focus-visible{outline-color:var(--paper)}
-.end .sec-head{margin:0}
+.end .sec-head{margin:0;border:0;padding:0}
 .end .sec-title{margin:0;font-size:0.875rem;line-height:1.3;letter-spacing:0;color:var(--pale)}
 .mail{font-weight:700;overflow-wrap:anywhere}
 .end ul{margin-top:0.35rem;display:flex;flex-wrap:wrap;gap:0.4rem 2rem;font-size:0.9375rem;line-height:1.4}
-.end .fine{margin-top:clamp(1.5rem,3.5vw,3rem);font-size:0.8125rem;color:var(--pale)}
+.end .fine{margin-top:clamp(1.5rem,3.5vw,3rem);font-size:0.875rem;color:var(--pale)}
 
 /* ---------- Covers of inner pages ---------- */
-.cover{padding:clamp(1.5rem,4.4vw,4rem) var(--pad) clamp(1.5rem,3vw,2.5rem)}
-.cover h1{margin-top:clamp(3.5rem,13vw,10rem);margin-left:-0.045em;font-weight:700;font-size:min(calc(var(--h1,13vw) * var(--k)),12rem);line-height:0.88;letter-spacing:-0.045em}
+.cover{padding:clamp(1rem,1.8vw,1.75rem) var(--pad) clamp(1.5rem,3vw,2.5rem)}
+.cover h1{margin-top:clamp(1.75rem,4vw,3.75rem);margin-left:-0.045em;font-weight:700;font-size:min(var(--h1,13vw),12rem);line-height:0.88;letter-spacing:-0.045em}
 .cover .dek{margin-top:clamp(1.25rem,2.6vw,2.25rem);font-size:clamp(1.25rem,2.2vw,1.875rem);line-height:1.18;letter-spacing:-0.018em;max-width:29em}
 .cover .by{margin-top:clamp(1.75rem,3.5vw,3rem);display:flex;flex-wrap:wrap;gap:0.2rem 2rem;font-size:0.9375rem}
 .cover .by a{text-decoration:underline}
@@ -270,9 +344,9 @@ a.essay:hover .t{color:var(--red)}
 .cover.proj .back{position:absolute;inset:0}
 .cover.proj .back:focus-visible{outline-width:3px;outline-offset:-0.6rem}
 .cover.proj .top{position:relative;z-index:1;pointer-events:none}
-.cover.proj .top a{pointer-events:auto}
-.cover.proj h1{margin-top:clamp(2.5rem,8vw,6rem);margin-left:-0.03em;font-size:min(clamp(2rem,5.2vw,4.75rem),11vw);line-height:0.98;letter-spacing:-0.04em;max-width:12em}
-.bigfig{margin:clamp(2rem,7vw,6rem) 0 0 -0.05em;font-weight:700;line-height:0.8;letter-spacing:-0.055em;font-size:calc(var(--f) * 0.98vw * var(--k));white-space:nowrap;color:var(--mark)}
+.cover.proj .top :is(a,.swap){pointer-events:auto}
+.cover.proj h1{margin-top:clamp(1.5rem,3.4vw,3.25rem);margin-left:-0.03em;font-size:min(clamp(2.25rem,7.6vw,7.5rem),11vw);line-height:0.92;letter-spacing:-0.05em}
+.bigfig{margin:clamp(2rem,7vw,6rem) 0 0 -0.05em;font-weight:700;line-height:0.8;letter-spacing:-0.055em;font-size:calc(var(--f) * 0.98vw);white-space:nowrap;color:var(--mark)}
 .bigfig.desc{margin-bottom:0.14em}
 .bigsub{margin-top:0.55em;font-weight:700;font-size:clamp(1.25rem,3vw,2.5rem);line-height:1;letter-spacing:-0.025em}
 .t-red .bigsub{color:var(--ink)}
@@ -292,12 +366,23 @@ a.essay:hover .t{color:var(--red)}
 .cover :is(.g-shapes,.g-exchange){max-width:30rem}
 .t-black .g-share .all,.t-black .gfx .b{fill:var(--paper)}
 /* The page that is not there */
-.lost .say{font-size:min(calc(13vw * var(--k)),17svh)}
+.lost .say{font-size:min(13vw,17svh)}
 
 /* ---------- Reading pages ---------- */
+/* The facts of a project, a closed row of cells right under its cover: two to a row, all in one row on a wide screen */
+.read:has(> .strip){padding-top:clamp(1.25rem,2.4vw,2rem)}
+.strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--line);padding:var(--line);margin-bottom:clamp(2.5rem,5.5vw,4.5rem)}
+.strip > div{padding:0.8rem 1rem 1.1rem;box-shadow:0 0 0 var(--line) var(--ink)}
+.strip > div:last-child:nth-child(odd){grid-column:1/-1}
+.strip dt{font-weight:700;font-size:0.875rem;line-height:1.3}
+.strip dd{margin-top:0.2rem;font-size:0.9375rem;line-height:1.4}
+@media (min-width:64em){
+  .strip{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+  .strip > div:last-child:nth-child(odd){grid-column:auto}
+}
 .read{padding:clamp(2.5rem,6vw,5rem) var(--pad) clamp(3rem,7vw,6rem)}
 .block{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem var(--gap)}
-.block + .block{margin-top:clamp(2.5rem,5.5vw,4.5rem);padding-top:clamp(1.1rem,2vw,1.6rem);border-top:1px solid var(--hair)}
+.block + .block{margin-top:clamp(2.5rem,5.5vw,4.5rem);padding-top:clamp(1.1rem,2vw,1.6rem);border-top:var(--line) solid currentColor}
 .plate-no{color:var(--red);font-weight:700;font-size:0.875rem;line-height:1.3}
 .block h2{font-weight:700;font-size:min(clamp(1.9rem,4vw,3.5rem),11vw);line-height:0.98;letter-spacing:-0.04em;margin-left:-0.03em;max-width:17em}
 .lens{margin-top:0.7rem;color:var(--dim);max-width:34em}
@@ -316,15 +401,15 @@ a.essay:hover .t{color:var(--red)}
 .quote sup a{color:var(--ink)}
 .block > * ~ .quote{margin-top:clamp(0.75rem,2vw,1.5rem)}
 .block > .quote ~ .prose{margin-top:clamp(0.75rem,2vw,1.5rem)}
-.side{border-top:2px solid var(--ink)}
-.side > div{padding-block:0.75rem 0.95rem;border-bottom:1px solid var(--hair)}
+.side{border-top:var(--line) solid var(--ink)}
+.side > div{padding-block:0.75rem 0.95rem;border-bottom:1px solid currentColor}
 .side h3,.side dt{font-weight:700}
 .side p,.side dd{margin-top:0.2rem;font-size:0.9375rem;line-height:1.4;max-width:34em}
 .side p + p{margin-top:0.6rem}
 .scroll{overflow-x:auto;max-width:40.4rem;margin-top:1.75rem}
 .prose table{width:100%;border-collapse:collapse;border-top:2px solid var(--ink);font-variant-numeric:tabular-nums}
 .prose caption{caption-side:top;text-align:left;font-weight:700;padding-bottom:0.55rem}
-.prose th,.prose td{text-align:left;vertical-align:baseline;padding:0.5rem 0.9rem 0.55rem 0;border-bottom:1px solid var(--hair)}
+.prose th,.prose td{text-align:left;vertical-align:baseline;padding:0.5rem 0.9rem 0.55rem 0;border-bottom:1px solid currentColor}
 .prose th{font-weight:700}
 .prose th:last-child,.prose td:last-child{text-align:right;padding-right:0;white-space:nowrap}
 .prose table.numbered td:first-child{color:var(--red)}
@@ -337,13 +422,13 @@ a.essay:hover .t{color:var(--red)}
 .crowd figcaption b{display:block}
 .prose .pic{max-width:40.4rem;margin-top:1.75rem}
 .prose .pic figcaption{margin-top:0.6rem;font-size:0.9375rem;line-height:1.4;color:var(--dim)}
-.sources{border-top:2px solid var(--ink);counter-reset:n}
-.sources li{counter-increment:n;display:grid;grid-template-columns:2.2rem minmax(0,1fr);padding-block:0.55rem 0.65rem;border-bottom:1px solid var(--hair);font-size:0.9375rem;line-height:1.4}
+.sources{border-top:var(--line) solid var(--ink);counter-reset:n}
+.sources li{counter-increment:n;display:grid;grid-template-columns:2.2rem minmax(0,1fr);padding-block:0.55rem 0.65rem;border-bottom:1px solid currentColor;font-size:0.9375rem;line-height:1.4}
 .sources li::before{content:counter(n);color:var(--red);font-variant-numeric:tabular-nums}
 .sources li:target{background:var(--wall)}
 .statement{max-width:none}
 .statement .big{max-width:21em}
-.onward{margin-inline:var(--pad);padding:clamp(1.1rem,2vw,1.6rem) 0 clamp(3rem,7vw,6rem);border-top:2px solid currentColor;display:flex;flex-wrap:wrap;align-items:baseline;gap:0.35rem 3rem}
+.onward{margin-inline:var(--pad);padding:clamp(1.1rem,2vw,1.6rem) 0 clamp(3rem,7vw,6rem);border-top:var(--open) solid currentColor;display:flex;flex-wrap:wrap;align-items:baseline;gap:0.35rem 3rem}
 .onward .next{font-size:0.9375rem;font-weight:700}
 .onward .next a{display:block;margin:0.35rem 0 0 -0.03em;font-weight:700;font-size:min(clamp(1.75rem,3.3vw,3rem),10vw);line-height:1;letter-spacing:-0.035em;text-decoration:none}
 .onward .all{font-size:0.9375rem}
@@ -354,15 +439,18 @@ a.essay:hover .t{color:var(--red)}
 @media (min-width:22.5em){.posters{--cols:2}}
 @media (max-width:47.99em){.poster .claim{font-size:0.875rem}}
 @media (min-width:40em){
-  .facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+  .facts p{padding-inline:1rem}
+  .facts p:first-child{padding-left:0}
+  .facts p + p{border-left:1px solid currentColor}
   .times li{grid-template-columns:8.5rem minmax(0,1fr)}
   .times .job{grid-column:2}
 }
 @media (min-width:48em){
   .posters{--cols:3}
-  .say{font-size:min(calc(12.6vw * var(--k)),15.8svh)}
+  .say{font-size:min(12.6vw,19.2svh);line-height:0.89}
   .say .who span{display:inline}
-  .bigfig{font-size:calc(var(--f) * 0.62vw * var(--k))}
+  .bigfig{font-size:calc(var(--f) * 0.62vw)}
   .feature{grid-template-columns:repeat(12,minmax(0,1fr));align-items:end}
   .feature .pic{grid-column:1/9}
   .feature .words{grid-column:9/-1}
@@ -385,14 +473,14 @@ a.essay:hover .t{color:var(--red)}
 }
 @media (min-width:72em){
   .posters{--cols:4}
-  .sel .poster:nth-child(-n+8){display:list-item}
+  .sel .poster:nth-child(-n+8){display:flex}
   .block{grid-template-columns:repeat(12,minmax(0,1fr));row-gap:1.5rem}
   .block > .plate-no{grid-column:1/3}
   .block > .head{grid-column:3/-1}
   .block > .prose,.block > .quote,.block > .sources{grid-column:3/9}
   .block > .wide,.block > .statement{grid-column:3/-1}
   .block > .side{grid-column:10/-1;grid-row:span var(--rows,1);align-self:start}
-  /* a part's label, its text and the facts beside it share one baseline; the facts hang from the part's hairline */
+  /* a part's label, its text and the facts beside it share one baseline; the facts hang from the part's rule */
   .block{align-items:baseline}
   .block + .block > .side{border-top:0;align-self:baseline}
   .block + .block > .side > div:first-child{padding-top:0}
@@ -409,9 +497,10 @@ a.essay:hover .t{color:var(--red)}
 /* Quiet like the rest: the roles and lists sit in the text columns, the filter in the label column on wide screens. */
 .vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .block > h2.plate-no{margin-left:0;max-width:none;font-size:0.875rem;line-height:1.3;letter-spacing:0}
-.roles,.rows{border-top:2px solid var(--ink)}
-.role,.rows > li{display:grid;grid-template-columns:minmax(0,1fr);gap:0.75rem var(--gap);padding-block:1rem 1.5rem;border-bottom:1px solid var(--hair)}
-.rows > li{gap:0.3rem var(--gap);padding-block:0.85rem 1rem}
+.rows{border-top:2px solid var(--ink)}
+.roles{border-top:var(--line) solid var(--ink)}
+.role,.rows > li{display:grid;grid-template-columns:minmax(0,1fr);gap:0.75rem var(--gap);padding-block:1rem 1.5rem;border-bottom:var(--line) solid currentColor}
+.rows > li{border-bottom-width:1px;gap:0.3rem var(--gap);padding-block:0.85rem 1rem}
 .when{color:var(--red);font-size:0.9375rem;font-variant-numeric:tabular-nums}
 .role h3{margin-top:0.2rem;font-weight:700;font-size:1.3125rem;line-height:1.15;letter-spacing:-0.015em}
 .rows b{display:block;font-weight:700}
@@ -438,8 +527,8 @@ mark{background:var(--red);color:var(--paper);padding:0 0.06em}
 .finder input::placeholder{color:var(--quiet);opacity:1}
 .group + .group{margin-top:1.1rem}
 .facets{display:flex;flex-wrap:wrap;gap:0.4rem}
-.facet{display:inline-flex;align-items:baseline;gap:0.45em;padding:0.4rem 0.6rem;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--hair);border-radius:0;cursor:pointer;text-align:left}
-.facet .n{font-size:0.8125rem;color:var(--quiet);font-variant-numeric:tabular-nums}
+.facet{display:inline-flex;align-items:baseline;gap:0.45em;padding:0.4rem 0.6rem;font:inherit;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:0;cursor:pointer;text-align:left}
+.facet .n{font-size:0.875rem;color:var(--quiet);font-variant-numeric:tabular-nums}
 .facet:hover{color:var(--red)}
 .facet[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .facet[aria-pressed="true"] .n{color:var(--pale)}
@@ -447,7 +536,7 @@ mark{background:var(--red);color:var(--paper);padding:0 0.06em}
 .tally{margin-top:1.1rem;font-weight:700}
 .clear{display:block;margin-top:0.3rem;padding:0;font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:0.18em}
 .clear:hover{color:var(--red)}
-.roles > .none{display:block;padding-block:1.25rem 1.5rem;border-bottom:1px solid var(--hair)}
+.roles > .none{display:block;padding-block:1.25rem 1.5rem;border-bottom:1px solid currentColor}
 .none p{font-weight:700}
 @media (min-width:64em){
   .role,.rows > li{grid-template-columns:repeat(12,minmax(0,1fr))}
@@ -466,7 +555,7 @@ mark{background:var(--red);color:var(--paper);padding:0 0.06em}
   .rs + .rs > .roles,.rs + .rs > .rows{border-top:0}
   .rs + .rs > .roles > li:first-child,.rs + .rs > .rows > li:first-child{padding-top:0}
   .finder .facets{display:block;border-top:2px solid var(--ink)}
-  .finder .facet{display:flex;justify-content:space-between;width:100%;padding:0.4rem 0.1rem 0.45rem;border:0;border-bottom:1px solid var(--hair)}
+  .finder .facet{display:flex;justify-content:space-between;width:100%;padding:0.4rem 0.1rem 0.45rem;border:0;border-bottom:1px solid currentColor}
   .finder .facet[aria-pressed="true"]{padding-inline:0.45rem}
 }
 @media print{
@@ -480,9 +569,7 @@ mark{background:var(--red);color:var(--paper);padding:0 0.06em}
   .say .does > :nth-child(2){animation-delay:0.16s}
   .say .does > :nth-child(3){animation-delay:0.24s}
   @keyframes rise{from{transform:translateY(0.3em);opacity:0}}
-  .poster{transition:scale 0.12s ease-out}
-  .poster :is(.fig,.dots,.gfx){transition:scale 0.4s cubic-bezier(0.2,0.7,0.1,1)}
-  .poster.go .fig.word{transition:clip-path 0.7s cubic-bezier(0.2,0.7,0.1,1),scale 0.4s cubic-bezier(0.2,0.7,0.1,1)}
+  .poster.go .fig.word{transition:clip-path 0.7s cubic-bezier(0.2,0.7,0.1,1)}
   .poster.go .dots i.r{transition:background-color 0.2s linear;transition-delay:calc(var(--i) * 5ms)}
   .poster.go :is(.g-squares,.g-rings,.g-lines) > *{transition:opacity 0.18s linear;transition-delay:calc(var(--i) * var(--step,24ms))}
   .poster.go .g-hundred .a{transition:opacity 0.18s linear;transition-delay:calc(var(--i) * 11ms)}
@@ -574,9 +661,11 @@ body{background:var(--paper) var(--speck) 0 0/320px 320px}
 .t-red{--fg:var(--on-red);--mark:var(--on-red);--hov:var(--red-b);--sub:var(--on-red)}
 .t-black{--hov:var(--dk-mark);--mark:var(--dk-mark)}
 .proj.t-white{--bg:var(--white)}
-.t-red .bigsub,.p-red .sub{color:var(--red-sub)}
+.t-red .bigsub{color:var(--red-sub)}
+/* The second line on a red card is small, and black on the red is under 4:1: paper (over 5:1) since 22 Dec 2026 */
+.p-red .sub{color:var(--on-red)}
 
-.p-white article{background:var(--white);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent)}
+.p-white article{background:var(--white)}
 .p-black .fig,.p-black .gfx{color:var(--dk-mark)}
 .p-black .g-share .all,.p-black .gfx .b,.t-black .g-share .all,.t-black .gfx .b{fill:var(--dk-b)}
 
@@ -585,7 +674,7 @@ body{background:var(--paper) var(--speck) 0 0/320px 320px}
 }
 
 .t-white,.t-wall{--hov:var(--accent);--mark:var(--accent)}
-/* The home page's first screen is paper since 22 Dec 2026: carmine is the accent there, on the name and on hover */
+/* The home page's first screen is paper since 22 Dec 2026: red is the accent there, on the name and on hover */
 .lead.t-white .say .who{color:var(--accent)}
 .gfx{color:var(--accent)}
 .gfx .b,.g-share .all{fill:var(--lt-b)}
