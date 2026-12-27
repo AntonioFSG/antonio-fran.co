@@ -219,40 +219,6 @@ a:hover{color:var(--red)}
 @media (min-width:48em) and (max-width:71.99em){.spare.s3{display:flex;grid-column:span var(--s3)}}
 @media (min-width:72em){.spare.s4{display:flex;grid-column:span var(--s4)}}
 
-/* ---------- Files: every project on one ruled line, above the posters ---------- */
-.register{font-size:0.9375rem;line-height:1.35}
-.register ol{border-top:2px solid var(--ink)}
-.register li{border-bottom:1px solid var(--ink)}
-.entry{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:0.15rem 0.9rem;align-items:baseline;margin-inline:-0.75rem;padding:0.7rem 0.75rem 0.8rem;color:var(--ink);text-decoration:none;transition:none;scroll-margin-top:3.5rem}
-.entry .no{font-variant-numeric:tabular-nums}
-.entry .t{font-weight:700;font-size:clamp(1.25rem,1.8vw,1.625rem);line-height:1.08;letter-spacing:-0.03em}
-.entry :is(.t,.res,.what){grid-column:2/-1}
-.entry .res{font-weight:700}
-.entry :is(.t,.res){text-wrap:balance}
-/* the kind of work and the employer: one above the other on a phone, side by side where every pair fits, then in columns */
-.entry .what{display:grid}
-@media (min-width:32em){.entry .what{display:flex;gap:1rem}}
-@media (hover:hover){a.entry:hover{background:var(--ink);color:var(--paper)}}
-a.entry:focus-visible{background:var(--ink);color:var(--paper);outline:0}
-.entry.cols{display:none}
-#cards{margin-top:clamp(3rem,6vw,5.5rem);scroll-margin-top:1.25rem}
-/* a part of the page, not a page: smaller than the word "Files" on the cover, with its line beside it */
-#cards .sec-title{flex:none;padding-bottom:0;font-size:min(clamp(2.5rem,6.2vw,5.5rem),14.6vw);line-height:0.92;letter-spacing:-0.045em}
-@media (min-width:48em){
-  .entry{grid-template-columns:2.25rem minmax(0,1fr) minmax(0,1fr);gap:0.25rem 1.5rem}
-  .entry .what{display:contents}
-  .entry :is(.t,.kind){grid-column:2}
-  .entry :is(.res,.for){grid-column:3}
-}
-@media (min-width:72em){
-  .entry{grid-template-columns:2.25rem minmax(0,3.9fr) minmax(0,3.9fr) minmax(0,2.3fr) minmax(0,2.2fr);padding-block:0.72rem 0.78rem}
-  .entry :is(.t,.res,.kind,.for){grid-column:auto}
-  /* the column names stay in sight while the list scrolls under them, and carry the line that opens it */
-  .register ol{border-top:0}
-  .entry.cols{display:grid;position:sticky;top:0;z-index:2;margin-inline:0;padding:0.6rem 0 0.5rem;border-block:var(--line) solid var(--ink);border-bottom-width:2px;background:var(--wall);font-size:0.875rem;font-weight:700}
-  .entry.cols .t{font-size:inherit;letter-spacing:0;line-height:inherit}
-}
-
 /* ---------- Photographs: pictures whole, on black, type beside or beneath ---------- */
 .on-black{background:var(--ink);color:var(--paper)}
 .dark{background:var(--ink);color:var(--paper);padding:clamp(1.25rem,2.4vw,2.25rem) var(--pad) clamp(3rem,6vw,5.5rem)}
