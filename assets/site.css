@@ -24,9 +24,16 @@
   /* One scale of rules, all solid: 1px between rows, 2px opens a list, then these two */
   --line:4px;       /* the sheet the posters sit in, the top bar, the parts of a page */
   --open:8px;       /* opens a section */
-  --pad:clamp(20px,4vw,4rem);  /* the page margin: a twenty-fifth of the width (a tenth from 16 to 27 Dec 2026). The least is in px, so enlarged text does not eat the column */
+  /* The page margin: 6% of the window on a phone, 8% from a tablet up, and on a very wide screen whatever is left beside a sheet
+     of 112rem (1792px). It was 4%, and never over 64px, on 27 and 28 Dec 2026, and 10% from 16 to 27 Dec. The least is in px, so
+     enlarged text does not eat the column. */
+  --pad:max(20px,6vw);
+  /* A 92nd of the sheet's width. The very large type is measured in it, so names and figures keep their size against the sheet. */
+  --u:calc((100vw - 2*var(--pad))/92);
   --gap:clamp(0.9rem,2.1vw,1.75rem);
 }
+
+@media (min-width:48em){:root{--pad:max(8vw,(100vw - 112rem)/2)}}
 
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -67,7 +74,7 @@ a:hover{color:var(--red)}
 
 /* Section openers: the section's word, as large as the column allows, hung from the heaviest rule, with one plain line beneath */
 .sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:0.6rem 2rem;margin-bottom:clamp(1.25rem,2.6vw,2.25rem);border-top:var(--open) solid currentColor;padding-top:clamp(0.7rem,1.5vw,1.4rem)}
-.sec-title{flex:0 0 100%;margin-left:-0.04em;padding-bottom:0.09em;font-size:min(clamp(3rem,12vw,12rem),14.6vw);font-weight:700;line-height:0.82;letter-spacing:-0.055em}
+.sec-title{flex:0 0 100%;margin-left:-0.04em;padding-bottom:0.09em;font-size:min(clamp(3rem,calc(12*var(--u)),12rem),calc(14.6*var(--u)));font-weight:700;line-height:0.82;letter-spacing:-0.055em}
 .sec-title a{text-decoration:none}
 .sec-note{max-width:28em}
 .sec-head .more{margin-left:auto;font-size:0.9375rem}
@@ -95,7 +102,7 @@ a:hover{color:var(--red)}
 
 /* ---------- Home: first screen ---------- */
 .lead{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(1rem,1.8vw,1.75rem) var(--pad) clamp(1.25rem,2.4vw,2.25rem)}
-.say{align-self:center;padding-block:0.2em 0.24em;margin-left:-0.045em;font-weight:700;font-size:min(15.4vw,11.4svh);line-height:0.94;letter-spacing:-0.045em}
+.say{align-self:center;padding-block:0.2em 0.24em;margin-left:-0.045em;font-weight:700;font-size:min(calc(15.4*var(--u)),11.4svh);line-height:0.94;letter-spacing:-0.045em}
 .say .who,.say .does,.say .who span,.say .does > *{display:block}
 .say .who{color:var(--ink)}
 .facts{display:grid;gap:0.6rem var(--gap);border-top:var(--line) solid currentColor;padding-top:0.85rem;font-size:0.9375rem;line-height:1.35}
@@ -209,7 +216,7 @@ a:hover{color:var(--red)}
 @media (min-width:72em){.p-black + .p-black:not(:nth-child(4n+1)) article{box-shadow:inset var(--line) 0 0 var(--paper)}}
 /* The Files page: a last row that is not full is closed by one wide cell, a link (build.py, spare() says how wide) */
 .spare{position:relative;display:none;flex-direction:column;justify-content:space-between;gap:1.5rem;padding:clamp(0.7rem,1.6vw,1.4rem);font-size:0.9375rem;line-height:1.4}
-.spare .way{font-weight:700;font-size:min(clamp(1.5rem,7.4vw,7rem),11vw);line-height:0.88;letter-spacing:-0.05em}
+.spare .way{font-weight:700;font-size:min(clamp(1.5rem,calc(7.4*var(--u)),7rem),calc(11*var(--u)));line-height:0.88;letter-spacing:-0.05em}
 .spare a{text-decoration:none}
 .spare a:hover{color:inherit}
 .spare a:focus-visible{outline:none}
@@ -299,7 +306,7 @@ a.essay:hover .t{color:var(--red)}
 
 /* ---------- Covers of inner pages ---------- */
 .cover{padding:clamp(1rem,1.8vw,1.75rem) var(--pad) clamp(1.5rem,3vw,2.5rem)}
-.cover h1{margin-top:clamp(1.75rem,4vw,3.75rem);margin-left:-0.045em;font-weight:700;font-size:min(var(--h1,13vw),12rem);line-height:0.88;letter-spacing:-0.045em}
+.cover h1{margin-top:clamp(1.75rem,4vw,3.75rem);margin-left:-0.045em;font-weight:700;font-size:min(calc(var(--h1,13)*var(--u)),12rem);line-height:0.88;letter-spacing:-0.045em}
 .cover .dek{margin-top:clamp(1.25rem,2.6vw,2.25rem);font-size:clamp(1.25rem,2.2vw,1.875rem);line-height:1.18;letter-spacing:-0.018em;max-width:29em}
 .cover .by{margin-top:clamp(1.75rem,3.5vw,3rem);display:flex;flex-wrap:wrap;gap:0.2rem 2rem;font-size:0.9375rem}
 .cover .by a{text-decoration:underline}
@@ -311,8 +318,8 @@ a.essay:hover .t{color:var(--red)}
 .cover.proj .back:focus-visible{outline-width:3px;outline-offset:-0.6rem}
 .cover.proj .top{position:relative;z-index:1;pointer-events:none}
 .cover.proj .top :is(a,.swap){pointer-events:auto}
-.cover.proj h1{margin-top:clamp(1.5rem,3.4vw,3.25rem);margin-left:-0.03em;font-size:min(clamp(2.25rem,7.6vw,7.5rem),11vw);line-height:0.92;letter-spacing:-0.05em}
-.bigfig{margin:clamp(2rem,7vw,6rem) 0 0 -0.05em;font-weight:700;line-height:0.8;letter-spacing:-0.055em;font-size:calc(var(--f) * 0.98vw);white-space:nowrap;color:var(--mark)}
+.cover.proj h1{margin-top:clamp(1.5rem,3.4vw,3.25rem);margin-left:-0.03em;font-size:min(clamp(2.25rem,calc(7.6*var(--u)),7.5rem),calc(11*var(--u)));line-height:0.92;letter-spacing:-0.05em}
+.bigfig{margin:clamp(2rem,7vw,6rem) 0 0 -0.05em;font-weight:700;line-height:0.8;letter-spacing:-0.055em;font-size:calc(var(--f) * 0.98*var(--u));white-space:nowrap;color:var(--mark)}
 .bigfig.desc{margin-bottom:0.14em}
 .bigsub{margin-top:0.55em;font-weight:700;font-size:clamp(1.25rem,3vw,2.5rem);line-height:1;letter-spacing:-0.025em}
 .t-red .bigsub{color:var(--ink)}
@@ -332,7 +339,7 @@ a.essay:hover .t{color:var(--red)}
 .cover :is(.g-shapes,.g-exchange){max-width:30rem}
 .t-black .g-share .all,.t-black .gfx .b{fill:var(--paper)}
 /* The page that is not there */
-.lost .say{font-size:min(13vw,17svh)}
+.lost .say{font-size:min(calc(13*var(--u)),17svh)}
 
 /* ---------- Reading pages ---------- */
 /* The facts of a project, a closed row of cells right under its cover: two to a row, all in one row on a wide screen */
@@ -414,9 +421,9 @@ a.essay:hover .t{color:var(--red)}
 }
 @media (min-width:48em){
   .posters{--cols:3}
-  .say{font-size:min(12.6vw,19.2svh);line-height:0.89}
+  .say{font-size:min(calc(12.6*var(--u)),19.2svh);line-height:0.89}
   .say .who span{display:inline}
-  .bigfig{font-size:calc(var(--f) * 0.62vw)}
+  .bigfig{font-size:calc(var(--f) * 0.62*var(--u))}
   .feature{grid-template-columns:repeat(12,minmax(0,1fr));align-items:end}
   .feature .pic{grid-column:1/9}
   .feature .words{grid-column:9/-1}
